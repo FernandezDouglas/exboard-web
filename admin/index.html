@@ -69,6 +69,22 @@
 #exb-home .help b{color:var(--txt)}
 @media(max-width:760px){#exb-home h1{font-size:26px}#exb-home .grid{grid-template-columns:1fr 1fr}#exb-home .big{padding:16px}}
 
+
+#exb-bar #tab-logout{border-color:#5b2340;color:#FF9DB4}
+#exb-bar #tab-logout:hover{border-color:#ff003c;color:#fff}
+#exb-live-card{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:18px;margin:0 0 18px}
+#exb-live-card .grow{flex:1;min-width:200px}
+#exb-live-card b{font-size:18px}
+#exb-live-status{color:var(--mut);font-size:14px;margin-top:3px}
+#exb-live-btn{padding:13px 24px;border-radius:999px;border:0;font-weight:800;font-size:15px;cursor:pointer;color:#fff;background:linear-gradient(90deg,#ff003c,#7C4DFF)}
+#exb-live-btn.off{background:transparent;border:1px solid #ff003c;color:#FF9DB4}
+#exb-idle{position:fixed;inset:0;z-index:100000;background:rgba(3,4,14,.78);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,sans-serif}
+#exb-idle[hidden]{display:none}
+#exb-idle .box{background:var(--card2);border:1px solid var(--line);border-radius:22px;padding:28px;max-width:400px;text-align:center;color:var(--txt)}
+#exb-idle h2{margin:0 0 8px;font-size:22px}
+#exb-idle p{color:var(--mut);line-height:1.5}
+#exb-idle-count{font-size:44px;font-weight:800;color:#FFC94D}
+#exb-idle button{padding:13px 26px;border-radius:999px;border:0;background:linear-gradient(90deg,var(--cyan),var(--violet));color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:10px}
 </style>
 </head>
 <body>
@@ -76,6 +92,7 @@
   <span class="brand">Panel <span>ExBoarD</span></span>
   <button id="tab-home" class="active" type="button">🏠 Inicio</button><button id="tab-edit" type="button">✏️ Editar web</button>
   <button id="tab-stats" type="button">📊 Estadísticas</button>
+  <button id="tab-logout" type="button">🚪 Cerrar sesión</button>
 </nav>
 <div id="exb-help"><span>👉 <b>1.</b> Elige una sección</span><span>·</span><span><b>2.</b> Cambia el texto o archivo</span><span>·</span><span><b>3.</b> Pulsa <b>Guardar/Publicar</b></span><span>·</span><span>⏱️ Tu web se actualiza en 1–2 minutos</span><span>·</span><span>🔒 Solo tu GitHub puede entrar. ¿Agregar a alguien? Pídeselo a Muse: se agrega a la lista segura y como colaborador, sin panel público.</span></div>
 
@@ -84,6 +101,11 @@
   <h1>Hola, <span>ExBoarD</span> 👋</h1>
   <p class="sub">¿Qué quieres hacer hoy? Toca una tarjeta y listo.</p>
   <div class="status"><span class="pill"><span class="dot">●</span> <span id="exb-webstatus">Revisando tu web…</span></span><span class="pill">🕐 Última publicación: <b id="exb-lastpub">cargando…</b></span></div>
+  <div id="exb-live-card">
+    <div class="grow"><b>🔴 Directo en TikTok</b>
+    <div id="exb-live-status">Revisando estado…</div></div>
+    <button id="exb-live-btn" type="button">Estoy en vivo en TikTok</button>
+  </div>
   <input id="exb-search" type="search" placeholder="🔎 Buscar: textos, tienda, estadísticas, discord, correo…" aria-label="Buscar en el panel">
   <div class="grid" id="exb-cards">
    <button class="big" data-go="textos" data-search="textos portada bio redes editar palabras"><div class="ico">📝</div><b>Textos</b><span>Portada, Bio y frases de tu web</span></button>
@@ -104,6 +126,12 @@
   <div class="help"><b>Para cambiar algo:</b> toca una tarjeta → cambia → <b>Guardar/Publicar</b> → en 1–2 minutos se ve en tu web.<br><b>Seguridad:</b> solo tu GitHub puede editar. No compartas tu contraseña ni códigos con nadie.<br><b>¿Algo se ve mal?</b> No borres nada: avísale a Muse y lo revisamos.</div>
  </div>
 </section>
+<div id="exb-idle" hidden role="alertdialog" aria-labelledby="exb-idle-title">
+  <div class="box"><h2 id="exb-idle-title">⏰ ¿Sigues ahí?</h2>
+  <p>Por seguridad, tu sesión se cerrará por inactividad en</p>
+  <div id="exb-idle-count">30</div>
+  <button id="exb-idle-stay" type="button">Seguir aquí</button></div>
+</div>
 <section id="exb-stats" hidden>
   <div class="wrap">
     <h1>📊 Estadísticas <span>ExBoarD</span></h1>
@@ -303,6 +331,55 @@
   $('exb-refresh').onclick=()=>load();
   $('range-7').onclick=()=>{range=7;render();};
   $('range-30').onclick=()=>{range=30;render();};
+
+  // ---- Directo TikTok (interruptor, apagado automático 4 h) ----
+  let liveOn=false;
+  function liveStatus(tt){
+    liveOn=!!(tt&&tt.on);
+    const btn=$('exb-live-btn'), st=$('exb-live-status');
+    btn.textContent=liveOn?'Terminar directo':'Estoy en vivo en TikTok';
+    btn.classList.toggle('off',liveOn);
+    st.textContent=liveOn
+      ? '🔴 Tu web dice EN VIVO en TikTok. Se apaga solo a las '+new Date(tt.until).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})+' si no lo apagas antes.'
+      : 'Apagado. Al prender tu live en TikTok, toca el botón y tu web dirá 🔴 EN VIVO. Kick y Twitch se detectan solos.';
+  }
+  fetch('/api/live').then(r=>r.json()).then(d=>liveStatus(d.tiktok)).catch(()=>{$('exb-live-status').textContent='No se pudo revisar el estado.';});
+  $('exb-live-btn').onclick=async()=>{
+    const tk=findToken();
+    if(!tk){alert('Primero entra en «✏️ Editar web» con el botón azul Iniciar sesión con GitHub, y vuelve aquí.');show('edit');return;}
+    $('exb-live-btn').disabled=true;
+    try{
+      const r=await fetch('/api/live',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({on:!liveOn})});
+      if(!r.ok)throw new Error(r.status);
+      const d=await r.json(); liveStatus(d.tiktok);
+    }catch(e){alert('No se pudo cambiar el estado. Revisa tu sesión e inténtalo de nuevo.');}
+    $('exb-live-btn').disabled=false;
+  };
+  // ---- Cerrar sesión + cierre automático por inactividad (5 min, aviso 30 s) ----
+  function logout(){
+    try{
+      Object.keys(localStorage).forEach(k=>{if(/sveltia|decap|netlify|github/i.test(k))localStorage.removeItem(k);});
+      Object.keys(sessionStorage).forEach(k=>{if(/sveltia|decap|netlify|github/i.test(k))sessionStorage.removeItem(k);});
+    }catch(e){}
+    token=''; data=null;
+    location.href='/admin/';
+  }
+  $('tab-logout').onclick=()=>{ if(confirm('¿Cerrar sesión del panel? Tendrás que entrar de nuevo con GitHub.')) logout(); };
+  const IDLE_MS=5*60*1000, WARN_MS=30*1000;
+  let lastActivity=Date.now(), idleWarned=false, idleTick=null;
+  function resetIdle(){ lastActivity=Date.now(); idleWarned=false; $('exb-idle').hidden=true; }
+  ['pointerdown','keydown','input','touchstart','wheel'].forEach(ev=>
+    document.addEventListener(ev,()=>{ if($('exb-idle').hidden) lastActivity=Date.now(); },{passive:true}));
+  $('exb-idle-stay').onclick=resetIdle;
+  setInterval(()=>{
+    if(!findToken()){ $('exb-idle').hidden=true; lastActivity=Date.now(); return; }
+    const idle=Date.now()-lastActivity;
+    if(idle>=IDLE_MS){ logout(); return; }
+    if(idle>=IDLE_MS-WARN_MS){
+      $('exb-idle').hidden=false;
+      $('exb-idle-count').textContent=Math.max(1,Math.ceil((IDLE_MS-idle)/1000));
+    } else $('exb-idle').hidden=true;
+  },1000);
   if(new URLSearchParams(location.search).get('tab')==='estadisticas')show('stats');
   else if(location.hash.startsWith('#/'))show('edit');
   else show('home');

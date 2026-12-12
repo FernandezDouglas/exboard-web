@@ -20,7 +20,8 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     let resp;
-    if (url.pathname === '/api/track' && request.method === 'POST') resp = await track(request, env);
+    if (url.pathname === '/api/live') resp = await live(request, env);
+    else if (url.pathname === '/api/track' && request.method === 'POST') resp = await track(request, env);
     else if (url.pathname === '/api/stats' && request.method === 'GET') resp = await stats(request, env);
     else if (env.ASSETS) resp = await env.ASSETS.fetch(request);
     else resp = new Response('Not found', {status:404});
@@ -69,4 +70,58 @@ async function stats(request, env) {
     days.push({day:d, stats:s});
   }
   return Response.json({configured:true, days});
+}
+
+const LIVE_URLS = {TikTok:'https://www.tiktok.com/@exboard_',Twitch:'https://www.twitch.tv/exboard',Kick:'https://kick.com/exboard'};
+async function tiktokState(env){
+  if(!env.ANALYTICS_KV) return {on:false,until:null};
+  try{ const s=JSON.parse(await env.ANALYTICS_KV.get('live:tiktok')||'null');
+    if(s && s.on && s.until>Date.now()) return s;
+  }catch(e){}
+  return {on:false,until:null};
+}
+async function autoLive(env){
+  // Kick (API pública) y Twitch (decapi) con caché de 60s en KV.
+  if(env.ANALYTICS_KV){
+    try{ const c=JSON.parse(await env.ANALYTICS_KV.get('live:cache')||'null');
+      if(c && c.at>Date.now()-60000) return c.platforms; }catch(e){}
+  }
+  const platforms=[];
+  try{
+    const r=await fetch('https://kick.com/api/v2/channels/exboard',{headers:{'User-Agent':'exboard-live'}});
+    if(r.ok){ const d=await r.json(); if(d && d.livestream) platforms.push('Kick'); }
+  }catch(e){}
+  try{
+    const r=await fetch('https://decapi.me/twitch/uptime/exboard',{headers:{'User-Agent':'exboard-live'}});
+    if(r.ok){ const t=(await r.text()).trim().toLowerCase();
+      if(t && !t.includes('offline') && !t.includes('error')) platforms.push('Twitch'); }
+  }catch(e){}
+  if(env.ANALYTICS_KV) await env.ANALYTICS_KV.put('live:cache',JSON.stringify({at:Date.now(),platforms}),{expirationTtl:300});
+  return platforms;
+}
+async function live(request, env){
+  if(request.method==='GET'){
+    const [tt,auto]=await Promise.all([tiktokState(env),autoLive(env)]);
+    const platforms=[...(tt.on?['TikTok']:[]),...auto];
+    return Response.json({live:platforms.map(p=>({platform:p,url:LIVE_URLS[p]})),
+      tiktok:{on:tt.on,until:tt.until}});
+  }
+  if(request.method!=='POST') return Response.json({error:'metodo'}, {status:405});
+  const origin=request.headers.get('Origin')||'';
+  if(origin){ try{ if(new URL(origin).hostname!==new URL(request.url).hostname) return Response.json({error:'origen'},{status:403}); }catch(e){ return Response.json({error:'origen'},{status:400}); } }
+  const token=(request.headers.get('Authorization')||'').replace(/^Bearer\s+/i,'');
+  if(!token) return Response.json({error:'sin-token'},{status:401});
+  const gh=await fetch('https://api.github.com/user',{headers:{Authorization:'Bearer '+token,'User-Agent':'exboard-live'}});
+  if(!gh.ok) return Response.json({error:'token-invalido'},{status:401});
+  const user=await gh.json().catch(()=>({}));
+  if(user.login!=='FernandezDouglas') return Response.json({error:'no-autorizado'},{status:403});
+  if(!env.ANALYTICS_KV) return Response.json({error:'kv-no-configurado'},{status:503});
+  let data={}; try{ data=await request.json(); }catch(e){}
+  if(data.on){
+    const until=Date.now()+4*60*60*1000;
+    await env.ANALYTICS_KV.put('live:tiktok',JSON.stringify({on:true,until}),{expirationTtl:4*60*60});
+    return Response.json({tiktok:{on:true,until}});
+  }
+  await env.ANALYTICS_KV.delete('live:tiktok');
+  return Response.json({tiktok:{on:false,until:null}});
 }
