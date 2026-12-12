@@ -1,0 +1,74 @@
+/* ============================================================
+   EX — Cerebro del chatbot de ExBoarD
+   Edita este archivo para cambiar respuestas: cada entrada tiene
+   "keywords" (palabras/frases que activan la respuesta),
+   "answer" (texto) y "links" opcionales [{label, href}].
+   No necesita claves ni servidor.
+   ============================================================ */
+window.EX_CHATBOT = {
+  name: "EX",
+  greeting: "¡Hola! Soy EX, el asistente de ExBoarD 🎮 Pregúntame por sus redes, directos, descargas, la tienda o la optimización de PC.",
+  fallback: "Esa todavía no me la sé 😅 Pero seguro ExBoarD te responde en sus redes. También puedes probar con los botones de abajo.",
+  fallbackLinks: [
+    { label: "Ver redes", href: "#redes" },
+    { label: "TikTok @exboard_", href: "https://www.tiktok.com/@exboard_" }
+  ],
+  quickReplies: ["¿Quién es ExBoarD?", "¿Cuándo hace directos?", "Descargar Opti PollRate", "Optimización de PC", "Ver la tienda"],
+  intents: [
+    {
+      keywords: ["quien es", "quién es", "exboard", "bio", "sobre ti", "presentate", "streamer"],
+      answer: "ExBoarD es streamer y gamer, proplayer competitivo de Warzone. Sube videos diarios en español: gameplay, debates, tips y clases, y hace directos casi siempre en TikTok.",
+      links: [{ label: "Conócelo más", href: "#bio" }, { label: "Últimos videos", href: "#noticias" }]
+    },
+    {
+      keywords: ["redes", "tiktok", "instagram", "youtube", "facebook", "seguir", "sigueme", "cuentas", "usuario", "arroba"],
+      answer: "Encuéntralo como @exboard_ en TikTok e Instagram, ExBoarD en YouTube y Facebook, y exboard en Twitch y Kick. Todos los enlaces están en la sección de redes.",
+      links: [{ label: "Ir a redes", href: "#redes" }, { label: "TikTok", href: "https://www.tiktok.com/@exboard_" }, { label: "YouTube", href: "https://www.youtube.com/@ExBoarD" }]
+    },
+    {
+      keywords: ["directo", "directos", "live", "stream", "transmite", "twitch", "kick", "cuando juega", "horario"],
+      answer: "El directo que casi siempre prende es TikTok. A veces también transmite en Twitch y Kick. Sígueme en TikTok y activa las notificaciones para no perderte ninguno 🔴",
+      links: [{ label: "TikTok en vivo", href: "https://www.tiktok.com/@exboard_" }, { label: "Twitch", href: "https://www.twitch.tv/exboard" }, { label: "Kick", href: "https://kick.com/exboard" }]
+    },
+    {
+      keywords: ["descarga", "descargas", "pollrate", "polling", "hz", "control", "mando", "app", "programa", "opti"],
+      answer: "En Descargas tienes Opti PollRate, la herramienta gratuita de ExBoarD para medir en tiempo real a cuántos Hz responde tu control (125, 250, 500 o 1000 Hz) y detectar latencia antes de jugar competitivo.",
+      links: [{ label: "Ir a descargas", href: "#descargas" }]
+    },
+    {
+      keywords: ["tienda", "comprar", "precio", "precios", "producto", "productos", "cuanto cuesta", "cuánto cuesta", "venden"],
+      answer: "En la Tienda ExBoarD encuentras sus productos y servicios con precio y botón de pedido directo. Échale un ojo 👇",
+      links: [{ label: "Ir a la tienda", href: "#tienda" }]
+    },
+    {
+      keywords: ["optimizacion", "optimización", "optimizar", "pc", "fps", "lag", "bios", "windows", "tuning", "rendimiento", "latencia"],
+      answer: "ExBoarD ofrece optimización pro de PC gaming: Windows + tuning seguro de BIOS (XMP/EXPO, ReBAR), GPU y polling rate de control/mouse. El servicio está en la tienda con su precio y botón para pedirlo.",
+      links: [{ label: "Ver optimización en la tienda", href: "#tienda" }, { label: "Descargar Opti PollRate", href: "#descargas" }]
+    },
+    {
+      keywords: ["meta", "clase", "clases", "loadout", "arma", "armas", "warzone", "mw4", "corta", "larga", "codigo", "código"],
+      answer: "Las clases meta actuales están en sus videos: revisa los últimos videos de la página, ahí deja las clases con sus códigos para copiarlas directo 🔫",
+      links: [{ label: "Ver videos", href: "#noticias" }, { label: "YouTube", href: "https://www.youtube.com/@ExBoarD" }]
+    },
+    {
+      keywords: ["video", "videos", "ultimo", "último", "nuevo", "noticias", "publica"],
+      answer: "Publica videos a diario, normalmente a las 12:30 PM y 7:00 PM (hora de Chicago). Los más recientes están en la sección de videos de esta página.",
+      links: [{ label: "Últimos videos", href: "#noticias" }]
+    },
+    {
+      keywords: ["contacto", "contactar", "mensaje", "escribir", "hablar", "correo", "email", "whatsapp"],
+      answer: "La forma más rápida de hablar con ExBoarD es por mensaje en sus redes (TikTok o Instagram @exboard_) o con el botón de pedido de la tienda si es por un servicio.",
+      links: [{ label: "Ver redes", href: "#redes" }, { label: "Ir a la tienda", href: "#tienda" }]
+    },
+    {
+      keywords: ["hola", "buenas", "hey", "que tal", "qué tal", "saludos"],
+      answer: "¡Hola! 👋 Soy EX. ¿Buscas los directos, las descargas, la tienda o info de optimización de PC?",
+      links: []
+    },
+    {
+      keywords: ["gracias", "genial", "perfecto", "excelente"],
+      answer: "¡De nada! 🔥 Nos vemos en el directo de TikTok.",
+      links: [{ label: "TikTok @exboard_", href: "https://www.tiktok.com/@exboard_" }]
+    }
+  ]
+};
