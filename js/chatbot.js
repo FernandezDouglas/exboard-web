@@ -32,7 +32,7 @@
   button.setAttribute("aria-label", "Abrir chat con EX, asistente de ExBoarD");
   button.setAttribute("aria-expanded", "false");
   button.setAttribute("aria-controls", "exchatPanel");
-  var btnImg = el("img"); btnImg.src = "assets/logo-e.png"; btnImg.alt = ""; btnImg.setAttribute("aria-hidden", "true");
+  var btnImg = el("img"); btnImg.src = "assets/ex-avatar.png"; btnImg.className = "exchat-face"; btnImg.alt = ""; btnImg.setAttribute("aria-hidden", "true");
   button.appendChild(btnImg);
   button.appendChild(el("span", "exchat-btn-label", "EX"));
 
@@ -43,7 +43,7 @@
   panel.hidden = true;
 
   var header = el("div", "exchat-header");
-  var hImg = el("img", "exchat-avatar"); hImg.src = "assets/logo-e.png"; hImg.alt = "";
+  var hImg = el("img", "exchat-avatar"); hImg.src = "assets/ex-avatar.png"; hImg.alt = "";
   var hText = el("div", "exchat-header-text");
   hText.appendChild(el("strong", "", "EX"));
   hText.appendChild(el("span", "", "Asistente de ExBoarD · en línea"));
@@ -89,14 +89,21 @@
   }
   function addMsg(text, who, links) {
     var msg = el("div", "exchat-msg exchat-" + who);
-    msg.appendChild(el("p", "", text));
-    addLinks(msg, links);
+    if (who.indexOf("bot") === 0) {
+      var face = el("img", "exchat-msg-face"); face.src = "assets/ex-avatar.png"; face.alt = ""; face.setAttribute("aria-hidden", "true");
+      msg.appendChild(face);
+    }
+    var body = el("div", "exchat-msg-body");
+    body.appendChild(el("p", "", text));
+    msg.appendChild(body);
+    addLinks(body, links);
     log.appendChild(msg);
     log.scrollTop = log.scrollHeight;
     return msg;
   }
   function reply(text) {
-    var typing = addMsg("EX está escribiendo…", "bot exchat-typing");
+    var typing = addMsg("", "bot exchat-typing");
+    typing.querySelector("p").innerHTML = "EX está escribiendo <span class=\"exchat-dots\"><i></i><i></i><i></i></span>";
     setTimeout(function () {
       typing.remove();
       var intent = findIntent(text);
@@ -125,7 +132,7 @@
     button.setAttribute("aria-label", open ? "Cerrar chat con EX" : "Abrir chat con EX, asistente de ExBoarD");
     root.classList.toggle("open", open);
     if (open) {
-      if (!greeted) { greeted = true; addMsg(data.greeting, "bot"); }
+      if (!greeted) { greeted = true; var g = addMsg(data.greeting, "bot"); g.classList.add("exchat-greet"); }
       input.focus();
     } else {
       button.focus();

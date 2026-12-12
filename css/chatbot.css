@@ -2,14 +2,14 @@
 .exchat { position: fixed; right: 16px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 1000; font-family: Rajdhani, system-ui, sans-serif; }
 .exchat-btn { display: flex; align-items: center; gap: 8px; padding: 8px 16px 8px 8px; border: 1px solid rgba(0,229,255,.55); border-radius: 999px; cursor: pointer; color: #fff; background: linear-gradient(135deg, rgba(0,229,255,.22), rgba(124,77,255,.35)), #0a0e27; box-shadow: 0 10px 32px rgba(0,229,255,.35), 0 4px 14px rgba(0,0,0,.5); transition: transform .25s ease, box-shadow .25s ease; }
 .exchat-btn:hover, .exchat-btn:focus-visible { transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 36px rgba(124,77,255,.55); outline: none; }
-.exchat-btn img { width: 38px; height: 38px; object-fit: contain; border-radius: 50%; background: #04050d; }
+.exchat-btn img { width: 44px; height: 44px; object-fit: cover; border-radius: 50%; }
 .exchat-btn-label { font-family: Orbitron, sans-serif; font-weight: 800; letter-spacing: .08em; }
 .exchat-panel { position: absolute; right: 0; bottom: 68px; width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100dvh - 180px)); display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; border: 1px solid rgba(0,229,255,.4); background: #070a1d; color: #eef2ff; box-shadow: 0 24px 60px rgba(0,0,0,.65), 0 0 0 1px rgba(124,77,255,.15); animation: exchat-in .28s ease both; }
 .exchat-panel[hidden] { display: none; }
 @keyframes exchat-in { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .exchat-panel { animation: none; } .exchat-btn { transition: none; } }
 .exchat-header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: linear-gradient(90deg, rgba(0,229,255,.25), rgba(124,77,255,.35)); border-bottom: 1px solid rgba(0,229,255,.3); }
-.exchat-avatar { width: 42px; height: 42px; object-fit: contain; border-radius: 50%; background: #04050d; }
+.exchat-avatar { width: 46px; height: 46px; object-fit: cover; border-radius: 50%; }
 .exchat-header-text { display: flex; flex-direction: column; flex: 1; line-height: 1.15; }
 .exchat-header-text strong { font-family: Orbitron, sans-serif; letter-spacing: .1em; }
 .exchat-header-text span { font-size: .85rem; opacity: .85; }
@@ -33,3 +33,23 @@
 .exchat-send { border: none; border-radius: 12px; padding: 10px 16px; cursor: pointer; font: inherit; font-weight: 700; color: #04050d; background: linear-gradient(135deg, #00e5ff, #7c4dff); }
 .exchat-send:hover, .exchat-send:focus-visible { filter: brightness(1.12); outline: none; }
 @media (max-width: 480px) { .exchat { right: 12px; } .exchat-panel { width: calc(100vw - 24px); } }
+
+/* Cara animada de ExBoarD */
+@keyframes exchat-float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
+.exchat-btn .exchat-face { animation: exchat-float 3.2s ease-in-out infinite; }
+.exchat-btn { position: relative; }
+.exchat-btn::after { content: ""; position: absolute; left: 8px; top: 50%; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; border: 2px solid rgba(0,229,255,.7); animation: exchat-ring 2.4s ease-out infinite; pointer-events: none; }
+@keyframes exchat-ring { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.45); opacity: 0; } }
+.exchat.open .exchat-btn .exchat-face { animation: exchat-wave .7s ease-in-out 2; }
+@keyframes exchat-wave { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-9deg) scale(1.08); } 75% { transform: rotate(9deg) scale(1.08); } }
+.exchat-header .exchat-avatar { animation: exchat-float 3.2s ease-in-out infinite; }
+.exchat-msg { display: flex; gap: 8px; align-items: flex-end; }
+.exchat-user { flex-direction: row; }
+.exchat-msg-face { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex: none; }
+.exchat-greet .exchat-msg-face { animation: exchat-wave .7s ease-in-out 2; }
+.exchat-typing .exchat-msg-face { animation: exchat-bob .8s ease-in-out infinite; }
+@keyframes exchat-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.exchat-dots i { display: inline-block; width: 5px; height: 5px; margin-left: 3px; border-radius: 50%; background: #7df3ff; animation: exchat-dot 1s ease-in-out infinite; }
+.exchat-dots i:nth-child(2) { animation-delay: .15s; } .exchat-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes exchat-dot { 0%,100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(-4px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .exchat-btn .exchat-face, .exchat-btn::after, .exchat-header .exchat-avatar, .exchat-greet .exchat-msg-face, .exchat-typing .exchat-msg-face, .exchat-dots i { animation: none; } }
