@@ -10,7 +10,8 @@ function secure(resp, pathname) {
   h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), hid=(self)');
   h.set('Content-Security-Policy', pathname.startsWith('/admin') ? CSP_ADMIN : CSP_SITE);
   if (pathname.startsWith('/api/')) h.set('Cache-Control', 'no-store');
-  return new Response(resp.body, {status: resp.status, statusText: resp.statusText, headers: h});
+  const nullBody=[101,204,205,304].includes(resp.status);
+  return new Response(nullBody?null:resp.body, {status: resp.status, statusText: resp.statusText, headers: h});
 }
 export default {
   async fetch(request, env) {
@@ -21,7 +22,7 @@ export default {
     }
     let resp;
     if (url.pathname === '/api/live') resp = await live(request, env);
-    else if (url.pathname === '/api/track' && request.method === 'POST') { try{ resp = await track(request, env); }catch(e){ resp = Response.json({error:String(e&&e.message||e)},{status:500}); } }
+    else if (url.pathname === '/api/track' && request.method === 'POST') { try{ resp = await track(request, env); }catch(e){ resp = Response.json({error:'track'},{status:500}); } }
     else if (url.pathname === '/api/stats' && request.method === 'GET') resp = await stats(request, env);
     else if (env.ASSETS) resp = await env.ASSETS.fetch(request);
     else resp = new Response('Not found', {status:404});
@@ -30,7 +31,7 @@ export default {
 };
 const cleanKey = (v, max) => String(v||'').replace(/[^\w\-.:/ áéíóúñÁÉÍÓÚÑ]/g,'').slice(0,max);
 async function track(request, env) {
-  if (!env.ANALYTICS_KV) return new Response('kv-not-configured', {status:204});
+  if (!env.ANALYTICS_KV) return new Response(null, {status:204});
   const origin = request.headers.get('Origin') || '';
   if (origin) { try { if (new URL(origin).hostname !== new URL(request.url).hostname) return new Response('bad', {status:403}); } catch(e) { return new Response('bad', {status:400}); } }
   let data = {};
@@ -60,7 +61,7 @@ async function track(request, env) {
   const hour = new Intl.DateTimeFormat('en-US',{hour:'2-digit',hour12:false,timeZone:'America/Chicago'}).format(new Date()).slice(0,2);
   if(!s.hours||typeof s.hours!=='object')s.hours={}; if(type==='pageview') bump(s.hours, hour);
   await env.ANALYTICS_KV.put(key, JSON.stringify(s), {expirationTtl: 60*60*24*400});
-  return new Response('ok', {status:204});
+  return new Response(null, {status:204});
 }
 async function stats(request, env) {
   const token = (request.headers.get('Authorization')||'').replace(/^Bearer\s+/i,'');
