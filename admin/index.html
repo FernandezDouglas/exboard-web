@@ -46,15 +46,64 @@
 #exb-help{position:fixed;top:56px;left:0;right:0;height:42px;z-index:99997;display:flex;align-items:center;gap:8px;padding:0 14px;background:#0d0e26;border-bottom:1px solid var(--line);color:var(--mut);font-family:system-ui,sans-serif;font-size:13px;overflow-x:auto;white-space:nowrap}
 #exb-help b{color:var(--txt)}
 @media(max-width:760px){#exb-help{font-size:12px;padding:0 8px}}
+#exb-home{position:fixed;inset:98px 0 0 0;z-index:99998;overflow:auto;background:radial-gradient(900px 420px at 15% -5%,rgba(0,229,255,.16),transparent 60%),radial-gradient(900px 420px at 90% 0%,rgba(124,77,255,.2),transparent 60%),var(--bg);color:var(--txt);font-family:system-ui,sans-serif}
+#exb-home .wrap{max-width:1120px;margin:auto;padding:28px 16px 70px}
+#exb-home h1{font-size:32px;margin:0 0 6px}#exb-home h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+#exb-home .sub{color:var(--mut);margin:0 0 18px;font-size:16px}
+#exb-home .status{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+#exb-home .pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px}
+#exb-home .dot{color:var(--green)}
+#exb-home input{width:100%;padding:15px 18px;border-radius:16px;border:1px solid #33336b;background:#0b0c20;color:var(--txt);font-size:16px;margin:8px 0 18px}
+#exb-home input:focus{outline:2px solid var(--cyan)}
+#exb-home .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+#exb-home .big{text-align:left;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:20px;color:var(--txt);cursor:pointer;font-family:inherit;transition:.2s;position:relative;overflow:hidden}
+#exb-home .big:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+#exb-home .big:hover{border-color:var(--cyan);transform:translateY(-2px)}
+#exb-home .ico{font-size:34px}#exb-home .big b{display:block;font-size:19px;margin:8px 0 4px}
+#exb-home .big span{color:var(--mut);font-size:14px;line-height:1.4}
+#exb-home h2{font-size:18px;margin:28px 0 12px}
+#exb-home .links{display:flex;gap:10px;flex-wrap:wrap}
+#exb-home .links a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:11px 16px;color:var(--txt);text-decoration:none;font-weight:700;font-size:14px}
+#exb-home .links a:hover{border-color:var(--cyan)}
+#exb-home .help{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;color:var(--mut);line-height:1.6}
+#exb-home .help b{color:var(--txt)}
+@media(max-width:760px){#exb-home h1{font-size:26px}#exb-home .grid{grid-template-columns:1fr 1fr}#exb-home .big{padding:16px}}
+
 </style>
 </head>
 <body>
 <nav id="exb-bar">
   <span class="brand">Panel <span>ExBoarD</span></span>
-  <button id="tab-edit" class="active" type="button">✏️ Editar web</button>
+  <button id="tab-home" class="active" type="button">🏠 Inicio</button><button id="tab-edit" type="button">✏️ Editar web</button>
   <button id="tab-stats" type="button">📊 Estadísticas</button>
 </nav>
 <div id="exb-help"><span>👉 <b>1.</b> Elige una sección</span><span>·</span><span><b>2.</b> Cambia el texto o archivo</span><span>·</span><span><b>3.</b> Pulsa <b>Guardar/Publicar</b></span><span>·</span><span>⏱️ Tu web se actualiza en 1–2 minutos</span><span>·</span><span>🔒 Solo tu GitHub puede entrar. ¿Agregar a alguien? Pídeselo a Muse: se agrega a la lista segura y como colaborador, sin panel público.</span></div>
+
+<section id="exb-home">
+ <div class="wrap">
+  <h1>Hola, <span>ExBoarD</span> 👋</h1>
+  <p class="sub">¿Qué quieres hacer hoy? Toca una tarjeta y listo.</p>
+  <div class="status"><span class="pill"><span class="dot">●</span> <span id="exb-webstatus">Revisando tu web…</span></span><span class="pill">🕐 Última publicación: <b id="exb-lastpub">cargando…</b></span></div>
+  <input id="exb-search" type="search" placeholder="🔎 Buscar: textos, tienda, estadísticas, discord, correo…" aria-label="Buscar en el panel">
+  <div class="grid" id="exb-cards">
+   <button class="big" data-go="textos" data-search="textos portada bio redes editar palabras"><div class="ico">📝</div><b>Textos</b><span>Portada, Bio y frases de tu web</span></button>
+   <button class="big" data-go="descargas" data-search="descargas programas app opti pollrate exe"><div class="ico">⬇️</div><b>Descargas</b><span>Tus programas gratis</span></button>
+   <button class="big" data-go="tienda" data-search="tienda productos precio optimizacion vender whatsapp"><div class="ico">🛒</div><b>Tienda</b><span>Productos y precios</span></button>
+   <button class="big" data-go="stats" data-search="estadisticas visitas clics paises calificaciones"><div class="ico">📊</div><b>Estadísticas</b><span>Visitas, clics y calificaciones</span></button>
+   <a class="big" href="/" target="_blank" rel="noopener" style="text-decoration:none" data-search="ver mi web pagina sitio exboardgaming"><div class="ico">🌐</div><b>Ver mi web</b><span>exboardgaming.com en otra pestaña</span></a>
+  </div>
+  <h2>⚡ Enlaces rápidos</h2>
+  <div class="links">
+   <a href="/herramientas" target="_blank" rel="noopener" data-search="herramientas mando polling drift calibracion">🎮 Herramientas</a>
+   <a href="https://discord.gg/UF9n665pkH" target="_blank" rel="noopener" data-search="discord servidor team">💬 Discord</a>
+   <a href="mailto:contacto@exboardgaming.com" data-search="correo contacto email">📧 contacto@exboardgaming.com</a>
+   <a href="mailto:colaboraciones@exboardgaming.com" data-search="correo colaboraciones marcas patrocinio email">🤝 colaboraciones@exboardgaming.com</a>
+   <a href="/admin/?tab=estadisticas" data-search="estadisticas">📊 Estadísticas</a>
+  </div>
+  <h2>❓ Ayuda corta</h2>
+  <div class="help"><b>Para cambiar algo:</b> toca una tarjeta → cambia → <b>Guardar/Publicar</b> → en 1–2 minutos se ve en tu web.<br><b>Seguridad:</b> solo tu GitHub puede editar. No compartas tu contraseña ni códigos con nadie.<br><b>¿Algo se ve mal?</b> No borres nada: avísale a Muse y lo revisamos.</div>
+ </div>
+</section>
 <section id="exb-stats" hidden>
   <div class="wrap">
     <h1>📊 Estadísticas <span>ExBoarD</span></h1>
@@ -206,20 +255,57 @@
   }
   // Navegación: SOLO mostrar/ocultar la capa de estadísticas.
   // Nunca tocar location.hash: Sveltia CMS lo usa para sus rutas y pisarlo rompía el editor.
-  function show(stats){
-    $('exb-stats').hidden=!stats;
-    $('tab-stats').classList.toggle('active',stats);
-    $('tab-edit').classList.toggle('active',!stats);
-    document.body.style.overflow=stats?'hidden':'';
-    if(stats)load();
+  function show(view){
+    $('exb-home').hidden=view!=='home';
+    $('exb-stats').hidden=view!=='stats';
+    $('tab-home').classList.toggle('active',view==='home');
+    $('tab-stats').classList.toggle('active',view==='stats');
+    $('tab-edit').classList.toggle('active',view==='edit');
+    document.body.style.overflow=view==='edit'?'':'hidden';
+    if(view==='stats')load();
   }
-  $('tab-stats').onclick=()=>show(true);
-  $('tab-edit').onclick=()=>show(false);
+  function goCollection(label){
+    show('edit');
+    let tries=0;
+    const iv=setInterval(()=>{
+      tries++;
+      const els=[...document.querySelectorAll('a,button,[role="button"],li')];
+      const el=els.find(e=>e.offsetParent!==null&&e.textContent.includes(label)&&!e.closest('#exb-bar,#exb-home,#exb-stats,#exb-help'));
+      if(el){el.click();clearInterval(iv);}
+      if(tries>25)clearInterval(iv);
+    },300);
+  }
+  $('tab-home').onclick=()=>show('home');
+  $('tab-stats').onclick=()=>show('stats');
+  $('tab-edit').onclick=()=>show('edit');
+  document.querySelectorAll('#exb-cards [data-go]').forEach(c=>c.onclick=()=>{
+    const g=c.dataset.go;
+    if(g==='stats')show('stats');
+    else if(g==='textos')goCollection('Textos de la página');
+    else if(g==='descargas')goCollection('Descargas (programas gratis)');
+    else if(g==='tienda')goCollection('Tienda (productos)');
+  });
+  $('exb-search').addEventListener('input',e=>{
+    const q=e.target.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    document.querySelectorAll('#exb-cards > *, #exb-home .links a').forEach(el=>{
+      const hay=(el.dataset.search||el.textContent).toLowerCase();
+      el.style.display=(!q||hay.includes(q))?'':'none';
+    });
+  });
+  fetch('/',{method:'HEAD'}).then(r=>{$('exb-webstatus').textContent=r.ok?'Tu web está en línea':'Tu web respondió con error';})
+    .catch(()=>{$('exb-webstatus').textContent='No se pudo revisar tu web';});
+  fetch('https://api.github.com/repos/FernandezDouglas/exboard-web/commits/main')
+    .then(r=>r.json()).then(d=>{
+      const dt=new Date(d.commit.committer.date);
+      $('exb-lastpub').textContent=dt.toLocaleString('es',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    }).catch(()=>{$('exb-lastpub').textContent='no disponible';});
   $('exb-go').onclick=()=>load($('exb-tok').value.trim());
   $('exb-refresh').onclick=()=>load();
   $('range-7').onclick=()=>{range=7;render();};
   $('range-30').onclick=()=>{range=30;render();};
-  if(new URLSearchParams(location.search).get('tab')==='estadisticas')show(true);
+  if(new URLSearchParams(location.search).get('tab')==='estadisticas')show('stats');
+  else if(location.hash.startsWith('#/'))show('edit');
+  else show('home');
 })();
 </script>
 </body>
