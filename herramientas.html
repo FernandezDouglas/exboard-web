@@ -73,7 +73,42 @@
 <p>Deja los joysticks quietos, sin tocarlos, durante 3 segundos.</p>
 <button id="driftBtn" class="btn btn-grad" type="button">Medir drift (3 s)</button>
 <p id="driftResult" class="drift">Aún sin medir.</p>
-<p class="warn">⚠️ El drift suele ser desgaste mecánico. Calibrar sin cambiar las piezas puede ayudar un tiempo, pero también puede empeorar el problema sin forma de deshacerlo. Esta herramienta solo mide, no escribe nada en tu mando.</p></section>
+<p class="warn">⚠️ El drift suele ser desgaste mecánico. Calibrar sin cambiar las piezas puede ayudar un tiempo, pero también puede empeorar el problema sin forma de deshacerlo. Este test solo mide; la calibración de abajo sí escribe y lleva su propia alerta.</p></section>
+<section class="card cal-card" id="calibracion"><h2>🛠️ Calibración de mando PlayStation (DualShock 4 / DualSense)</h2>
+<div class="cal-alert" role="alert">
+<p class="cal-alert-title">🚨 ALERTA: ESTO ESCRIBE DENTRO DE TU MANDO — BAJO TU RESPONSABILIDAD 🚨</p>
+<p>Esta herramienta envía los comandos de calibración internos del mando. <b>No es una herramienta oficial de Sony</b> y ExBoarD no se hace responsable de daños. Léelo completo antes de tocar nada:</p>
+<ul>
+<li><b>Riesgo real:</b> una calibración mal hecha o interrumpida puede dejar los sticks peor que antes, y al guardar permanente <b>no hay botón para volver atrás</b> (tocaría recalibrar).</li>
+<li><b>Garantía:</b> Sony puede considerar una calibración guardada una modificación no autorizada. Si tu mando está en garantía, habla primero con el soporte de Sony.</li>
+<li><b>El drift mecánico no se arregla calibrando:</b> si el potenciómetro está gastado, la calibración ayuda un tiempo o empeora el problema. Lo correcto es limpiar o cambiar el módulo del stick y calibrar después.</li>
+<li><b>Requisitos:</b> mando Sony <b>original</b> (los clones se bloquean: escribir en ellos puede dañarlos), cable USB <b>de datos</b> (Bluetooth no sirve), batería <b>30% o más</b>, Chrome o Edge en PC/Mac. Cierra Steam, DS4Windows y otras pestañas que usen el mando.</li>
+<li><b>Durante el proceso:</b> no desenchufes el cable ni cierres la página, sobre todo al guardar.</li>
+</ul>
+<p><b>Cómo funciona aquí, lo más seguro posible:</b> primero se calibra en modo <b>temporal</b> (solo memoria: si apagas el mando o pulsas Deshacer, vuelve la calibración anterior). Pruebas en un juego y solo si quedó mejor escribes <b>SAVE</b> para guardarlo permanente en el mando, válido en cualquier PC y en la consola.</p>
+</div>
+<label class="cal-check"><input type="checkbox" id="calAccept"> Entiendo el riesgo y acepto que es <b>bajo mi responsabilidad</b>.</label>
+<label class="cal-check"><input type="checkbox" id="calBattery"> Mi mando tiene <b>30% o más de batería</b> y está conectado con <b>cable USB de datos</b>.</label>
+<label class="cal-check"><input type="checkbox" id="calClone"> Mi mando es <b>Sony original</b> (no clon) y entiendo lo de la garantía.</label>
+<p><button id="calConnect" class="btn btn-grad" type="button" disabled>Conectar mando para calibrar</button></p>
+<p id="calStatus" class="status">Marca las tres casillas para empezar.</p>
+<ol class="steps">
+<li><b>Centro</b><span>Deja el mando plano, suelta los sticks y pulsa calibrar centro. Se mide solo.</span></li>
+<li><b>Rango</b><span>Inicia, gira ambos sticks a fondo 4 vueltas y finaliza.</span></li>
+<li><b>Prueba</b><span>Revisa el test de arriba o juega un rato. ¿Peor? Deshacer. ¿Mejor? Guarda.</span></li>
+<li><b>Guardar</b><span>Escribe SAVE y confirma dos veces. Luego desenchufa 10 segundos.</span></li>
+</ol>
+<p class="cal-actions">
+<button id="calCenter" class="btn btn-grad" type="button" disabled>1 · Calibrar centro (temporal)</button>
+<button id="calRange" class="btn btn-grad" type="button" disabled>2 · Iniciar rango</button>
+<button id="calRangeEnd" class="btn btn-ghost" type="button" disabled>Finalizar rango</button>
+<button id="calUndo" class="btn btn-ghost" type="button" disabled>↩️ Deshacer (reinicia el mando)</button>
+</p>
+<p class="cal-save"><label>Para guardar permanente escribe <b>SAVE</b>: <input id="calSaveText" type="text" autocomplete="off" placeholder="SAVE"></label>
+<button id="calSave" class="btn cal-save-btn" type="button" disabled>💾 Guardar permanente</button></p>
+<p id="calLog" class="drift" aria-live="polite"></p>
+<p class="hint">Protocolo basado en el proyecto abierto <a href="https://dualshock-tools.github.io/" target="_blank" rel="noopener">DualShock Calibration GUI</a> (licencia MIT, ver <a href="/LICENSE-THIRD-PARTY.txt">licencia</a>). Sin telemetría: todo pasa entre tu navegador y tu mando.</p>
+</section>
 </main>
-<script src="js/herramientas.js" defer></script><script src="js/chatbot-data.js" defer></script><script src="js/chatbot.js" defer></script>
+<script src="js/herramientas.js" defer></script><script src="js/calibracion.js" defer></script><script src="js/chatbot-data.js" defer></script><script src="js/chatbot.js" defer></script>
 </body></html>

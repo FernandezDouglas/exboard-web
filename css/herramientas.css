@@ -30,3 +30,14 @@
 .steps b{display:block;margin:4px 0}.steps span{color:#cfd8ff}
 .circ-wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:14px}
 #circ{background:#0a0620;border-radius:16px;max-width:100%;height:auto}
+.cal-card{border-color:#ff525288}
+.cal-alert{background:linear-gradient(180deg,#4a0d16,#2a0810);border:2px solid #ff5252;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 0 24px #ff525244}
+.cal-alert-title{font:800 1.15rem Orbitron,sans-serif;color:#ffb300;text-align:center;margin:0 0 10px}
+.cal-alert li{margin:6px 0}
+.cal-check{display:block;margin:10px 0;cursor:pointer}
+.cal-check input{width:20px;height:20px;vertical-align:-4px;accent-color:#ff5252}
+.cal-actions{display:flex;flex-wrap:wrap;gap:10px}
+.cal-save{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cal-save input{background:#0d0826;border:2px solid #ffb300;border-radius:10px;color:#fff;padding:10px;font:800 1rem Orbitron,sans-serif;width:110px;text-transform:uppercase}
+.cal-save-btn{background:linear-gradient(90deg,#ff5252,#ffb300);color:#1a0505;font-weight:800}
+button:disabled{opacity:.4;cursor:not-allowed}
