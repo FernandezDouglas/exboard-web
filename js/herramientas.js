@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);let padIndex=null,lastSig="",lastT=0,intervals=[],hzHist=[],hidCount=0,hidLast=performance.now(),hidHz=0;
 const names=["✕/A","○/B","□/X","△/Y","L1","R1","L2","R2","Share","Options","L3","R3","↑","↓","←","→","PS/Home","Touchpad"];
 $("buttons").innerHTML=names.map((n,i)=>`<i id="b${i}">${n}</i>`).join("");
-addEventListener("gamepadconnected",e=>{padIndex=e.gamepad.index;$("status").textContent="✅ Mando detectado: "+e.gamepad.id});
+addEventListener("gamepadconnected",e=>{window.exbTrack&&exbTrack("mando",true);padIndex=e.gamepad.index;$("status").textContent="✅ Mando detectado: "+e.gamepad.id});
 addEventListener("gamepaddisconnected",()=>{padIndex=null;$("status").textContent="⏳ Mando desconectado. Conéctalo por cable y pulsa un botón."});
 $("hidBtn").onclick=async()=>{if(!navigator.hid){$("status").textContent="⚠️ WebHID no disponible: usa Chrome o Edge en PC.";return}
 try{const devs=await navigator.hid.requestDevice({filters:[]});if(!devs.length)return;const d=devs[0];await d.open();
@@ -25,7 +25,7 @@ $("l2v").textContent=Math.round(l2*100)+"%";$("r2v").textContent=Math.round(r2*1
 const sig=gp.axes.map(v=>v.toFixed(3)).join()+gp.buttons.map(b=>b.value.toFixed(2)).join();
 if(sig!==lastSig){if(lastT){const dt=now-lastT;if(dt>0&&dt<100)intervals.push(dt);if(intervals.length>240)intervals.shift()}lastSig=sig;lastT=now}
 if(intervals.length>10&&!hidHz){const avg=intervals.reduce((a,b)=>a+b)/intervals.length;pushHz(1000/avg)}}
-function pushHz(hz){hz=Math.round(hz);$("hz").textContent=hz;hzHist.push(hz);if(hzHist.length>90)hzHist.shift();
+function pushHz(hz){window.exbTrack&&exbTrack("polling",true);hz=Math.round(hz);$("hz").textContent=hz;hzHist.push(hz);if(hzHist.length>90)hzHist.shift();
 $("hzAvg").textContent=Math.round(hzHist.reduce((a,b)=>a+b)/hzHist.length);draw()}
 function draw(){const c=$("chart"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
 const max=Math.max(250,...hzHist)*1.15;x.strokeStyle="#00e5ff";x.lineWidth=3;x.beginPath();
@@ -33,7 +33,7 @@ hzHist.forEach((v,i)=>{const px=i/(89)*c.width,py=c.height-(v/max)*c.height;i?x.
 x.fillStyle="#fff";x.font="16px Rajdhani";[125,250,500,1000].forEach(v=>{if(v<max)x.fillText(v+" Hz",8,c.height-(v/max)*c.height)})}
 $("driftBtn").onclick=()=>{let maxL=0,maxR=0,n=0;$("driftResult").textContent="Midiendo… no toques los joysticks.";
 const t=setInterval(()=>{const gp=padIndex!==null?navigator.getGamepads()[padIndex]:null;if(gp){maxL=Math.max(maxL,Math.hypot(gp.axes[0],gp.axes[1]));maxR=Math.max(maxR,Math.hypot(gp.axes[2],gp.axes[3]));n++}
-if(n>=30){clearInterval(t);const m=Math.max(maxL,maxR),pct=(m*100).toFixed(1);
+if(n>=30){clearInterval(t);if(n)window.exbTrack&&exbTrack("drift");const m=Math.max(maxL,maxR),pct=(m*100).toFixed(1);
 $("driftResult").textContent=!n?"⚠️ No se detectó mando.":m<0.03?`✅ Sin drift (${pct}%). Tus sticks reposan en el centro.`:
 m<0.10?`🟡 Drift leve (${pct}%). Izquierdo ${(maxL*100).toFixed(1)}% · Derecho ${(maxR*100).toFixed(1)}%.`:
 `🔴 Drift severo (${pct}%). Izquierdo ${(maxL*100).toFixed(1)}% · Derecho ${(maxR*100).toFixed(1)}%. Probable desgaste mecánico.`}},100)};
@@ -60,7 +60,7 @@ if(circPhase===1){circCenter.L.push([lx,ly]);circCenter.R.push([rx,ry]);circDraw
 if(el>=2){circPhase=2;circT0=performance.now();$("circResult").textContent="🔄 Fase 2: gira cada stick a fondo en círculos lentos, 3 vueltas por stick."}return}
 circPts.L.push([lx,ly]);circPts.R.push([rx,ry]);circDraw();
 const done=k=>{const q=[0,0,0,0];circPts[k].forEach(([a,b])=>{const r=Math.hypot(a,b);let i=b<0?(a>=0?0:1):(a<0?2:3);q[i]=Math.max(q[i],r)});return q};
-if(el>=12){circRec=false;$("circBtn").textContent="Medir de nuevo";
+if(el>=12){circRec=false;window.exbTrack&&exbTrack("circularidad");$("circBtn").textContent="Medir de nuevo";
 const rep=k=>{const q=done(k),cen=circCenter[k],mx=cen.reduce((s,v)=>s+v[0],0)/cen.length,my=cen.reduce((s,v)=>s+v[1],0)/cen.length;
 const off=Math.hypot(mx,my),min=Math.min(...q),avg=q.reduce((a,b)=>a+b)/4,pct=avg*100;
 $("circPct"+k).textContent=pct.toFixed(0)+"%";

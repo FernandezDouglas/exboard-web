@@ -159,6 +159,7 @@
         <div class="card"><h2>🧭 De dónde llegan</h2><div id="exb-refs"></div></div>
         <div class="card"><h2>🕐 Horas pico</h2><div id="exb-hours"></div></div>
         <div class="card"><h2>⭐ Calificaciones de apps</h2><div id="exb-ratings"></div></div>
+        <div class="card"><h2>🎮 Herramientas</h2><div id="exb-tools-kpis"></div><div id="exb-tools"></div><p class="mut">Usos anónimos, sin datos del mando ni de la persona. Calibración completada = guardada permanente.</p></div>
       </div>
       <div class="card"><h2>🖱️ Todos los clics</h2><div id="exb-clicks"></div></div>
     </div>
@@ -260,6 +261,16 @@
     Object.entries(hours).sort().forEach(([h,v])=>hourObj[h+':00']=v);
     bars($('exb-hours'),hourObj,null,true);
     if(!Object.keys(hours).length)$('exb-hours').innerHTML='<p class="empty">Las horas pico se empiezan a medir desde hoy. Vuelve mañana.</p>';
+    const toolNames={abrir:'🚪 Abrir Herramientas',mando:'🎮 Prueba de mando',polling:'⚡ Polling rate',drift:'🕹️ Drift',circularidad:'⭕ Circularidad',calibracion_inicio:'🛠️ Calibraciones iniciadas',calibracion_completada:'✅ Calibraciones completadas'};
+    const toolsRange=merge(days,'tools'), toolsObj={};
+    Object.keys(toolNames).forEach(k=>{if(toolsRange[k])toolsObj[toolNames[k]]=toolsRange[k];});
+    bars($('exb-tools'),toolsObj);
+    if(!Object.keys(toolsObj).length)$('exb-tools').innerHTML='<p class="empty">Sin usos registrados todavía. Se empieza a medir desde hoy.</p>';
+    const toolSum=(arr,k)=>sumDays(arr,s=>(s.tools||{})[k]||0);
+    $('exb-tools-kpis').innerHTML='<div class="kpis" style="margin-bottom:12px">'+
+      [['Hoy','abrir',all.slice(-1)],['7 días','abrir',all.slice(-7)],['30 días','abrir',all],
+       ['Calibraciones hoy','calibracion_inicio',all.slice(-1)],['Completadas 30 días','calibracion_completada',all]]
+      .map(([l,k,arr])=>'<div class="kpi"><div class="num">'+fmt(toolSum(arr,k))+'</div><div class="lbl">'+l+(k==='abrir'?' · aperturas':'')+'</div></div>').join('')+'</div>';
     bars($('exb-clicks'),labels,k=>k.replace('click_red:','Red · ').replace('click_descarga:','Descarga · ').replace('click_tienda:','Tienda · ').replace('click_externo:','Externo · '));
     $('exb-empty').textContent=!data.configured?'⚠️ Almacenamiento aún no conectado.':(!d30?'Sin visitas registradas todavía. Midiendo desde hoy; vuelve mañana.':'');
     $('range-7').className='btn'+(range===7?'':' ghost');

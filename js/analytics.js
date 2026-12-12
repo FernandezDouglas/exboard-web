@@ -17,7 +17,13 @@
       else{fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){});}
     }catch(e){}
   }
+  var seen={};
+  window.exbTrack=function(label,once){
+    if(once){if(seen[label])return;seen[label]=1;}
+    send('herramienta',label);
+  };
   send('pageview',document.title);
+  if(location.pathname.indexOf('/herramientas')===0)window.exbTrack('abrir');
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]'); if(!a)return;
     var h=a.href||'';

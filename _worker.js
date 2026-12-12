@@ -36,7 +36,9 @@ async function track(request, env) {
   let data = {};
   try { data = await request.json(); } catch(e) { return new Response('bad', {status:400}); }
   const type = String(data.type||'').slice(0,30);
-  if (!['pageview','click_red','click_descarga','click_tienda','click_externo'].includes(type))
+  if (!['pageview','click_red','click_descarga','click_tienda','click_externo','herramienta'].includes(type))
+    return new Response('bad', {status:400});
+  if(type==='herramienta' && !['abrir','mando','polling','drift','circularidad','calibracion_inicio','calibracion_completada'].includes(String(data.label||'')))
     return new Response('bad', {status:400});
   const day = new Date().toISOString().slice(0,10);
   const key = 'stats:' + day;
@@ -45,9 +47,15 @@ async function track(request, env) {
   s.total = s.total || {}; s.total[type] = (s.total[type]||0) + 1;
   const bump = (obj,k) => { if(k && (obj[k] !== undefined || Object.keys(obj).length < 100)) obj[k] = (obj[k]||0) + 1; };
   s.pages = s.pages || {}; if(type==='pageview') bump(s.pages, cleanKey(data.path||'/',80) || '/');
-  s.labels = s.labels || {}; if(type!=='pageview') bump(s.labels, type+':'+cleanKey(data.label,60));
-  s.countries = s.countries || {}; bump(s.countries, (request.cf && request.cf.country) || '??');
-  s.referrers = s.referrers || {}; bump(s.referrers, cleanKey(data.ref||'directo',60) || 'directo');
+  s.labels = s.labels || {}; if(type!=='pageview' && type!=='herramienta') bump(s.labels, type+':'+cleanKey(data.label,60));
+  if(type==='herramienta'){
+    const tool=String(data.label||'');
+    if(!['abrir','mando','polling','drift','circularidad','calibracion_inicio','calibracion_completada'].includes(tool))
+      return new Response('bad', {status:400});
+    s.tools=s.tools||{}; bump(s.tools,tool);
+  }
+  s.countries = s.countries || {}; if(type!=='herramienta') bump(s.countries, (request.cf && request.cf.country) || '??');
+  s.referrers = s.referrers || {}; if(type!=='herramienta') bump(s.referrers, cleanKey(data.ref||'directo',60) || 'directo');
   const hour = new Intl.DateTimeFormat('en-US',{hour:'2-digit',hour12:false,timeZone:'America/Chicago'}).format(new Date()).slice(0,2);
   s.hours = s.hours || {}; if(type==='pageview') bump(s.hours, hour);
   await env.ANALYTICS_KV.put(key, JSON.stringify(s), {expirationTtl: 60*60*24*400});

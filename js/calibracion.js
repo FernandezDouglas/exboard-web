@@ -133,7 +133,7 @@ async function calibCmd(kind,step){
 $("calCenter").onclick=async()=>{
   busy=true;refreshButtons();
   try{
-    await ensureTemporaryMode();
+    await ensureTemporaryMode();window.exbTrack&&exbTrack("calibracion_inicio");
     log("Suelta los sticks y deja el mando plano sobre la mesa. Midiendo el centro en 3…");
     await sleep(3000);
     await calibCmd(1,1);
@@ -148,7 +148,7 @@ $("calCenter").onclick=async()=>{
 $("calRange").onclick=async()=>{
   busy=true;refreshButtons();
   try{
-    await ensureTemporaryMode();
+    await ensureTemporaryMode();window.exbTrack&&exbTrack("calibracion_inicio");
     await calibCmd(2,1);rangeActive=true;
     log("🔄 Gira AMBOS sticks a fondo en círculos lentos, 4 vueltas completas cada uno, tocando todos los bordes. Cuando termines, pulsa «Finalizar rango».");
   }catch(e){log("⛔ "+e.message);}
@@ -184,7 +184,7 @@ $("calSave").onclick=async()=>{
     log("Guardando… no desenchufes el cable.");
     await nvsUnlock();await sleep(300);await nvsLock();await sleep(300);
     const st=await queryNv();
-    hasChanges=false;$("calSaveText").value="";
+    hasChanges=false;$("calSaveText").value="";window.exbTrack&&exbTrack("calibracion_completada");
     log("✅ Calibración guardada permanente (estado: "+st+"). Desenchufa el mando, espera 10 segundos y vuelve a enchufarlo para que tome el cambio en todos lados, incluida la PS5/PS4.");
   }catch(e){log("⛔ Error al guardar: "+e.message+" No desenchufes aún; reconecta y revisa el estado antes de reintentar.");}
   finally{busy=false;refreshButtons();}
