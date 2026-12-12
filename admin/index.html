@@ -356,13 +356,24 @@
     $('exb-live-btn').disabled=false;
   };
   // ---- Cerrar sesión + cierre automático por inactividad (5 min, aviso 30 s) ----
-  function logout(){
+  async function logout(){
     try{
       Object.keys(localStorage).forEach(k=>{if(/sveltia|decap|netlify|github/i.test(k))localStorage.removeItem(k);});
       Object.keys(sessionStorage).forEach(k=>{if(/sveltia|decap|netlify|github/i.test(k))sessionStorage.removeItem(k);});
     }catch(e){}
-    token=''; data=null;
-    location.href='/admin/';
+    try{
+      if(indexedDB.databases){
+        const dbs=await indexedDB.databases();
+        await Promise.all(dbs.filter(d=>d.name&&/sveltia|decap|netlify/i.test(d.name))
+          .map(d=>new Promise(res=>{const r=indexedDB.deleteDatabase(d.name);r.onsuccess=r.onerror=r.onblocked=()=>res();})));
+      }
+    }catch(e){}
+    try{
+      if(window.caches){const ks=await caches.keys();
+        await Promise.all(ks.filter(k=>/sveltia|decap|netlify/i.test(k)).map(k=>caches.delete(k)));}
+    }catch(e){}
+    token='';
+    location.replace('/admin/?login=1');
   }
   $('tab-logout').onclick=()=>{ if(confirm('¿Cerrar sesión del panel? Tendrás que entrar de nuevo con GitHub.')) logout(); };
   const IDLE_MS=5*60*1000, WARN_MS=30*1000;
@@ -380,8 +391,9 @@
       $('exb-idle-count').textContent=Math.max(1,Math.ceil((IDLE_MS-idle)/1000));
     } else $('exb-idle').hidden=true;
   },1000);
-  if(new URLSearchParams(location.search).get('tab')==='estadisticas')show('stats');
-  else if(location.hash.startsWith('#/'))show('edit');
+  const params=new URLSearchParams(location.search);
+  if(params.get('tab')==='estadisticas'&&findToken())show('stats');
+  else if(params.has('login')||!findToken()||location.hash.startsWith('#/'))show('edit');
   else show('home');
 })();
 </script>
