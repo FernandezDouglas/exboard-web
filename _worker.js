@@ -34,6 +34,8 @@ async function stats(request, env) {
   const gh = await fetch('https://api.github.com/repos/FernandezDouglas/exboard-web', {
     headers:{Authorization:'Bearer '+token,'User-Agent':'exboard-stats'}});
   if (!gh.ok) return Response.json({error:'token-invalido'}, {status:401});
+  const repo = await gh.json().catch(()=>({}));
+  if (!(repo.permissions && repo.permissions.push)) return Response.json({error:'sin-permiso-admin'}, {status:403});
   if (!env.ANALYTICS_KV) return Response.json({configured:false, days:[]});
   const days = [];
   for (let i=29;i>=0;i--){
