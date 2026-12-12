@@ -21,7 +21,7 @@ export default {
     }
     let resp;
     if (url.pathname === '/api/live') resp = await live(request, env);
-    else if (url.pathname === '/api/track' && request.method === 'POST') resp = await track(request, env);
+    else if (url.pathname === '/api/track' && request.method === 'POST') { try{ resp = await track(request, env); }catch(e){ resp = Response.json({error:String(e&&e.message||e)},{status:500}); } }
     else if (url.pathname === '/api/stats' && request.method === 'GET') resp = await stats(request, env);
     else if (env.ASSETS) resp = await env.ASSETS.fetch(request);
     else resp = new Response('Not found', {status:404});
