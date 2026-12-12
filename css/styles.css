@@ -521,3 +521,18 @@ button.social-card{font:inherit;color:inherit;text-align:left;cursor:pointer;wid
   .to-top.show { transform: translateX(-50%) translateY(0) scale(1); }
   .to-top.show:hover { transform: translateX(-50%) translateY(0) scale(1.06); }
 }
+
+
+/* ===== Calificaciones Descargas ===== */
+.rating { margin-top: 4px; }
+.rating-label { font-size: 0.85rem; color: var(--muted, #aab3d6); margin-bottom: 2px; }
+.rating-stars { display: flex; gap: 2px; }
+.rating-star {
+  background: none; border: none; cursor: pointer; padding: 2px 3px;
+  font-size: 1.45rem; line-height: 1; color: rgba(170, 179, 214, 0.35);
+  transition: color 0.12s ease, transform 0.12s ease;
+}
+.rating-star:hover { transform: scale(1.15); }
+.rating-star.on { color: #ffd54a; text-shadow: 0 0 10px rgba(255, 213, 74, 0.55); }
+.rating-star:focus-visible { outline: 2px solid var(--cyan, #00e5ff); border-radius: 6px; }
+.rating-info { font-size: 0.85rem; color: var(--muted, #aab3d6); margin-top: 2px; }
