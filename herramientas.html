@@ -1,0 +1,34 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Herramientas de mando — ExBoarD</title><meta name="description" content="Probador de mando, medidor de polling rate y detector de drift gratis en tu navegador.">
+<link rel="icon" href="/favicon.ico"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/herramientas.css"><link rel="stylesheet" href="css/chatbot.css"></head>
+<body><div class="topnav"><div class="wrap"><a class="nav-name" href="/">ExBoarD</a><nav aria-label="Menú principal">
+<a href="/#inicio">Inicio</a><a href="/#redes">Redes</a><a href="/#descargas">Descargas</a><a href="/#tienda">Tienda</a><a href="/herramientas.html" class="active">Herramientas</a></nav></div></div>
+<main class="wrap tools">
+<h1>🎮 Herramientas de mando</h1>
+<p class="notice"><strong>Cómo usar:</strong> abre esta página en <strong>Chrome o Edge en PC</strong>, conecta tu mando <strong>por cable</strong> y pulsa cualquier botón para detectarlo. Todo funciona local en tu navegador, sin telemetría ni subir datos.</p>
+<p id="status" class="status">⏳ Esperando mando… pulsa un botón.</p>
+<button id="hidBtn" class="btn btn-ghost" type="button">Conectar por WebHID (opcional, medición directa)</button>
+
+<section class="card"><h2>Probador de mando en vivo</h2>
+<div class="sticks">
+<div><div class="stick" id="stickL"><span></span></div><p>LX <b id="lx">0.00</b> · LY <b id="ly">0.00</b></p></div>
+<div><div class="stick" id="stickR"><span></span></div><p>RX <b id="rx">0.00</b> · RY <b id="ry">0.00</b></p></div>
+</div>
+<div class="triggers"><label>L2 <meter id="l2" min="0" max="1" value="0"></meter> <b id="l2v">0%</b></label>
+<label>R2 <meter id="r2" min="0" max="1" value="0"></meter> <b id="r2v">0%</b></label></div>
+<div id="buttons" class="buttons" aria-label="Botones"></div></section>
+
+<section class="card"><h2>📊 Medidor de polling rate</h2>
+<p class="big"><b id="hz">—</b> Hz <span>promedio <b id="hzAvg">—</b> Hz</span></p>
+<canvas id="chart" width="720" height="160" aria-label="Gráfica de Hz"></canvas>
+<p class="hint">Mueve un joystick en círculos sin parar unos segundos. El navegador limita la lectura, así que el valor web es una estimación; para la medición exacta descarga <a href="/#descargas">Opti PollRate</a> gratis.</p></section>
+
+<section class="card"><h2>🎯 Detector de drift</h2>
+<p>Deja los joysticks quietos, sin tocarlos, durante 3 segundos.</p>
+<button id="driftBtn" class="btn btn-grad" type="button">Medir drift (3 s)</button>
+<p id="driftResult" class="drift">Aún sin medir.</p>
+<p class="warn">⚠️ El drift suele ser desgaste mecánico. Calibrar sin cambiar las piezas puede ayudar un tiempo, pero también puede empeorar el problema sin forma de deshacerlo. Esta herramienta solo mide, no escribe nada en tu mando.</p></section>
+</main>
+<script src="js/herramientas.js" defer></script><script src="js/chatbot-data.js" defer></script><script src="js/chatbot.js" defer></script>
+</body></html>

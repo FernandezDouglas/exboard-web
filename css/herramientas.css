@@ -1,0 +1,8 @@
+.tools{padding:110px 16px 60px;max-width:900px}.tools h1{font-family:Orbitron}.notice,.card{background:rgba(20,16,48,.75);border:1px solid #00e5ff55;border-radius:16px;padding:18px;margin:18px 0;box-shadow:0 0 24px #7c4dff33}
+.status{color:#00e5ff;font-weight:700}.sticks{display:flex;gap:32px;flex-wrap:wrap}.stick{width:150px;height:150px;border:2px solid #7c4dff;border-radius:50%;position:relative;background:radial-gradient(circle,#00e5ff22,transparent 65%)}
+.stick span{position:absolute;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#00e5ff,#7c4dff);left:62px;top:62px;box-shadow:0 0 14px #00e5ff}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.buttons i{font-style:normal;padding:6px 10px;border:1px solid #ffffff33;border-radius:999px;opacity:.45}
+.buttons i.on{opacity:1;background:linear-gradient(90deg,#00e5ff,#7c4dff);color:#fff;box-shadow:0 0 12px #00e5ff}
+.big{font-size:2rem}.big b{color:#00e5ff}#chart{width:100%;height:160px;background:#0a0620;border-radius:12px}
+.triggers{display:grid;gap:8px;margin-top:14px}meter{width:220px}.warn{color:#ffd166}.drift{font-size:1.2rem;font-weight:700}
+@media(max-width:640px){.tools{padding-top:96px}.stick{width:120px;height:120px}.stick span{left:47px;top:47px}}
