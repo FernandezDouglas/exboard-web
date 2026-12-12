@@ -12,10 +12,15 @@ if(now-hidLast>=1000){hidHz=hidCount*1000/(now-hidLast);hidCount=0;hidLast=now;i
 const gp=padIndex!==null?navigator.getGamepads()[padIndex]:[...navigator.getGamepads()].find(Boolean);
 if(!gp)return;padIndex=gp.index;const [lx,ly,rx,ry]=gp.axes;
 $("lx").textContent=fmt(lx);$("ly").textContent=fmt(ly);$("rx").textContent=fmt(rx);$("ry").textContent=fmt(ry);
-for(const[id,x,y]of[["stickL",lx,ly],["stickR",rx,ry]]){const s=$(id),dot=s.firstElementChild,r=s.clientWidth/2-13;
-dot.style.left=(r+x*r)+"px";dot.style.top=(r+y*r)+"px"}
-gp.buttons.forEach((b,i)=>{const el=$("b"+i);if(el)el.className=b.pressed?"on":""});
-const l2=gp.buttons[6]?.value||0,r2=gp.buttons[7]?.value||0;$("l2").value=l2;$("r2").value=r2;
+$("padStickL").setAttribute("transform",`translate(${lx*20} ${ly*20})`);
+$("padStickR").setAttribute("transform",`translate(${rx*20} ${ry*20})`);
+gp.buttons.forEach((b,i)=>{const el=$("b"+i);if(el)el.className=b.pressed?"on":"";
+const pv=$("pad-b"+i);if(pv)pv.classList.toggle("on",b.pressed||b.value>0.05)});
+const l2=gp.buttons[6]?.value||0,r2=gp.buttons[7]?.value||0;
+for(const[id,v]of[["pad-b6",l2],["pad-b7",r2]]){const g=$(id),r=g.querySelector("rect");
+r.style.fill=v>0.02?`rgba(0,229,255,${0.25+v*0.75})`:"#171038";
+r.style.filter=v>0.02?`drop-shadow(0 0 ${6+v*14}px #00e5ff)`:""}
+$("pad-l2pct").textContent=Math.round(l2*100)+"%";$("pad-r2pct").textContent=Math.round(r2*100)+"%";
 $("l2v").textContent=Math.round(l2*100)+"%";$("r2v").textContent=Math.round(r2*100)+"%";
 const sig=gp.axes.map(v=>v.toFixed(3)).join()+gp.buttons.map(b=>b.value.toFixed(2)).join();
 if(sig!==lastSig){if(lastT){const dt=now-lastT;if(dt>0&&dt<100)intervals.push(dt);if(intervals.length>240)intervals.shift()}lastSig=sig;lastT=now}

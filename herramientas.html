@@ -10,13 +10,43 @@
 <p id="status" class="status">⏳ Esperando mando… pulsa un botón.</p>
 <button id="hidBtn" class="btn btn-ghost" type="button">Conectar por WebHID (opcional, medición directa)</button>
 
-<section class="card"><h2>Probador de mando en vivo</h2>
-<div class="sticks">
-<div><div class="stick" id="stickL"><span></span></div><p>LX <b id="lx">0.00</b> · LY <b id="ly">0.00</b></p></div>
-<div><div class="stick" id="stickR"><span></span></div><p>RX <b id="rx">0.00</b> · RY <b id="ry">0.00</b></p></div>
-</div>
-<div class="triggers"><label>L2 <meter id="l2" min="0" max="1" value="0"></meter> <b id="l2v">0%</b></label>
-<label>R2 <meter id="r2" min="0" max="1" value="0"></meter> <b id="r2v">0%</b></label></div>
+<section class="card"><h2>🎮 Mando visual — test de botones en vivo</h2><p class="hint">Pulsa botones, gatillos y joysticks: cada pulsación se ilumina en el mando.</p>
+<div class="pad-wrap" role="img" aria-label="Mando visual: las pulsaciones se iluminan en vivo">
+<svg id="padSvg" viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="padGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#7c4dff"/></linearGradient>
+<linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241b52"/><stop offset="1" stop-color="#0d0826"/></linearGradient></defs>
+<!-- gatillos -->
+<g class="pad-trigger" id="pad-b6"><rect x="118" y="18" width="118" height="34" rx="14"/><text x="177" y="41">L2</text></g>
+<g class="pad-trigger" id="pad-b7"><rect x="484" y="18" width="118" height="34" rx="14"/><text x="543" y="41">R2</text></g>
+<text class="pad-pct" id="pad-l2pct" x="177" y="72">0%</text><text class="pad-pct" id="pad-r2pct" x="543" y="72">0%</text>
+<!-- hombros -->
+<g class="pad-btn pad-shoulder" id="pad-b4"><rect x="112" y="58" width="130" height="30" rx="14"/><text x="177" y="79">L1</text></g>
+<g class="pad-btn pad-shoulder" id="pad-b5"><rect x="478" y="58" width="130" height="30" rx="14"/><text x="543" y="79">R1</text></g>
+<!-- cuerpo -->
+<path class="pad-body" d="M150 92 C110 92 82 122 70 176 L38 318 C30 356 58 382 92 368 C132 352 168 318 196 292 L524 292 C552 318 588 352 628 368 C662 382 690 356 682 318 L650 176 C638 122 610 92 570 92 Z"/>
+<!-- touchpad / share / options -->
+<g class="pad-btn" id="pad-b17"><rect x="292" y="112" width="136" height="62" rx="14"/><text x="360" y="149" class="small">TOUCH</text></g>
+<g class="pad-btn" id="pad-b8"><circle cx="258" cy="128" r="15"/><text x="258" y="133" class="small">≡</text></g>
+<g class="pad-btn" id="pad-b9"><circle cx="462" cy="128" r="15"/><text x="462" y="133" class="small">☰</text></g>
+<!-- cruceta -->
+<g class="pad-btn" id="pad-b12"><path d="M150 150 h34 v34 h-34 z"/><text x="167" y="173">↑</text></g>
+<g class="pad-btn" id="pad-b13"><path d="M150 218 h34 v34 h-34 z"/><text x="167" y="241">↓</text></g>
+<g class="pad-btn" id="pad-b14"><path d="M116 184 h34 v34 h-34 z"/><text x="133" y="207">←</text></g>
+<g class="pad-btn" id="pad-b15"><path d="M184 184 h34 v34 h-34 z"/><text x="201" y="207">→</text></g>
+<!-- botones accion -->
+<g class="pad-btn act" id="pad-b3"><circle cx="553" cy="150" r="27"/><text x="553" y="159">△</text></g>
+<g class="pad-btn act" id="pad-b1"><circle cx="610" cy="207" r="27"/><text x="610" y="216">○</text></g>
+<g class="pad-btn act" id="pad-b0"><circle cx="553" cy="264" r="27"/><text x="553" y="273">✕</text></g>
+<g class="pad-btn act" id="pad-b2"><circle cx="496" cy="207" r="27"/><text x="496" y="216">□</text></g>
+<!-- sticks -->
+<circle class="stick-well" cx="252" cy="262" r="52"/><circle class="stick-well" cx="468" cy="262" r="52"/>
+<g class="pad-stick" id="pad-b10"><g id="padStickL"><circle cx="252" cy="262" r="38"/><circle cx="252" cy="262" r="24" class="stick-top"/><text x="252" y="268" class="small">L3</text></g></g>
+<g class="pad-stick" id="pad-b11"><g id="padStickR"><circle cx="468" cy="262" r="38"/><circle cx="468" cy="262" r="24" class="stick-top"/><text x="468" y="268" class="small">R3</text></g></g>
+<!-- home -->
+<g class="pad-btn" id="pad-b16"><circle cx="360" cy="252" r="20"/><text x="360" y="259">⌂</text></g>
+<text class="pad-brand" x="360" y="338">ExBoarD</text>
+</svg></div>
+<p class="pad-readout">LX <b id="lx">+0.00</b> · LY <b id="ly">+0.00</b> &nbsp;|&nbsp; RX <b id="rx">+0.00</b> · RY <b id="ry">+0.00</b> &nbsp;|&nbsp; L2 <b id="l2v">0%</b> · R2 <b id="r2v">0%</b></p>
 <div id="buttons" class="buttons" aria-label="Botones"></div></section>
 
 <section class="card"><h2>📊 Medidor de polling rate</h2>
