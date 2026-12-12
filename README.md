@@ -1,23 +1,50 @@
-# Descargas para la comunidad
+# Web de ExBoarD — exboardgaming.com
 
-Aquí van los archivos y programas hechos por **ExBoarD** para la comunidad.
-Todo lo que se suba a esta carpeta queda disponible en
-`https://exboardgaming.com/downloads/<archivo>`.
+Página oficial de **ExBoarD** (streamer y gamer). Se publica sola en
+[exboardgaming.com](https://exboardgaming.com) con Cloudflare: cada commit
+en este repo actualiza la web, y el contador de seguidores se refresca
+cada hora sin tocar nada a mano.
 
-## Cómo agregar una descarga
+## Estructura del proyecto
 
-1. Sube el archivo a esta carpeta (`downloads/`). Usa nombres sin espacios
-   ni acentos, por ejemplo `mi-programa-v1.zip`.
-2. Abre `js/downloads.js` y agrega una entrada al arreglo `DOWNLOADS`
-   (ahí hay un ejemplo comentado con nombre, descripción, versión, tamaño
-   y ruta del archivo).
-3. Haz commit. Cloudflare republica la web sola y la tarjeta de descarga
-   aparece en la sección **Descargas** de la página.
+```
+exboard-web/
+├── index.html                  ← la página (solo HTML: enlaza css/ y js/)
+├── css/
+│   └── styles.css              ← todos los estilos (identidad neón cian→violeta)
+├── js/
+│   ├── main.js                 ← botón volver arriba + filtro de noticias
+│   ├── counter.js              ← contador de seguidores (lee counts.json)
+│   └── downloads.js            ← lista de descargas que se muestran en la web
+├── assets/
+│   └── hero-bg.webp            ← imagen de fondo de la portada
+├── downloads/
+│   └── README.md               ← aquí van los archivos para la comunidad
+├── counts.json                 ← seguidores por red + total (automático)
+├── scripts/
+│   └── update_counts.py        ← lee las cifras públicas de cada red
+└── .github/workflows/
+    └── update-counts.yml       ← corre el script cada hora y commitea
+```
 
-## Notas
+- `counts.json` se queda en la raíz a propósito: lo leen `js/counter.js`,
+  `scripts/update_counts.py` y el workflow horario. Si una red falla al
+  leer sus cifras, se conserva el último valor bueno.
+- Sin framework ni build: Cloudflare sirve los archivos tal cual.
 
-- GitHub acepta archivos de hasta 100 MB por la web; para programas más
-  pesados conviene comprimirlos en `.zip` o usar otro alojamiento y enlazarlo
-  desde `js/downloads.js` con la URL completa.
-- Si actualizas un programa, sube el archivo nuevo y cambia la versión en
-  `js/downloads.js`.
+## Agregar una descarga para la comunidad
+
+1. Sube el archivo a la carpeta `downloads/` (nombres sin espacios ni
+   acentos, p. ej. `mi-programa-v1.zip`).
+2. En `js/downloads.js` agrega una entrada al arreglo `DOWNLOADS`
+   (nombre, descripción, versión, tamaño y `file: "downloads/..."`).
+   Hay un ejemplo comentado en ese archivo.
+3. Commit: la tarjeta aparece sola en la sección **Descargas**.
+
+## Publicación (ya conectada)
+
+Cloudflare está conectado a este repo (Workers & Pages → proyecto
+`exboard-web`, comandos `npx wrangler deploy --assets . --name exboard-web
+--compatibility-date 2026-12-08`). Los dominios `exboardgaming.com` y
+`www.exboardgaming.com` apuntan a ese proyecto. No hay que subir archivos
+a mano a Cloudflare: basta commitear aquí.
