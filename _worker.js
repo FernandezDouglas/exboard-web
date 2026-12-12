@@ -44,6 +44,7 @@ async function track(request, env) {
   const key = 'stats:' + day;
   let s = {};
   try { s = JSON.parse(await env.ANALYTICS_KV.get(key) || '{}'); } catch(e) {}
+  if(!s || typeof s!=='object' || Array.isArray(s)) s={};
   s.total = s.total || {}; s.total[type] = (s.total[type]||0) + 1;
   const bump = (obj,k) => { if(k && (obj[k] !== undefined || Object.keys(obj).length < 100)) obj[k] = (obj[k]||0) + 1; };
   s.pages = s.pages || {}; if(type==='pageview') bump(s.pages, cleanKey(data.path||'/',80) || '/');
