@@ -7,7 +7,7 @@ backend:
   branch: main
   # OAuth GitHub (pendiente): descomentar cuando el Worker sveltia-cms-auth
   # este desplegado. El login por token sigue funcionando.
-  # base_url: https://sveltia-cms-auth.TU-SUBDOMINIO.workers.dev
+  base_url: https://sveltia-cms-auth.douglasfernandez2025.workers.dev
 
 media_folder: assets/uploads
 public_folder: /assets/uploads
