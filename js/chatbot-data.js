@@ -27,8 +27,8 @@ window.EX_CHATBOT = {
     },
     {
       keywords: ["discord", "servidor", "comunidad discord", "alfonzo202"],
-      answer: "¡Claro! 🎮 En Discord es alfonzo202. Agrégalo con ese usuario y únete a la comunidad. En la sección de redes tienes un botón para copiarlo.",
-      links: [{ label: "Ir a redes", href: "#redes" }]
+      answer: "¡Claro! 🎮 En Discord es alfonzo202. Agrégalo con ese usuario o entra directo a su servidor con el enlace.",
+      links: [{ label: "Unirme al servidor Discord", href: "https://discord.gg/W5xY2ZjxV" }, { label: "Ir a redes", href: "#redes" }]
     },
     {
       keywords: ["directo", "directos", "live", "stream", "transmite", "twitch", "kick", "cuando juega", "horario"],
