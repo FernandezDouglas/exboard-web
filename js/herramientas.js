@@ -38,3 +38,29 @@ $("driftResult").textContent=!n?"⚠️ No se detectó mando.":m<0.03?`✅ Sin d
 m<0.10?`🟡 Drift leve (${pct}%). Izquierdo ${(maxL*100).toFixed(1)}% · Derecho ${(maxR*100).toFixed(1)}%.`:
 `🔴 Drift severo (${pct}%). Izquierdo ${(maxL*100).toFixed(1)}% · Derecho ${(maxR*100).toFixed(1)}%. Probable desgaste mecánico.`}},100)};
 requestAnimationFrame(loop);
+// Centro, rango y circularidad (solo lectura)
+let circRec=false,circPts={L:[],R:[]},circCenter={L:[],R:[]},circPhase=0,circT0=0;
+function circDraw(){const c=$("circ"),x=c.getContext("2d"),cx=170,cy=170,R=150;
+x.clearRect(0,0,340,340);x.strokeStyle="#7c4dff88";x.lineWidth=2;
+[1,.75,.5,.25].forEach(f=>{x.beginPath();x.arc(cx,cy,R*f,0,7);x.stroke()});
+x.strokeStyle="#ffffff33";x.beginPath();x.moveTo(cx-R,cy);x.lineTo(cx+R,cy);x.moveTo(cx,cy-R);x.lineTo(cx,cy+R);x.stroke();
+for(const[k,col]of[["L","#00e5ff"],["R","#b388ff"]]){x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();
+circPts[k].forEach(([a,b],i)=>{const px=cx+a*R,py=cy+b*R;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+const cen=circCenter[k];if(cen.length){const mx=cen.reduce((s,v)=>s+v[0],0)/cen.length,my=cen.reduce((s,v)=>s+v[1],0)/cen.length;
+x.fillStyle=col;x.beginPath();x.arc(cx+mx*R,cy+my*R,5,0,7);x.fill()}}}
+circDraw();
+$("circReset").onclick=()=>{circRec=false;circPts={L:[],R:[]};circCenter={L:[],R:[]};circDraw();$("circResult").textContent="Aún sin medir.";$("circBtn").textContent="Iniciar medición"};
+$("circBtn").onclick=()=>{circPts={L:[],R:[]};circCenter={L:[],R:[]};circRec=true;circPhase=1;circT0=performance.now();
+$("circResult").textContent="⏳ Fase 1: deja los sticks quietos, sin tocarlos…";$("circBtn").textContent="Midiendo…"};
+setInterval(()=>{if(!circRec)return;const gp=padIndex!==null?navigator.getGamepads()[padIndex]:null;
+if(!gp){$("circResult").textContent="⚠️ No se detectó mando. Conéctalo por USB y pulsa un botón.";circRec=false;return}
+const[lx,ly,rx,ry]=gp.axes,el=(performance.now()-circT0)/1000;
+if(circPhase===1){circCenter.L.push([lx,ly]);circCenter.R.push([rx,ry]);circDraw();
+if(el>=2){circPhase=2;circT0=performance.now();$("circResult").textContent="🔄 Fase 2: gira cada stick a fondo en círculos lentos, 3 vueltas por stick."}return}
+circPts.L.push([lx,ly]);circPts.R.push([rx,ry]);circDraw();
+const done=k=>{const q=[0,0,0,0];circPts[k].forEach(([a,b])=>{const r=Math.hypot(a,b);let i=b<0?(a>=0?0:1):(a<0?2:3);q[i]=Math.max(q[i],r)});return q};
+if(el>=12){circRec=false;$("circBtn").textContent="Medir de nuevo";
+const rep=(k,name)=>{const q=done(k),cen=circCenter[k],mx=cen.reduce((s,v)=>s+v[0],0)/cen.length,my=cen.reduce((s,v)=>s+v[1],0)/cen.length;
+const off=Math.hypot(mx,my),min=Math.min(...q),avg=q.reduce((a,b)=>a+b)/4;
+return `${name}: centro corrido ${off.toFixed(2)} ${off>0.10?"🔴":off>0.03?"🟡":"✅"} · rango mín ${min.toFixed(2)} ${min<0.90?"🔴 corto":"✅"} · circularidad ${(avg*100).toFixed(0)}%`};
+$("circResult").innerHTML=rep("L","Izquierdo")+"<br>"+rep("R","Derecho")}},50);
