@@ -22,8 +22,13 @@ window.EX_CHATBOT = {
     },
     {
       keywords: ["redes", "tiktok", "instagram", "youtube", "facebook", "seguir", "sigueme", "cuentas", "usuario", "arroba"],
-      answer: "Encuéntralo como @exboard_ en TikTok e Instagram, ExBoarD en YouTube y Facebook, y exboard en Twitch y Kick. Todos los enlaces están en la sección de redes.",
+      answer: "Encuéntralo como @exboard_ en TikTok e Instagram, ExBoarD en YouTube y Facebook, exboard en Twitch y Kick, y alfonzo202 en Discord. Todos los enlaces están en la sección de redes.",
       links: [{ label: "Ir a redes", href: "#redes" }, { label: "TikTok", href: "https://www.tiktok.com/@exboard_" }, { label: "YouTube", href: "https://www.youtube.com/@ExBoarD" }]
+    },
+    {
+      keywords: ["discord", "servidor", "comunidad discord", "alfonzo202"],
+      answer: "¡Claro! 🎮 En Discord es alfonzo202. Agrégalo con ese usuario y únete a la comunidad. En la sección de redes tienes un botón para copiarlo.",
+      links: [{ label: "Ir a redes", href: "#redes" }]
     },
     {
       keywords: ["directo", "directos", "live", "stream", "transmite", "twitch", "kick", "cuando juega", "horario"],

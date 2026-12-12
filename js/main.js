@@ -95,4 +95,25 @@
       if (empty) empty.style.display = visibleCount === 0 ? "block" : "none";
     });
   });
+  // Copiar usuario (Discord) al portapapeles con confirmación visual.
+  document.querySelectorAll("[data-copy]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var text = el.getAttribute("data-copy");
+      var label = el.querySelector(".copy-label") || el;
+      var original = label.textContent;
+      var done = function () {
+        label.textContent = "¡Copiado! ✅ " + text;
+        label.classList.add("copied");
+        setTimeout(function () { label.textContent = original; label.classList.remove("copied"); }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(done);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta); done();
+      }
+    });
+  });
 })();

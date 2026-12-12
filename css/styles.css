@@ -504,3 +504,8 @@ footer .foot-links a:hover { color: var(--cyan); }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+button.social-card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+.discord-card .go.copied{color:var(--green)}
+.foot-copy{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.foot-copy:hover{color:var(--cyan)}
