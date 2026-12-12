@@ -1,0 +1,35 @@
+name: Actualizar contador de seguidores
+
+on:
+  schedule:
+    - cron: "0 * * * *" # cada hora
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-counts
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Leer seguidores y actualizar counts.json
+        run: python scripts/update_counts.py
+      - name: Commitear si cambió
+        run: |
+          if git diff --quiet -- counts.json; then
+            echo "Sin cambios en counts.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add counts.json
+          git commit -m "Actualizar contador de seguidores"
+          git push
