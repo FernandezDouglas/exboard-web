@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Estadísticas · ExBoarD</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<style>
+:root{--cyan:#00E5FF;--violet:#7C4DFF;--bg:#070812;--card:#101126;--txt:#eef2ff;--mut:#9aa3c7}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+.wrap{max-width:1000px;margin:auto;padding:24px 16px 60px}
+h1{font-size:28px}h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:var(--card);border:1px solid #23234a;border-radius:16px;padding:18px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{font-size:32px;font-weight:800;color:var(--cyan)}.lbl{color:var(--mut);font-size:13px}
+input,button{padding:12px;border-radius:10px;border:1px solid #33336b;background:#0b0c20;color:var(--txt);font-size:15px}
+button{background:linear-gradient(90deg,var(--cyan),var(--violet));border:0;font-weight:700;cursor:pointer;color:#fff}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #23234a;text-align:left}
+canvas{width:100%;height:220px}.mut{color:var(--mut)}ol{line-height:1.7}
+</style></head><body><div class="wrap">
+<h1>📊 Estadísticas <span>ExBoarD</span></h1>
+<div class="card" id="login">
+<p>Panel privado. Pega tu token admin (el mismo del panel de edición). Solo se usa para verificar que eres tú; no se guarda en el servidor.</p>
+<input id="tok" type="password" placeholder="Token admin" style="width:min(420px,100%)">
+<button id="go">Ver estadísticas</button>
+<p class="mut" id="msg"></p></div>
+<div id="panel" hidden>
+<div class="grid" id="cards"></div>
+<div class="card"><h2>Visitas por día (30 días)</h2><canvas id="chart" width="920" height="220"></canvas><p class="mut" id="empty"></p></div>
+<div class="card"><h2>Páginas más vistas</h2><table id="pages"></table></div>
+<div class="card"><h2>Clics (redes, descargas, tienda)</h2><table id="clicks"></table></div>
+<div class="card"><h2>Países</h2><table id="countries"></table></div>
+<div class="card"><h2>De dónde llegan</h2><table id="refs"></table></div>
+</div>
+<div class="card"><h2>⚙️ Activación (una sola vez)</h2>
+<p class="mut">El medidor ya está instalado en la web sin cookies. Para que los datos se guarden faltan 2 pasos tuyos en Cloudflare (gratis):</p>
+<ol>
+<li><b>Guardar datos:</b> Cloudflare → Workers &amp; Pages → exboard-web → Settings → Bindings → Add → KV namespace → nombre <code>ANALYTICS_KV</code> → crear namespace nuevo → Deploy.</li>
+<li><b>Cloudflare Web Analytics:</b> Cloudflare → Web Analytics → Add a site → exboardgaming.com → copia el token y pásamelo (o pégalo en <code>js/analytics-config.js</code> desde el panel). Da visitas, países y rendimiento extra.</li>
+</ol>
+<p class="mut">Mientras tanto este panel muestra estado vacío honesto: no se inventan números.</p></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function table(el,obj){const rows=Object.entries(obj||{}).sort((a,b)=>b[1]-a[1]).slice(0,15);
+ el.innerHTML=rows.length?rows.map(([k,v])=>'<tr><td>'+k+'</td><td><b>'+v+'</b></td></tr>').join(''):'<tr><td class="mut">Sin datos todavía</td></tr>';}
+function draw(days){const c=$('chart'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+ const vals=days.map(d=>(d.stats&&d.stats.total&&d.stats.total.pageview)||0);
+ const max=Math.max(1,...vals),bw=c.width/vals.length;
+ vals.forEach((v,i)=>{const h=(v/max)*180;const g=x.createLinearGradient(0,200-h,0,200);
+  g.addColorStop(0,'#00E5FF');g.addColorStop(1,'#7C4DFF');x.fillStyle=g;
+  x.fillRect(i*bw+2,200-h,bw-4,h);});
+ x.fillStyle='#9aa3c7';x.font='12px system-ui';
+ x.fillText(days[0].day,4,216);x.fillText(days[days.length-1].day,c.width-80,216);
+ x.fillText('máx '+max,4,14);}
+$('go').onclick=async()=>{const t=$('tok').value.trim();if(!t)return;
+ $('msg').textContent='Verificando…';
+ const r=await fetch('/api/stats',{headers:{Authorization:'Bearer '+t}});
+ if(!r.ok){$('msg').textContent='Token no válido o aún no desplegado el panel.';return;}
+ const data=await r.json();$('login').hidden=true;$('panel').hidden=false;
+ const tot={},pages={},labels={},countries={},refs={};
+ data.days.forEach(d=>{if(!d.stats)return;
+  Object.entries(d.stats.total||{}).forEach(([k,v])=>tot[k]=(tot[k]||0)+v);
+  Object.entries(d.stats.pages||{}).forEach(([k,v])=>pages[k]=(pages[k]||0)+v);
+  Object.entries(d.stats.labels||{}).forEach(([k,v])=>labels[k]=(labels[k]||0)+v);
+  Object.entries(d.stats.countries||{}).forEach(([k,v])=>countries[k]=(countries[k]||0)+v);
+  Object.entries(d.stats.referrers||{}).forEach(([k,v])=>refs[k]=(refs[k]||0)+v);});
+ const cards=[['Visitas',tot.pageview||0],['Clics en redes',tot.click_red||0],
+  ['Descargas',tot.click_descarga||0],['Clics tienda/WhatsApp',tot.click_tienda||0]];
+ $('cards').innerHTML=cards.map(([l,v])=>'<div class="card"><div class="num">'+v+'</div><div class="lbl">'+l+' · 30 días</div></div>').join('');
+ draw(data.days);table($('pages'),pages);table($('clicks'),labels);
+ table($('countries'),countries);table($('refs'),refs);
+ if(!data.configured)$('empty').textContent='⚠️ Aún falta conectar el almacenamiento (paso 1 de activación). El medidor ya está en la web, pero los datos no se guardan hasta conectar el KV.';
+ else if(!(tot.pageview))$('empty').textContent='Sin visitas registradas todavía. Midiendo desde hoy; vuelve mañana.';
+};
+</script></body></html>
