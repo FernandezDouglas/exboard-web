@@ -28,8 +28,15 @@
 .steps li{background:#0d0826;border:1px solid #7c4dff55;border-radius:14px;padding:14px}
 .steps li::before{counter-increment:step;content:"0" counter(step);display:block;font:800 1.3rem Orbitron;color:#00e5ff}
 .steps b{display:block;margin:4px 0}.steps span{color:#cfd8ff}
-.circ-wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:14px}
-#circ{background:#0a0620;border-radius:16px;max-width:100%;height:auto}
+.circ-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.circ-panel{background:#0d0826;border:1px solid #7c4dff55;border-radius:16px;padding:14px;text-align:center}
+.circ-panel h3{font-family:Orbitron;margin:0 0 10px}
+.circ-left h3{color:#00e5ff}.circ-right h3{color:#b388ff}
+.circ-panel canvas{background:#0a0620;border-radius:16px;max-width:100%;height:auto}
+.circ-score{font:800 2rem Orbitron;margin:10px 0 2px}
+.circ-left .circ-score b{color:#00e5ff}.circ-right .circ-score b{color:#b388ff}
+.circ-detail{color:#cfd8ff;font-weight:700;margin:4px 0}
+@media(max-width:640px){.circ-grid{grid-template-columns:1fr}}
 .cal-card{border-color:#ff525288}
 .cal-alert{background:linear-gradient(180deg,#4a0d16,#2a0810);border:2px solid #ff5252;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 0 24px #ff525244}
 .cal-alert-title{font:800 1.15rem Orbitron,sans-serif;color:#ffb300;text-align:center;margin:0 0 10px}

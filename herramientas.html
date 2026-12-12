@@ -61,9 +61,18 @@
 <p>Pulsa iniciar, deja los sticks quietos 2 segundos y luego gira cada uno a fondo en círculos lentos, 3 vueltas por stick.</p>
 <button id="circBtn" class="btn btn-grad" type="button">Iniciar medición</button>
 <button id="circReset" class="btn btn-ghost" type="button">Reiniciar</button>
-<div class="circ-wrap"><canvas id="circ" width="340" height="340" aria-label="Mapa de circularidad de los sticks"></canvas>
-<div><p id="circResult" class="drift">Aún sin medir.</p>
-<p class="hint">Cian = stick izquierdo · Violeta = stick derecho. Un círculo parejo pegado al borde = rango sano. Si un lado queda corto (menos de ~0.90) o el centro reposa corrido (más de ~0.10), hay algo que revisar.</p></div></div></section>
+<p id="circResult" class="drift">Aún sin medir.</p>
+<div class="circ-grid">
+<div class="circ-panel circ-left"><h3>🕹️ Stick izquierdo</h3>
+<canvas id="circL" width="340" height="340" aria-label="Mapa de circularidad del stick izquierdo"></canvas>
+<p class="circ-score"><b id="circPctL">—%</b> <span id="circSemL" aria-label="Semáforo stick izquierdo">⚪</span></p>
+<p id="circDetailL" class="circ-detail">Centro y rango: aún sin medir.</p></div>
+<div class="circ-panel circ-right"><h3>🕹️ Stick derecho</h3>
+<canvas id="circR" width="340" height="340" aria-label="Mapa de circularidad del stick derecho"></canvas>
+<p class="circ-score"><b id="circPctR">—%</b> <span id="circSemR" aria-label="Semáforo stick derecho">⚪</span></p>
+<p id="circDetailR" class="circ-detail">Centro y rango: aún sin medir.</p></div>
+</div>
+<p class="hint">Cada stick tiene su propio mapa: izquierdo en cian y derecho en violeta. Un círculo parejo pegado al borde = rango sano. Si un lado queda corto (menos de ~0.90) o el centro reposa corrido (más de ~0.10), hay algo que revisar.</p></section>
 <section class="card"><h2>📊 Medidor de polling rate</h2>
 <p class="big"><b id="hz">—</b> Hz <span>promedio <b id="hzAvg">—</b> Hz</span></p>
 <canvas id="chart" width="720" height="160" aria-label="Gráfica de Hz"></canvas>
