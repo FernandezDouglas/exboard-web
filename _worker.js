@@ -45,20 +45,20 @@ async function track(request, env) {
   let s = {};
   try { s = JSON.parse(await env.ANALYTICS_KV.get(key) || '{}'); } catch(e) {}
   if(!s || typeof s!=='object' || Array.isArray(s)) s={};
-  s.total = s.total || {}; s.total[type] = (s.total[type]||0) + 1;
+  if(!s.total||typeof s.total!=='object')s.total={}; s.total[type] = (s.total[type]||0) + 1;
   const bump = (obj,k) => { if(k && (obj[k] !== undefined || Object.keys(obj).length < 100)) obj[k] = (obj[k]||0) + 1; };
-  s.pages = s.pages || {}; if(type==='pageview') bump(s.pages, cleanKey(data.path||'/',80) || '/');
-  s.labels = s.labels || {}; if(type!=='pageview' && type!=='herramienta') bump(s.labels, type+':'+cleanKey(data.label,60));
+  if(!s.pages||typeof s.pages!=='object')s.pages={}; if(type==='pageview') bump(s.pages, cleanKey(data.path||'/',80) || '/');
+  if(!s.labels||typeof s.labels!=='object')s.labels={}; if(type!=='pageview' && type!=='herramienta') bump(s.labels, type+':'+cleanKey(data.label,60));
   if(type==='herramienta'){
     const tool=String(data.label||'');
     if(!['abrir','mando','polling','drift','circularidad','calibracion_inicio','calibracion_completada'].includes(tool))
       return new Response('bad', {status:400});
-    s.tools=s.tools||{}; bump(s.tools,tool);
+    if(!s.tools||typeof s.tools!=='object')s.tools={}; bump(s.tools,tool);
   }
-  s.countries = s.countries || {}; if(type!=='herramienta') bump(s.countries, (request.cf && request.cf.country) || '??');
-  s.referrers = s.referrers || {}; if(type!=='herramienta') bump(s.referrers, cleanKey(data.ref||'directo',60) || 'directo');
+  if(!s.countries||typeof s.countries!=='object')s.countries={}; if(type!=='herramienta') bump(s.countries, (request.cf && request.cf.country) || '??');
+  if(!s.referrers||typeof s.referrers!=='object')s.referrers={}; if(type!=='herramienta') bump(s.referrers, cleanKey(data.ref||'directo',60) || 'directo');
   const hour = new Intl.DateTimeFormat('en-US',{hour:'2-digit',hour12:false,timeZone:'America/Chicago'}).format(new Date()).slice(0,2);
-  s.hours = s.hours || {}; if(type==='pageview') bump(s.hours, hour);
+  if(!s.hours||typeof s.hours!=='object')s.hours={}; if(type==='pageview') bump(s.hours, hour);
   await env.ANALYTICS_KV.put(key, JSON.stringify(s), {expirationTtl: 60*60*24*400});
   return new Response('ok', {status:204});
 }
