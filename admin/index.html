@@ -85,6 +85,12 @@
 #exb-idle p{color:var(--mut);line-height:1.5}
 #exb-idle-count{font-size:44px;font-weight:800;color:#FFC94D}
 #exb-idle button{padding:13px 26px;border-radius:999px;border:0;background:linear-gradient(90deg,var(--cyan),var(--violet));color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:10px}
+
+/* Editor Sveltia bajo nuestras barras: sin esto su cabecera (Guardar) quedaba tapada */
+#nc-root{position:fixed!important;top:98px!important;left:0!important;right:0!important;bottom:0!important;height:auto!important}
+#exb-save{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99999;padding:16px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--violet));color:#fff;font:800 17px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer}
+#exb-save[hidden]{display:none}
+@media(min-width:761px){#exb-save{left:auto;right:22px;width:300px}}
 </style>
 </head>
 <body>
@@ -96,6 +102,7 @@
 </nav>
 <div id="exb-help"><span>👉 <b>1.</b> Elige una sección</span><span>·</span><span><b>2.</b> Cambia el texto o archivo</span><span>·</span><span><b>3.</b> Pulsa <b>Guardar/Publicar</b></span><span>·</span><span>⏱️ Tu web se actualiza en 1–2 minutos</span><span>·</span><span>🔒 Solo tu GitHub puede entrar. ¿Agregar a alguien? Pídeselo a Muse: se agrega a la lista segura y como colaborador, sin panel público.</span></div>
 
+<button id="exb-save" type="button" hidden>💾 Guardar / Publicar</button>
 <section id="exb-home">
  <div class="wrap">
   <h1>Hola, <span>ExBoarD</span> 👋</h1>
@@ -301,6 +308,7 @@
     $('tab-stats').classList.toggle('active',view==='stats');
     $('tab-edit').classList.toggle('active',view==='edit');
     document.body.style.overflow=view==='edit'?'':'hidden';
+    $('exb-save').hidden=view!=='edit';
     if(view==='stats')load();
   }
   function goCollection(label){
@@ -314,6 +322,15 @@
       if(tries>25)clearInterval(iv);
     },300);
   }
+
+  // Botón fijo Guardar/Publicar: pulsa el botón real de Sveltia (en móvil quedaba tapado/fuera)
+  $('exb-save').onclick=()=>{
+    const btns=[...document.querySelectorAll('#nc-root button')].filter(b=>b.offsetParent!==null);
+    const save=btns.find(b=>/guardar|publicar|save|publish/i.test(b.textContent)&&!/borrar|delete|eliminar/i.test(b.textContent));
+    if(!save){alert('Primero abre una sección (Textos, Descargas o Tienda) y entra a editar. Luego pulsa Guardar/Publicar aquí.');return;}
+    if(save.disabled){alert('Todavía no hay cambios para guardar. Haz un cambio y vuelve a pulsar.');return;}
+    save.scrollIntoView({block:'center'}); save.click();
+  };
   $('tab-home').onclick=()=>show('home');
   $('tab-stats').onclick=()=>show('stats');
   $('tab-edit').onclick=()=>show('edit');
