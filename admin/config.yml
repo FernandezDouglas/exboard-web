@@ -1,12 +1,17 @@
-# Panel admin de exboardgaming.com (Sveltia CMS, compatible con Decap CMS)
-# Entrar con "Sign In with Token" usando un token personal de GitHub
-# (fine-grained, solo este repo, Contents: Read and write). Ver README.
+# Panel admin de exboardgaming.com (Sveltia CMS)
+# Entrar con el botón azul «Iniciar sesión con GitHub».
+# El token personal sigue funcionando como respaldo.
+app_title: Panel ExBoarD
+site_url: https://exboardgaming.com/admin/
+display_url: https://exboardgaming.com
+logo:
+  src: /assets/logo-e.png
+  show_in_header: true
+
 backend:
   name: github
   repo: FernandezDouglas/exboard-web
   branch: main
-  # OAuth GitHub (pendiente): descomentar cuando el Worker sveltia-cms-auth
-  # este desplegado. El login por token sigue funcionando.
   base_url: https://sveltia-cms-auth.douglasfernandez2025.workers.dev
 
 media_folder: assets/uploads
@@ -14,56 +19,137 @@ public_folder: /assets/uploads
 
 collections:
   - name: textos
-    label: Textos de la página
+    label: 📝 Textos de la página
+    label_singular: Texto
+    icon: edit_note
+    description: "Los textos cortos que se ven en tu web. Cambia uno, pulsa **Guardar/Publicar** y en 1–2 minutos se ve en exboardgaming.com."
     files:
       - name: content
-        label: Textos
+        label: Textos principales
+        icon: edit_note
+        summary: "Portada, Bio, Redes, Descargas y Tienda"
         file: data/content.json
+        editor:
+          preview: false
         fields:
-          - { label: "Frase principal (portada)", name: hero_tagline, widget: text }
-          - { label: "Subtítulo Bio", name: bio_sub, widget: string }
-          - { label: "Subtítulo Redes", name: redes_sub, widget: text }
-          - { label: "Subtítulo Descargas", name: descargas_sub, widget: text }
-          - { label: "Subtítulo Tienda", name: tienda_sub, widget: text }
+          - label: "1️⃣ Frase de la portada"
+            name: hero_tagline
+            widget: text
+            hint: "La frase grande bajo tu nombre al entrar a la web. Corta y clara: quién eres como streamer/gamer."
+          - label: "2️⃣ Texto corto de Bio"
+            name: bio_sub
+            widget: string
+            hint: "La línea pequeña bajo el título «Bio»."
+          - label: "3️⃣ Texto corto de Redes"
+            name: redes_sub
+            widget: text
+            hint: "La línea bajo «Mis redes»: dónde publicas y dónde haces directos."
+          - label: "4️⃣ Texto corto de Descargas"
+            name: descargas_sub
+            widget: text
+            hint: "La línea bajo «Descargas»."
+          - label: "5️⃣ Texto corto de Tienda"
+            name: tienda_sub
+            widget: text
+            hint: "La línea bajo «Tienda»."
+
   - name: descargas
-    label: Descargas
+    label: ⬇️ Descargas (programas gratis)
+    label_singular: Programa
+    icon: download
+    description: "Tus programas gratis para la comunidad. Para agregar uno: entra, pulsa **+** en la lista, llena nombre y sube el archivo. Al publicar, aparece en la web con confirmación antes de descargar."
     files:
       - name: downloads
-        label: Programas para descargar
+        label: Mis programas
+        icon: download
+        summary: "Programas que la comunidad puede descargar"
         file: data/downloads.json
+        editor:
+          preview: false
         fields:
-          - label: Programas
+          - label: "Programas publicados"
             name: items
             widget: list
+            label_singular: Programa
+            summary: "{{icon}} {{name}} · {{version}}"
+            hint: "Cada tarjeta es un programa. Ábrela para editarla o usa **+** para agregar otro."
             fields:
-              - { label: Nombre, name: name, widget: string }
-              - { label: Descripción, name: description, widget: text, required: false }
-              - { label: Versión, name: version, widget: string, required: false }
-              - { label: Tamaño, name: size, widget: string, required: false }
-              - label: Archivo
+              - label: "Nombre del programa"
+                name: name
+                widget: string
+                hint: "Ejemplo: Opti PollRate"
+              - label: "¿Para qué sirve? (descripción)"
+                name: description
+                widget: text
+                required: false
+                hint: "Explícalo simple, como se lo dirías a tu comunidad."
+              - label: "Versión"
+                name: version
+                widget: string
+                required: false
+                hint: "Ejemplo: v3.1.0"
+              - label: "Tamaño del archivo"
+                name: size
+                widget: string
+                required: false
+                hint: "Ejemplo: 13.2 MB. Se muestra antes de descargar."
+              - label: "Archivo para descargar (.exe, .zip…)"
                 name: file
                 widget: file
                 media_folder: /downloads
                 public_folder: /downloads
-              - { label: "Icono (emoji, opcional)", name: icon, widget: string, required: false }
+                hint: "Sube el programa. Máximo práctico: 25 MB."
+              - label: "Emoji de la tarjeta (opcional)"
+                name: icon
+                widget: string
+                required: false
+                default: "🎮"
+                hint: "Un solo emoji, ejemplo: 🎮"
+
   - name: tienda
-    label: Tienda
+    label: 🛒 Tienda (productos)
+    label_singular: Producto
+    icon: shopping_bag
+    description: "Lo que vendes, como la optimización. Para agregar uno: entra, pulsa **+** en la lista, pon foto, precio y enlace para pedir."
     files:
       - name: products
-        label: Productos
+        label: Mis productos
+        icon: shopping_bag
+        summary: "Productos con foto, precio y botón para pedir"
         file: data/products.json
+        editor:
+          preview: false
         fields:
-          - label: Productos
+          - label: "Productos publicados"
             name: items
             widget: list
+            label_singular: Producto
+            summary: "{{name}} · {{price}}"
+            hint: "Cada tarjeta es un producto. Ábrela para editarla o usa **+** para agregar otro."
             fields:
-              - { label: Nombre, name: name, widget: string }
-              - { label: Descripción, name: description, widget: text, required: false }
-              - { label: "Precio (ej. $15)", name: price, widget: string, required: false }
-              - label: Foto
+              - label: "Nombre del producto"
+                name: name
+                widget: string
+                hint: "Ejemplo: Optimización Pro"
+              - label: "¿Qué incluye? (descripción)"
+                name: description
+                widget: text
+                required: false
+                hint: "Qué recibe el cliente, en líneas cortas."
+              - label: "Precio"
+                name: price
+                widget: string
+                required: false
+                hint: "Escríbelo como se verá. Ejemplo: $75 USD"
+              - label: "Foto del producto"
                 name: image
                 widget: image
                 media_folder: /assets/products
                 public_folder: /assets/products
                 required: false
-              - { label: "Enlace para pedir (opcional, por defecto Instagram)", name: order_url, widget: string, required: false }
+                hint: "Imagen cuadrada se ve mejor."
+              - label: "Enlace del botón «Pedir»"
+                name: order_url
+                widget: string
+                required: false
+                hint: "Tu WhatsApp o Instagram. Ejemplo: https://wa.me/57…"

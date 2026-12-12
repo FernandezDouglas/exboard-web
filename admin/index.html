@@ -8,14 +8,14 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
 <style>
 :root{--cyan:#00E5FF;--violet:#7C4DFF;--bg:#070812;--card:#101126;--card2:#141433;--txt:#eef2ff;--mut:#9aa3c7;--line:#23234a;--gold:#FFC94D;--green:#37E08B}
-*{box-sizing:border-box}body{padding-top:56px;margin:0;background:var(--bg)}
+*{box-sizing:border-box}body{padding-top:98px;margin:0;background:var(--bg)}
 #exb-bar{position:fixed;top:0;left:0;right:0;height:56px;z-index:99999;display:flex;align-items:center;gap:8px;padding:0 14px;background:rgba(11,12,32,.96);border-bottom:1px solid var(--line);font-family:system-ui,sans-serif;backdrop-filter:blur(8px)}
 #exb-bar .brand{font-weight:800;color:#fff;margin-right:8px;white-space:nowrap}
 #exb-bar .brand span,#exb-stats h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 #exb-bar button{padding:9px 18px;border-radius:999px;border:1px solid #33336b;background:transparent;color:var(--txt);font-weight:700;cursor:pointer;font-size:14px;transition:.2s}
 #exb-bar button:hover{border-color:var(--cyan)}
 #exb-bar button.active{background:linear-gradient(90deg,var(--cyan),var(--violet));border-color:transparent;color:#fff;box-shadow:0 4px 18px rgba(0,229,255,.25)}
-#exb-stats{position:fixed;inset:56px 0 0 0;z-index:99998;overflow:auto;background:radial-gradient(900px 420px at 15% -5%,rgba(0,229,255,.14),transparent 60%),radial-gradient(900px 420px at 90% 0%,rgba(124,77,255,.18),transparent 60%),var(--bg);color:var(--txt);font-family:system-ui,sans-serif}
+#exb-stats{position:fixed;inset:98px 0 0 0;z-index:99998;overflow:auto;background:radial-gradient(900px 420px at 15% -5%,rgba(0,229,255,.14),transparent 60%),radial-gradient(900px 420px at 90% 0%,rgba(124,77,255,.18),transparent 60%),var(--bg);color:var(--txt);font-family:system-ui,sans-serif}
 #exb-stats .wrap{max-width:1120px;margin:auto;padding:26px 16px 70px}
 #exb-stats h1{font-size:30px;margin:0 0 4px}#exb-stats h2{font-size:17px;margin:0 0 14px}
 #exb-stats .sub{color:var(--mut);margin:0 0 18px}
@@ -27,7 +27,7 @@
 #exb-stats .lbl{color:var(--mut);font-size:13px;margin-top:4px}
 #exb-stats .delta{font-size:12px;font-weight:700;margin-top:6px}.up{color:var(--green)}.down{color:#FF7A90}.flat{color:var(--mut)}
 #exb-stats .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:760px){.cols{grid-template-columns:1fr!important}#exb-bar .brand{display:none}}
+@media(max-width:760px){.cols{grid-template-columns:1fr!important}#exb-bar{gap:6px;padding:0 8px}#exb-bar .brand{font-size:15px;margin-right:2px}#exb-bar button{flex:1;padding:9px 6px;font-size:13px}}
 #exb-stats .bar-row{display:grid;grid-template-columns:minmax(90px,1.2fr) 2fr 44px;gap:10px;align-items:center;padding:6px 0;font-size:14px}
 #exb-stats .bar{height:12px;background:#1b1c3d;border-radius:99px;overflow:hidden}
 #exb-stats .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
@@ -43,6 +43,9 @@
 #exb-stats .stars{color:var(--gold);font-size:20px;letter-spacing:2px}
 #exb-stats .app{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
 #exb-stats .app:last-child{border-bottom:0}
+#exb-help{position:fixed;top:56px;left:0;right:0;height:42px;z-index:99997;display:flex;align-items:center;gap:8px;padding:0 14px;background:#0d0e26;border-bottom:1px solid var(--line);color:var(--mut);font-family:system-ui,sans-serif;font-size:13px;overflow-x:auto;white-space:nowrap}
+#exb-help b{color:var(--txt)}
+@media(max-width:760px){#exb-help{font-size:12px;padding:0 8px}}
 </style>
 </head>
 <body>
@@ -51,12 +54,13 @@
   <button id="tab-edit" class="active" type="button">✏️ Editar web</button>
   <button id="tab-stats" type="button">📊 Estadísticas</button>
 </nav>
+<div id="exb-help"><span>👉 <b>1.</b> Elige una sección</span><span>·</span><span><b>2.</b> Cambia el texto o archivo</span><span>·</span><span><b>3.</b> Pulsa <b>Guardar/Publicar</b></span><span>·</span><span>⏱️ Tu web se actualiza en 1–2 minutos</span></div>
 <section id="exb-stats" hidden>
   <div class="wrap">
     <h1>📊 Estadísticas <span>ExBoarD</span></h1>
     <p class="sub">Rendimiento de exboardgaming.com en tiempo real, sin cookies ni datos personales. Mismo acceso del panel admin.</p>
     <div class="card" id="exb-login" hidden>
-      <p>Primero entra en «Editar web» con tu token admin y vuelve aquí. Si prefieres, pega el mismo token:</p>
+      <p>Primero entra en «✏️ Editar web» con el botón azul <b>Iniciar sesión con GitHub</b> y vuelve aquí. Solo si eso no carga, pega tu token admin:</p>
       <input id="exb-tok" type="password" placeholder="Token admin" style="width:min(420px,100%)">
       <button class="btn" id="exb-go" type="button">Ver estadísticas</button>
     </div>
@@ -197,7 +201,7 @@
       render();
     }catch(e){
       $('exb-login').hidden=false;
-      $('exb-msg').textContent='No se pudo verificar tu acceso admin. Entra primero en «Editar web» con tu token y vuelve.';
+      $('exb-msg').textContent='No se pudo verificar tu acceso admin. Entra primero en «✏️ Editar web» con GitHub y vuelve aquí.';
     }
   }
   // Navegación: SOLO mostrar/ocultar la capa de estadísticas.
