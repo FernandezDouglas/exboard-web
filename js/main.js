@@ -8,7 +8,10 @@
   var btn = document.getElementById("toTop");
   if (btn) {
     var onScroll = function () {
-      btn.classList.toggle("show", window.scrollY > 300);
+      var show = window.scrollY > 300;
+      btn.classList.toggle("show", show);
+      btn.setAttribute("aria-hidden", show ? "false" : "true");
+      btn.tabIndex = show ? 0 : -1;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();

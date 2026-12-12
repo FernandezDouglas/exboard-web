@@ -79,13 +79,13 @@ section[id] { scroll-margin-top: 70px; }
   background: var(--grad); color: #04050d;
   display: grid; place-items: center;
   box-shadow: 0 8px 26px rgba(0, 229, 255, 0.35), 0 4px 14px rgba(0, 0, 0, 0.5);
-  opacity: 0.55; visibility: visible; pointer-events: auto;
-  transform: translateY(6px) scale(0.9);
-  transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(12px) scale(0.9);
+  transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, visibility 0s linear 0.3s;
 }
-.to-top.show { opacity: 1; transform: translateY(0) scale(1); box-shadow: 0 10px 32px rgba(0, 229, 255, 0.5), 0 4px 14px rgba(0, 0, 0, 0.5); }
+.to-top.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, visibility 0s; box-shadow: 0 10px 32px rgba(0, 229, 255, 0.5), 0 4px 14px rgba(0, 0, 0, 0.5); }
 .to-top:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-.to-top:hover { opacity: 1; transform: translateY(0) scale(1.06); box-shadow: 0 10px 32px rgba(124, 77, 255, 0.5), 0 4px 14px rgba(0, 0, 0, 0.5); }
+.to-top.show:hover { opacity: 1; transform: translateY(0) scale(1.06); box-shadow: 0 10px 32px rgba(124, 77, 255, 0.5), 0 4px 14px rgba(0, 0, 0, 0.5); }
 .to-top svg { width: 22px; height: 22px; pointer-events: none; }
 
 /* ---------- HERO ---------- */
@@ -516,8 +516,8 @@ button.social-card{font:inherit;color:inherit;text-align:left;cursor:pointer;wid
     right: auto;
     left: 50%;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    transform: translateX(-50%) translateY(6px) scale(0.9);
+    transform: translateX(-50%) translateY(12px) scale(0.9);
   }
   .to-top.show { transform: translateX(-50%) translateY(0) scale(1); }
-  .to-top:hover { transform: translateX(-50%) translateY(0) scale(1.06); }
+  .to-top.show:hover { transform: translateX(-50%) translateY(0) scale(1.06); }
 }
