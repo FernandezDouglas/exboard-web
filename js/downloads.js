@@ -47,6 +47,29 @@
     wrap._show=show; wrap._info=info;
     return wrap;
   }
+
+  function confirmDownload(d){
+    var old=document.querySelector('.dl-modal-backdrop'); if(old) old.remove();
+    var back=document.createElement('div'); back.className='dl-modal-backdrop';
+    var box=document.createElement('div'); box.className='dl-modal'; box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true');
+    var icon=document.createElement('div'); icon.className='dl-modal-icon'; icon.textContent=d.icon||'📦'; box.appendChild(icon);
+    var h=document.createElement('h3'); h.textContent='¿Descargar '+(d.name||'este programa')+'?'; box.appendChild(h);
+    var meta=document.createElement('p'); meta.className='dl-modal-meta';
+    meta.textContent=[d.version?('Versión '+d.version):'', d.size?('Tamaño '+d.size):''].filter(Boolean).join(' · ');
+    if(meta.textContent) box.appendChild(meta);
+    var note=document.createElement('p'); note.className='dl-modal-note'; note.textContent='Archivo gratuito de ExBoarD para la comunidad 🎮'; box.appendChild(note);
+    var row=document.createElement('div'); row.className='dl-modal-actions';
+    var cancel=document.createElement('button'); cancel.type='button'; cancel.className='btn dl-modal-cancel'; cancel.textContent='Cancelar';
+    var ok=document.createElement('a'); ok.className='btn btn-grad'; ok.href=d.file; ok.setAttribute('download',''); ok.textContent='⬇ Descargar';
+    function close(){ back.remove(); document.removeEventListener('keydown',onKey); }
+    function onKey(e){ if(e.key==='Escape') close(); }
+    cancel.addEventListener('click',close);
+    ok.addEventListener('click',function(){ setTimeout(close,300); });
+    back.addEventListener('click',function(e){ if(e.target===back) close(); });
+    document.addEventListener('keydown',onKey);
+    row.appendChild(cancel); row.appendChild(ok); box.appendChild(row); back.appendChild(box); document.body.appendChild(back);
+    ok.focus();
+  }
   fetch("data/downloads.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
@@ -68,8 +91,9 @@
         if (meta.children.length) card.appendChild(meta);
         card.appendChild(ratingBlock(d));
         if (d.file) {
-          var btn = document.createElement("a"); btn.className = "btn btn-grad";
-          btn.href = d.file; btn.setAttribute("download", ""); btn.textContent = "⬇ Descargar";
+          var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-grad";
+          btn.textContent = "⬇ Descargar";
+          btn.addEventListener("click", function () { confirmDownload(d); });
           card.appendChild(btn);
         }
         grid.appendChild(card);

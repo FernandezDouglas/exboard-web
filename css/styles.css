@@ -536,3 +536,15 @@ button.social-card{font:inherit;color:inherit;text-align:left;cursor:pointer;wid
 .rating-star.on { color: #ffd54a; text-shadow: 0 0 10px rgba(255, 213, 74, 0.55); }
 .rating-star:focus-visible { outline: 2px solid var(--cyan, #00e5ff); border-radius: 6px; }
 .rating-info { font-size: 0.85rem; color: var(--muted, #aab3d6); margin-top: 2px; }
+
+/* Modal de confirmación de descarga */
+.dl-modal-backdrop{position:fixed;inset:0;background:rgba(5,6,20,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:2000;padding:20px}
+.dl-modal{background:linear-gradient(160deg,#10142e,#171036);border:1px solid rgba(0,229,255,.45);border-radius:20px;box-shadow:0 24px 70px rgba(124,77,255,.45);max-width:420px;width:100%;padding:28px;text-align:center;color:#eef2ff;animation:dlModalIn .22s ease}
+@keyframes dlModalIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.dl-modal-icon{font-size:2.6rem;line-height:1;margin-bottom:10px}
+.dl-modal h3{margin:0 0 8px;font-size:1.3rem}
+.dl-modal-meta{margin:0;color:#00e5ff;font-weight:600}
+.dl-modal-note{margin:10px 0 20px;color:#aab3d6}
+.dl-modal-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.dl-modal-cancel{background:transparent;border:1px solid rgba(170,179,214,.5);color:#eef2ff;cursor:pointer}
+.dl-modal-cancel:hover{border-color:#00e5ff}
