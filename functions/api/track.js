@@ -18,6 +18,8 @@ export async function onRequestPost({request, env}) {
   stats.labels = stats.labels || {}; if(type!=='pageview') bump(stats.labels, type+':'+String(data.label||'').slice(0,60));
   stats.countries = stats.countries || {}; bump(stats.countries, (request.cf && request.cf.country) || '??');
   stats.referrers = stats.referrers || {}; bump(stats.referrers, String(data.ref||'directo').slice(0,60));
+  const hour = new Intl.DateTimeFormat('en-US',{hour:'2-digit',hour12:false,timeZone:'America/Chicago'}).format(new Date()).slice(0,2);
+  stats.hours = stats.hours || {}; if(type==='pageview') bump(stats.hours, hour);
   await env.ANALYTICS_KV.put(key, JSON.stringify(stats), {expirationTtl: 60*60*24*400});
   return new Response('ok', {status:204});
 }

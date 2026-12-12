@@ -25,6 +25,8 @@ async function track(request, env) {
   s.labels = s.labels || {}; if(type!=='pageview') bump(s.labels, type+':'+String(data.label||'').slice(0,60));
   s.countries = s.countries || {}; bump(s.countries, (request.cf && request.cf.country) || '??');
   s.referrers = s.referrers || {}; bump(s.referrers, String(data.ref||'directo').slice(0,60));
+  const hour = new Intl.DateTimeFormat('en-US',{hour:'2-digit',hour12:false,timeZone:'America/Chicago'}).format(new Date()).slice(0,2);
+  s.hours = s.hours || {}; if(type==='pageview') bump(s.hours, hour);
   await env.ANALYTICS_KV.put(key, JSON.stringify(s), {expirationTtl: 60*60*24*400});
   return new Response('ok', {status:204});
 }

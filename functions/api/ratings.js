@@ -17,7 +17,7 @@ export async function onRequestGet({request, env}) {
   for (const slug of slugs) {
     let r = null;
     try { r = JSON.parse(await env.ANALYTICS_KV.get('ratings:'+slug) || 'null'); } catch(e){}
-    ratings[slug] = r && r.count ? {average: Math.round(r.sum/r.count*10)/10, count: r.count} : {average:0, count:0};
+    ratings[slug] = r && r.count ? {average: Math.round(r.sum/r.count*10)/10, count: r.count, dist: r.dist||[0,0,0,0,0]} : {average:0, count:0, dist:[0,0,0,0,0]};
   }
   return Response.json({configured:true, ratings});
 }
@@ -39,7 +39,7 @@ export async function onRequestPost({request, env}) {
     return Response.json({error:'ya-votaste'}, {status:409});
   let r = {sum:0, count:0};
   try { r = JSON.parse(await env.ANALYTICS_KV.get('ratings:'+slug) || '{"sum":0,"count":0}'); } catch(e){}
-  r.sum += stars; r.count += 1;
+  r.sum += stars; r.count += 1; r.dist = r.dist || [0,0,0,0,0]; r.dist[stars-1] = (r.dist[stars-1]||0) + 1;
   await env.ANALYTICS_KV.put('ratings:'+slug, JSON.stringify(r));
   await env.ANALYTICS_KV.put(voteKey, String(stars), {expirationTtl: 60*60*24*365});
   return Response.json({configured:true, average: Math.round(r.sum/r.count*10)/10, count: r.count});

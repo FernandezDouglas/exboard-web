@@ -1,115 +1,222 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Panel ExBoarD</title>
-    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <style>
-      :root{--cyan:#00E5FF;--violet:#7C4DFF;--bg:#070812;--card:#101126;--txt:#eef2ff;--mut:#9aa3c7}
-      body{padding-top:52px}
-      #exb-bar{position:fixed;top:0;left:0;right:0;height:52px;z-index:99999;display:flex;align-items:center;gap:8px;padding:0 14px;background:#0b0c20;border-bottom:1px solid #23234a;font-family:system-ui,sans-serif}
-      #exb-bar .brand{font-weight:800;color:#fff;margin-right:8px}
-      #exb-bar .brand span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-      #exb-bar button{padding:8px 16px;border-radius:999px;border:1px solid #33336b;background:transparent;color:var(--txt);font-weight:700;cursor:pointer;font-size:14px}
-      #exb-bar button.active{background:linear-gradient(90deg,var(--cyan),var(--violet));border:0;color:#fff}
-      #exb-stats{position:fixed;inset:52px 0 0 0;z-index:99998;overflow:auto;background:var(--bg);color:var(--txt);font-family:system-ui,sans-serif}
-      #exb-stats .wrap{max-width:1000px;margin:auto;padding:24px 16px 60px}
-      #exb-stats h1{font-size:28px}#exb-stats h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-      #exb-stats .card{background:var(--card);border:1px solid #23234a;border-radius:16px;padding:18px;margin:16px 0}
-      #exb-stats .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-      #exb-stats .num{font-size:32px;font-weight:800;color:var(--cyan)}#exb-stats .lbl{color:var(--mut);font-size:13px}
-      #exb-stats input,#exb-stats .btn{padding:12px;border-radius:10px;border:1px solid #33336b;background:#0b0c20;color:var(--txt);font-size:15px}
-      #exb-stats .btn{background:linear-gradient(90deg,var(--cyan),var(--violet));border:0;font-weight:700;cursor:pointer;color:#fff}
-      #exb-stats table{width:100%;border-collapse:collapse}#exb-stats td,#exb-stats th{padding:8px;border-bottom:1px solid #23234a;text-align:left}
-      #exb-stats canvas{width:100%;height:220px}#exb-stats .mut{color:var(--mut)}
-    </style>
-  </head>
-  <body>
-    <nav id="exb-bar">
-      <span class="brand">Panel <span>ExBoarD</span></span>
-      <button id="tab-edit" class="active" type="button">✏️ Editar web</button>
-      <button id="tab-stats" type="button">📊 Estadísticas</button>
-    </nav>
-    <section id="exb-stats" hidden>
-      <div class="wrap">
-        <h1>📊 Estadísticas <span>ExBoarD</span></h1>
-        <p class="mut">Mismo acceso del panel admin: si ya entraste a editar, las estadísticas cargan solas, sin otra contraseña.</p>
-        <div class="card" id="exb-login" hidden>
-          <p>Primero entra en «Editar web» con tu token admin y vuelve aquí. Si prefieres, pega el mismo token:</p>
-          <input id="exb-tok" type="password" placeholder="Token admin" style="width:min(420px,100%)">
-          <button class="btn" id="exb-go" type="button">Ver estadísticas</button>
-        </div>
-        <p class="mut" id="exb-msg"></p>
-        <div id="exb-panel" hidden>
-          <div class="grid" id="exb-cards"></div>
-          <div class="card"><h2>Visitas por día (30 días)</h2><canvas id="exb-chart" width="920" height="220"></canvas><p class="mut" id="exb-empty"></p></div>
-          <div class="card"><h2>Páginas más vistas</h2><table id="exb-pages"></table></div>
-          <div class="card"><h2>Clics (redes, descargas, tienda)</h2><table id="exb-clicks"></table></div>
-          <div class="card"><h2>Países</h2><table id="exb-countries"></table></div>
-          <div class="card"><h2>De dónde llegan</h2><table id="exb-refs"></table></div>
-        </div>
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex"/><title>Panel ExBoarD</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+<style>
+:root{--cyan:#00E5FF;--violet:#7C4DFF;--bg:#070812;--card:#101126;--card2:#141433;--txt:#eef2ff;--mut:#9aa3c7;--line:#23234a;--gold:#FFC94D;--green:#37E08B}
+*{box-sizing:border-box}body{padding-top:56px;margin:0;background:var(--bg)}
+#exb-bar{position:fixed;top:0;left:0;right:0;height:56px;z-index:99999;display:flex;align-items:center;gap:8px;padding:0 14px;background:rgba(11,12,32,.96);border-bottom:1px solid var(--line);font-family:system-ui,sans-serif;backdrop-filter:blur(8px)}
+#exb-bar .brand{font-weight:800;color:#fff;margin-right:8px;white-space:nowrap}
+#exb-bar .brand span,#exb-stats h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+#exb-bar button{padding:9px 18px;border-radius:999px;border:1px solid #33336b;background:transparent;color:var(--txt);font-weight:700;cursor:pointer;font-size:14px;transition:.2s}
+#exb-bar button:hover{border-color:var(--cyan)}
+#exb-bar button.active{background:linear-gradient(90deg,var(--cyan),var(--violet));border-color:transparent;color:#fff;box-shadow:0 4px 18px rgba(0,229,255,.25)}
+#exb-stats{position:fixed;inset:56px 0 0 0;z-index:99998;overflow:auto;background:radial-gradient(900px 420px at 15% -5%,rgba(0,229,255,.14),transparent 60%),radial-gradient(900px 420px at 90% 0%,rgba(124,77,255,.18),transparent 60%),var(--bg);color:var(--txt);font-family:system-ui,sans-serif}
+#exb-stats .wrap{max-width:1120px;margin:auto;padding:26px 16px 70px}
+#exb-stats h1{font-size:30px;margin:0 0 4px}#exb-stats h2{font-size:17px;margin:0 0 14px}
+#exb-stats .sub{color:var(--mut);margin:0 0 18px}
+#exb-stats .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#exb-stats .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:14px 0}
+#exb-stats .kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:16px;position:relative;overflow:hidden}
+#exb-stats .kpi:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+#exb-stats .num{font-size:34px;font-weight:800;line-height:1.05}
+#exb-stats .lbl{color:var(--mut);font-size:13px;margin-top:4px}
+#exb-stats .delta{font-size:12px;font-weight:700;margin-top:6px}.up{color:var(--green)}.down{color:#FF7A90}.flat{color:var(--mut)}
+#exb-stats .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.cols{grid-template-columns:1fr!important}#exb-bar .brand{display:none}}
+#exb-stats .bar-row{display:grid;grid-template-columns:minmax(90px,1.2fr) 2fr 44px;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+#exb-stats .bar{height:12px;background:#1b1c3d;border-radius:99px;overflow:hidden}
+#exb-stats .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+#exb-stats .bar.gold i{background:linear-gradient(90deg,#FF9F1C,var(--gold))}
+#exb-stats .val{text-align:right;font-weight:800}
+#exb-stats .mut{color:var(--mut)}#exb-stats .empty{color:var(--mut);padding:10px 0}
+#exb-stats canvas{width:100%;height:240px;display:block}
+#exb-stats input{padding:12px;border-radius:10px;border:1px solid #33336b;background:#0b0c20;color:var(--txt);font-size:15px}
+#exb-stats .btn{padding:11px 18px;border-radius:999px;border:0;background:linear-gradient(90deg,var(--cyan),var(--violet));font-weight:700;cursor:pointer;color:#fff}
+#exb-stats .btn.ghost{background:transparent;border:1px solid #33336b;color:var(--txt)}
+#exb-stats .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 2px}
+#exb-stats .toolbar .sp{flex:1}
+#exb-stats .stars{color:var(--gold);font-size:20px;letter-spacing:2px}
+#exb-stats .app{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+#exb-stats .app:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<nav id="exb-bar">
+  <span class="brand">Panel <span>ExBoarD</span></span>
+  <button id="tab-edit" class="active" type="button">✏️ Editar web</button>
+  <button id="tab-stats" type="button">📊 Estadísticas</button>
+</nav>
+<section id="exb-stats" hidden>
+  <div class="wrap">
+    <h1>📊 Estadísticas <span>ExBoarD</span></h1>
+    <p class="sub">Rendimiento de exboardgaming.com en tiempo real, sin cookies ni datos personales. Mismo acceso del panel admin.</p>
+    <div class="card" id="exb-login" hidden>
+      <p>Primero entra en «Editar web» con tu token admin y vuelve aquí. Si prefieres, pega el mismo token:</p>
+      <input id="exb-tok" type="password" placeholder="Token admin" style="width:min(420px,100%)">
+      <button class="btn" id="exb-go" type="button">Ver estadísticas</button>
+    </div>
+    <p class="mut" id="exb-msg"></p>
+    <div id="exb-panel" hidden>
+      <div class="toolbar">
+        <button class="btn ghost" id="range-7" type="button">7 días</button>
+        <button class="btn" id="range-30" type="button">30 días</button>
+        <span class="sp"></span>
+        <span class="mut" id="exb-updated"></span>
+        <button class="btn ghost" id="exb-refresh" type="button">↻ Actualizar</button>
       </div>
-    </section>
-    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
-    <script>
-    (function(){
-      const $=id=>document.getElementById(id);
-      let loaded=false;
-      function findToken(){
-        const re=/(github_pat_[A-Za-z0-9_]+|gh[pousr]_[A-Za-z0-9]+)/;
-        const keys=[];
-        for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/sveltia|decap|netlify/i.test(k))keys.push(k);}
-        for(const k of keys){const v=localStorage.getItem(k)||'';const m=v.match(re);if(m)return m[1];}
-        return '';
-      }
-      function table(el,obj){const rows=Object.entries(obj||{}).sort((a,b)=>b[1]-a[1]).slice(0,15);
-        el.innerHTML=rows.length?rows.map(([k,v])=>'<tr><td>'+k+'</td><td><b>'+v+'</b></td></tr>').join(''):'<tr><td class="mut">Sin datos todavía</td></tr>';}
-      function draw(days){const c=$('exb-chart'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
-        const vals=days.map(d=>(d.stats&&d.stats.total&&d.stats.total.pageview)||0);
-        const max=Math.max(1,...vals),bw=c.width/vals.length;
-        vals.forEach((v,i)=>{const h=(v/max)*180;const g=x.createLinearGradient(0,200-h,0,200);
-          g.addColorStop(0,'#00E5FF');g.addColorStop(1,'#7C4DFF');x.fillStyle=g;
-          x.fillRect(i*bw+2,200-h,bw-4,h);});
-        x.fillStyle='#9aa3c7';x.font='12px system-ui';
-        x.fillText(days[0].day,4,216);x.fillText(days[days.length-1].day,c.width-80,216);
-        x.fillText('máx '+max,4,14);}
-      async function load(t){
-        if(!t){$('exb-login').hidden=false;$('exb-msg').textContent='';return;}
-        $('exb-msg').textContent='Cargando estadísticas…';
-        const r=await fetch('/api/stats',{headers:{Authorization:'Bearer '+t}});
-        if(!r.ok){$('exb-login').hidden=false;$('exb-msg').textContent='No se pudo verificar tu acceso admin. Entra primero en «Editar web» con tu token.';return;}
-        const data=await r.json();loaded=true;
-        $('exb-login').hidden=true;$('exb-msg').textContent='';$('exb-panel').hidden=false;
-        const tot={},pages={},labels={},countries={},refs={};
-        data.days.forEach(d=>{if(!d.stats)return;
-          Object.entries(d.stats.total||{}).forEach(([k,v])=>tot[k]=(tot[k]||0)+v);
-          Object.entries(d.stats.pages||{}).forEach(([k,v])=>pages[k]=(pages[k]||0)+v);
-          Object.entries(d.stats.labels||{}).forEach(([k,v])=>labels[k]=(labels[k]||0)+v);
-          Object.entries(d.stats.countries||{}).forEach(([k,v])=>countries[k]=(countries[k]||0)+v);
-          Object.entries(d.stats.referrers||{}).forEach(([k,v])=>refs[k]=(refs[k]||0)+v);});
-        const cards=[['Visitas',tot.pageview||0],['Clics en redes',tot.click_red||0],
-          ['Descargas',tot.click_descarga||0],['Clics tienda/WhatsApp',tot.click_tienda||0]];
-        $('exb-cards').innerHTML=cards.map(([l,v])=>'<div class="card"><div class="num">'+v+'</div><div class="lbl">'+l+' · 30 días</div></div>').join('');
-        draw(data.days);table($('exb-pages'),pages);table($('exb-clicks'),labels);
-        table($('exb-countries'),countries);table($('exb-refs'),refs);
-        if(!data.configured)$('exb-empty').textContent='⚠️ Almacenamiento aún no conectado.';
-        else if(!(tot.pageview))$('exb-empty').textContent='Sin visitas registradas todavía. Midiendo desde hoy; vuelve mañana.';
-      }
-      function show(stats){
-        $('exb-stats').hidden=!stats;
-        $('tab-stats').classList.toggle('active',stats);
-        $('tab-edit').classList.toggle('active',!stats);
-        if(stats&&!loaded)load(findToken());
-      }
-      $('tab-stats').onclick=()=>{location.hash='estadisticas';show(true);};
-      $('tab-edit').onclick=()=>{history.replaceState(null,'',location.pathname);show(false);};
-      $('exb-go').onclick=()=>load($('exb-tok').value.trim());
-      if(location.hash==='#estadisticas')show(true);
-    })();
-    </script>
-  </body>
+      <div class="kpis" id="exb-kpis"></div>
+      <div class="card"><h2 id="exb-chart-title">Visitas por día</h2><canvas id="exb-chart" width="1040" height="240"></canvas><p class="mut" id="exb-empty"></p></div>
+      <div class="cols">
+        <div class="card"><h2>📄 Páginas más vistas</h2><div id="exb-pages"></div></div>
+        <div class="card"><h2>🔗 Clics por red</h2><div id="exb-networks"></div></div>
+        <div class="card"><h2>🌎 Países</h2><div id="exb-countries"></div></div>
+        <div class="card"><h2>🧭 De dónde llegan</h2><div id="exb-refs"></div></div>
+        <div class="card"><h2>🕐 Horas pico</h2><div id="exb-hours"></div></div>
+        <div class="card"><h2>⭐ Calificaciones de apps</h2><div id="exb-ratings"></div></div>
+      </div>
+      <div class="card"><h2>🖱️ Todos los clics</h2><div id="exb-clicks"></div></div>
+    </div>
+  </div>
+</section>
+<script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  let data=null, range=30, token='';
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt=n=>Number(n||0).toLocaleString('es');
+  function findToken(){
+    const re=/(github_pat_[A-Za-z0-9_]+|gh[pousr]_[A-Za-z0-9]+)/;
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+      if(!/sveltia|decap|netlify/i.test(k))continue;
+      const m=(localStorage.getItem(k)||'').match(re); if(m)return m[1];}
+    return '';
+  }
+  function sumDays(days,fn){return days.reduce((a,d)=>a+((d.stats&&fn(d.stats))||0),0);}
+  function merge(days,key){const o={};days.forEach(d=>{if(!d.stats)return;
+    Object.entries(d.stats[key]||{}).forEach(([k,v])=>o[k]=(o[k]||0)+v);});return o;}
+  const countryName=c=>{try{return new Intl.DisplayNames(['es'],{type:'region'}).of(c)||c;}catch(e){return c==='??'?'Desconocido':c;}};
+  const netName=h=>({'tiktok.com':'TikTok','www.tiktok.com':'TikTok','instagram.com':'Instagram','www.instagram.com':'Instagram','facebook.com':'Facebook','www.facebook.com':'Facebook','youtube.com':'YouTube','www.youtube.com':'YouTube','twitch.tv':'Twitch','kick.com':'Kick','discord.gg':'Discord'}[h]||h);
+  function bars(el,obj,mapFn,gold){
+    const rows=Object.entries(obj||{}).sort((a,b)=>b[1]-a[1]).slice(0,12);
+    if(!rows.length){el.innerHTML='<p class="empty">Sin datos todavía. Midiendo desde que se activó el panel.</p>';return;}
+    const max=Math.max(...rows.map(r=>r[1]),1);
+    el.innerHTML=rows.map(([k,v])=>'<div class="bar-row"><span>'+esc(mapFn?mapFn(k):k)+'</span><span class="bar'+(gold?' gold':'')+'"><i style="width:'+Math.max(3,v/max*100)+'%"></i></span><span class="val">'+fmt(v)+'</span></div>').join('');
+  }
+  function draw(days){
+    const c=$('exb-chart'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+    const vals=days.map(d=>(d.stats&&d.stats.total&&d.stats.total.pageview)||0);
+    const max=Math.max(1,...vals),bw=c.width/vals.length,base=205;
+    x.strokeStyle='#23234a';x.beginPath();x.moveTo(0,base);x.lineTo(c.width,base);x.stroke();
+    vals.forEach((v,i)=>{const h=Math.max(v?4:0,(v/max)*165);
+      const g=x.createLinearGradient(0,base-h,0,base);g.addColorStop(0,'#00E5FF');g.addColorStop(1,'#7C4DFF');
+      x.fillStyle=g;const w=Math.max(3,bw-5);
+      x.beginPath();x.roundRect(i*bw+(bw-w)/2,base-h,w,h,4);x.fill();
+      if(v&&days.length<=14){x.fillStyle='#eef2ff';x.font='bold 12px system-ui';x.textAlign='center';x.fillText(v,i*bw+bw/2,base-h-6);}});
+    x.fillStyle='#9aa3c7';x.font='12px system-ui';x.textAlign='left';
+    x.fillText(days[0].day,2,228);x.textAlign='right';x.fillText(days[days.length-1].day,c.width-2,228);
+    x.textAlign='left';x.fillText('máx '+max+' visitas/día',2,16);
+  }
+  function delta(cur,prev){
+    if(!prev&&!cur)return '<div class="delta flat">sin cambio</div>';
+    if(!prev)return '<div class="delta up">▲ nuevo</div>';
+    const p=Math.round((cur-prev)/prev*100);
+    return '<div class="delta '+(p>0?'up':p<0?'down':'flat')+'">'+(p>0?'▲ +':p<0?'▼ ':'')+p+'% vs periodo anterior</div>';
+  }
+  async function renderRatings(){
+    const el=$('exb-ratings');
+    try{
+      const dl=await (await fetch('/data/downloads.json')).json();
+      const items=dl.items||[];
+      const slug=n=>String(n||'programa').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'programa';
+      const slugs=items.map(i=>slug(i.name));
+      const r=await (await fetch('/api/ratings?slugs='+encodeURIComponent(slugs.join(',')))).json();
+      if(!items.length){el.innerHTML='<p class="empty">Sin programas en Descargas todavía.</p>';return;}
+      el.innerHTML=items.map((i,idx)=>{const v=(r.ratings||{})[slugs[idx]]||{average:0,count:0};
+        const full=Math.round(v.average);
+        return '<div class="app"><div><b>'+esc(i.icon||'🎮')+' '+esc(i.name)+'</b><div class="mut">'+esc(i.version||'')+'</div></div>'+
+        '<div style="text-align:right"><span class="stars">'+'★'.repeat(full)+'☆'.repeat(5-full)+'</span>'+
+        '<div class="mut">'+(v.count?('<b style="color:var(--txt)">'+v.average.toFixed(1)+'</b> · '+fmt(v.count)+' voto'+(v.count===1?'':'s')):'Sin votos aún — sé el primero')+'</div></div></div>';}).join('');
+      return items.map((i,idx)=>(r.ratings||{})[slugs[idx]]||{average:0,count:0});
+    }catch(e){el.innerHTML='<p class="empty">No se pudieron cargar las calificaciones.</p>';return [];}
+  }
+  async function render(){
+    if(!data)return;
+    const all=data.days, days=all.slice(-range), prev=all.slice(-range*2,-range);
+    const pv=d=>sumDays(d,s=>s.total&&s.total.pageview);
+    const today=pv(all.slice(-1)), d7=pv(all.slice(-7)), d30=pv(all);
+    const clicks=sumDays(days,s=>(s.total||{}).click_red||0);
+    const downloads=sumDays(days,s=>(s.total||{}).click_descarga||0);
+    const store=sumDays(days,s=>(s.total||{}).click_tienda||0);
+    const conv=pv(days)?(downloads/pv(days)*100):0;
+    const ratings=await renderRatings();
+    const votes=ratings.reduce((a,r)=>a+r.count,0);
+    const avg=votes?ratings.reduce((a,r)=>a+r.average*r.count,0)/votes:0;
+    const kpis=[
+      ['👀 Visitas hoy',fmt(today),delta(today,pv(all.slice(-2,-1)))],
+      ['📅 Visitas 7 días',fmt(d7),delta(d7,pv(all.slice(-14,-7)))],
+      ['🗓️ Visitas 30 días',fmt(d30),''],
+      ['🔗 Clics en redes',fmt(clicks),'<div class="delta flat">últimos '+range+' días</div>'],
+      ['⬇️ Descargas',fmt(downloads),'<div class="delta flat">'+conv.toFixed(1)+'% de las visitas</div>'],
+      ['🛒 Tienda / WhatsApp',fmt(store),'<div class="delta flat">últimos '+range+' días</div>'],
+      ['⭐ Calificación apps',votes?avg.toFixed(1)+' ★':'—','<div class="delta flat">'+fmt(votes)+' votos en total</div>']
+    ];
+    $('exb-kpis').innerHTML=kpis.map(([l,v,d])=>'<div class="kpi"><div class="num">'+v+'</div><div class="lbl">'+l+'</div>'+d+'</div>').join('');
+    $('exb-chart-title').textContent='Visitas por día ('+range+' días)';
+    draw(days);
+    bars($('exb-pages'),merge(days,'pages'),k=>k==='/'?'Inicio (/)':k);
+    const labels=merge(days,'labels'), nets={};
+    Object.entries(labels).forEach(([k,v])=>{if(k.startsWith('click_red:')){const n=netName(k.slice(10));nets[n]=(nets[n]||0)+v;}});
+    bars($('exb-networks'),nets);
+    bars($('exb-countries'),merge(days,'countries'),countryName);
+    bars($('exb-refs'),merge(days,'referrers'),k=>k==='directo'||!k?'Directo':k);
+    const hours=merge(days,'hours'), hourObj={};
+    Object.entries(hours).sort().forEach(([h,v])=>hourObj[h+':00']=v);
+    bars($('exb-hours'),hourObj,null,true);
+    if(!Object.keys(hours).length)$('exb-hours').innerHTML='<p class="empty">Las horas pico se empiezan a medir desde hoy. Vuelve mañana.</p>';
+    bars($('exb-clicks'),labels,k=>k.replace('click_red:','Red · ').replace('click_descarga:','Descarga · ').replace('click_tienda:','Tienda · ').replace('click_externo:','Externo · '));
+    $('exb-empty').textContent=!data.configured?'⚠️ Almacenamiento aún no conectado.':(!d30?'Sin visitas registradas todavía. Midiendo desde hoy; vuelve mañana.':'');
+    $('range-7').className='btn'+(range===7?'':' ghost');
+    $('range-30').className='btn'+(range===30?'':' ghost');
+  }
+  async function load(t){
+    token=t||token||findToken();
+    if(!token){$('exb-login').hidden=false;$('exb-msg').textContent='';return;}
+    $('exb-msg').textContent='Cargando estadísticas…';
+    try{
+      const r=await fetch('/api/stats',{headers:{Authorization:'Bearer '+token}});
+      if(!r.ok)throw new Error(r.status);
+      data=await r.json();
+      $('exb-login').hidden=true;$('exb-msg').textContent='';$('exb-panel').hidden=false;
+      $('exb-updated').textContent='Actualizado '+new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+      render();
+    }catch(e){
+      $('exb-login').hidden=false;
+      $('exb-msg').textContent='No se pudo verificar tu acceso admin. Entra primero en «Editar web» con tu token y vuelve.';
+    }
+  }
+  // Navegación: SOLO mostrar/ocultar la capa de estadísticas.
+  // Nunca tocar location.hash: Sveltia CMS lo usa para sus rutas y pisarlo rompía el editor.
+  function show(stats){
+    $('exb-stats').hidden=!stats;
+    $('tab-stats').classList.toggle('active',stats);
+    $('tab-edit').classList.toggle('active',!stats);
+    document.body.style.overflow=stats?'hidden':'';
+    if(stats)load();
+  }
+  $('tab-stats').onclick=()=>show(true);
+  $('tab-edit').onclick=()=>show(false);
+  $('exb-go').onclick=()=>load($('exb-tok').value.trim());
+  $('exb-refresh').onclick=()=>load();
+  $('range-7').onclick=()=>{range=7;render();};
+  $('range-30').onclick=()=>{range=30;render();};
+  if(new URLSearchParams(location.search).get('tab')==='estadisticas')show(true);
+})();
+</script>
+</body>
 </html>
