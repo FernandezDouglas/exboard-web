@@ -59,6 +59,23 @@
     link.addEventListener("click", function () { setActive(link); });
   });
 
+  // Aparición suave de secciones al entrar en pantalla.
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll("main section").forEach(function (sec) {
+      sec.classList.add("reveal");
+      revealObserver.observe(sec);
+    });
+  }
+
   // Filtro de la sección de noticias por red.
   var chips = document.querySelectorAll(".chip");
   var posts = document.querySelectorAll("#feed .post");

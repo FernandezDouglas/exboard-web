@@ -1,0 +1,66 @@
+# Panel admin de exboardgaming.com (Sveltia CMS, compatible con Decap CMS)
+# Entrar con "Sign In with Token" usando un token personal de GitHub
+# (fine-grained, solo este repo, Contents: Read and write). Ver README.
+backend:
+  name: github
+  repo: FernandezDouglas/exboard-web
+  branch: main
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: textos
+    label: Textos de la página
+    files:
+      - name: content
+        label: Textos
+        file: data/content.json
+        fields:
+          - { label: "Frase principal (portada)", name: hero_tagline, widget: text }
+          - { label: "Subtítulo Bio", name: bio_sub, widget: string }
+          - { label: "Subtítulo Redes", name: redes_sub, widget: text }
+          - { label: "Subtítulo Descargas", name: descargas_sub, widget: text }
+          - { label: "Subtítulo Tienda", name: tienda_sub, widget: text }
+  - name: descargas
+    label: Descargas
+    files:
+      - name: downloads
+        label: Programas para descargar
+        file: data/downloads.json
+        fields:
+          - label: Programas
+            name: items
+            widget: list
+            fields:
+              - { label: Nombre, name: name, widget: string }
+              - { label: Descripción, name: description, widget: text, required: false }
+              - { label: Versión, name: version, widget: string, required: false }
+              - { label: Tamaño, name: size, widget: string, required: false }
+              - label: Archivo
+                name: file
+                widget: file
+                media_folder: /downloads
+                public_folder: /downloads
+              - { label: "Icono (emoji, opcional)", name: icon, widget: string, required: false }
+  - name: tienda
+    label: Tienda
+    files:
+      - name: products
+        label: Productos
+        file: data/products.json
+        fields:
+          - label: Productos
+            name: items
+            widget: list
+            fields:
+              - { label: Nombre, name: name, widget: string }
+              - { label: Descripción, name: description, widget: text, required: false }
+              - { label: "Precio (ej. $15)", name: price, widget: string, required: false }
+              - label: Foto
+                name: image
+                widget: image
+                media_folder: /assets/products
+                public_folder: /assets/products
+                required: false
+              - { label: "Enlace para pedir (opcional, por defecto Instagram)", name: order_url, widget: string, required: false }

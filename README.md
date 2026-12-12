@@ -48,3 +48,18 @@ Cloudflare está conectado a este repo (Workers & Pages → proyecto
 --compatibility-date 2026-12-08`). Los dominios `exboardgaming.com` y
 `www.exboardgaming.com` apuntan a ese proyecto. No hay que subir archivos
 a mano a Cloudflare: basta commitear aquí.
+
+## Panel admin y tienda
+
+- Panel: https://exboardgaming.com/admin/ (Sveltia CMS, compatible con Decap CMS).
+- Para entrar: botón **Sign In with Token**. Crea un token personal en GitHub
+  (Settings → Developer settings → Fine-grained tokens) con acceso **solo a
+  este repo** y permiso **Contents: Read and write**, y pégalo en el panel.
+  Queda guardado en tu navegador. No hace falta servidor OAuth.
+- Desde el panel editas: **Textos** (data/content.json), **Descargas**
+  (data/downloads.json, archivos en downloads/) y **Tienda**
+  (data/products.json, fotos en assets/products/).
+- Al guardar, se hace commit a `main` y Cloudflare republica solo (~1 min).
+- Opcional a futuro: login con botón de GitHub (OAuth) desplegando gratis el
+  proxy sveltia-cms-auth en Cloudflare Workers y agregando `base_url` en
+  admin/config.yml.
