@@ -48,6 +48,9 @@
 #exb-back{position:sticky;left:0;flex:none;padding:7px 16px;border-radius:999px;border:1px solid var(--cyan);background:#0d0e26;color:#fff;font:800 14px system-ui,sans-serif;cursor:pointer;box-shadow:8px 0 12px #0d0e26}
 #exb-back[hidden],#exb-crumb[hidden]{display:none}
 #exb-crumb{flex:none;color:var(--txt);font-weight:700}
+#exb-help .navbtn{flex:none;padding:7px 16px;border-radius:999px;border:1px solid #33336b;background:transparent;color:var(--txt);font:700 14px system-ui,sans-serif;cursor:pointer}
+#exb-help .navbtn:hover{border-color:var(--cyan)}
+#exb-help .navbtn.active{background:linear-gradient(90deg,var(--cyan),var(--violet));border-color:transparent;color:#fff;box-shadow:0 4px 18px rgba(0,229,255,.25)}
 @media(max-width:760px){#exb-help{font-size:12px;padding:0 8px}}
 #exb-home{position:fixed;inset:98px 0 0 0;z-index:99998;overflow:auto;background:radial-gradient(900px 420px at 15% -5%,rgba(0,229,255,.16),transparent 60%),radial-gradient(900px 420px at 90% 0%,rgba(124,77,255,.2),transparent 60%),var(--bg);color:var(--txt);font-family:system-ui,sans-serif}
 #exb-home .wrap{max-width:1120px;margin:auto;padding:28px 16px 70px}
@@ -99,11 +102,11 @@
 <body>
 <nav id="exb-bar">
   <span class="brand">Panel <span>ExBoarD</span></span>
-  <button id="tab-home" class="active" type="button">🏠 Inicio</button><button id="tab-edit" type="button">✏️ Editar web</button>
+  <button id="tab-home" class="active" type="button">🏠 Inicio</button>
   <button id="tab-stats" type="button">📊 Estadísticas</button>
   <button id="tab-logout" type="button">🚪 Cerrar sesión</button>
 </nav>
-<div id="exb-help"><button id="exb-back" type="button" hidden>⬅️ Atrás</button><span id="exb-crumb" hidden></span><span>👉 <b>1.</b> Elige una sección</span><span>·</span><span><b>2.</b> Cambia el texto o archivo</span><span>·</span><span><b>3.</b> Pulsa <b>Guardar/Publicar</b></span><span>·</span><span>⏱️ Tu web se actualiza en 1–2 minutos</span><span>·</span><span>🔒 Solo tu GitHub puede entrar. ¿Agregar a alguien? Pídeselo a Muse: se agrega a la lista segura y como colaborador, sin panel público.</span></div>
+<div id="exb-help"><button id="exb-back" type="button" hidden>⬅️ Atrás</button><button class="navbtn" data-section="textos" type="button">📝 Textos</button><button class="navbtn" data-section="descargas" type="button">⬇️ Descargas</button><button class="navbtn" data-section="tienda" type="button">🛒 Tienda</button><span id="exb-crumb" hidden></span><span>👉 Cambia algo y pulsa <b>Guardar/Publicar</b> · ⏱️ Se ve en tu web en 1–2 minutos</span></div>
 
 <button id="exb-save" type="button" hidden>💾 Guardar / Publicar</button>
 <section id="exb-home">
@@ -147,7 +150,7 @@
     <h1>📊 Estadísticas <span>ExBoarD</span></h1>
     <p class="sub">Rendimiento de exboardgaming.com en tiempo real, sin cookies ni datos personales. Mismo acceso del panel admin.</p>
     <div class="card" id="exb-login" hidden>
-      <p>Primero entra en «✏️ Editar web» con el botón azul <b>Iniciar sesión con GitHub</b> y vuelve aquí. Solo si eso no carga, pega tu token admin:</p>
+      <p>Primero toca «📝 Textos» y entra con el botón azul <b>Iniciar sesión con GitHub</b> y vuelve aquí. Solo si eso no carga, pega tu token admin:</p>
       <input id="exb-tok" type="password" placeholder="Token admin" style="width:min(420px,100%)">
       <button class="btn" id="exb-go" type="button">Ver estadísticas</button>
     </div>
@@ -299,7 +302,7 @@
       render();
     }catch(e){
       $('exb-login').hidden=false;
-      $('exb-msg').textContent='No se pudo verificar tu acceso admin. Entra primero en «✏️ Editar web» con GitHub y vuelve aquí.';
+      $('exb-msg').textContent='No se pudo verificar tu acceso admin. Toca primero «📝 Textos» y entra con GitHub y vuelve aquí.';
     }
   }
   // Navegación: SOLO mostrar/ocultar la capa de estadísticas.
@@ -324,6 +327,8 @@
       $('exb-crumb').textContent='📍 '+(names[m[1]]||m[1])+(inEntry?' › editando':' › lista');
       $('exb-back').textContent=inEntry?'⬅️ Atrás a la lista':'⬅️ Atrás a Inicio';
     }
+    document.querySelectorAll('#exb-help .navbtn').forEach(b=>
+      b.classList.toggle('active',currentView==='edit'&&!!m&&b.dataset.section===m[1]));
   }
   function show(view){
     currentView=view;
@@ -331,21 +336,23 @@
     $('exb-stats').hidden=view!=='stats';
     $('tab-home').classList.toggle('active',view==='home');
     $('tab-stats').classList.toggle('active',view==='stats');
-    $('tab-edit').classList.toggle('active',view==='edit');
     document.body.style.overflow=view==='edit'?'':'hidden';
     updateChrome();
     if(view==='stats')load();
   }
-  function goCollection(label){
+  function unsavedChanges(){
+    const inEntry=/#\/collections\/[^/]+\/(entries\/|new(?:\/|$))/.test(location.hash);
+    if(!inEntry)return false;
+    const lbl=b=>[b.textContent,b.getAttribute('aria-label'),b.title].filter(Boolean).join(' ');
+    const save=[...document.querySelectorAll('#nc-root button')].find(b=>/guardar|publicar|save|publish/i.test(lbl(b))&&!/borrar|delete|eliminar/i.test(lbl(b)));
+    return !!(save&&!save.disabled);
+  }
+  function goSection(name){
+    if(currentView==='edit'&&unsavedChanges()&&
+       !confirm('Tienes cambios sin guardar. ¿Cambiar de sección y perderlos? Pulsa Cancelar y guarda primero con 💾 Guardar / Publicar.'))return;
     show('edit');
-    let tries=0;
-    const iv=setInterval(()=>{
-      tries++;
-      const els=[...document.querySelectorAll('a,button,[role="button"],li')];
-      const el=els.find(e=>e.offsetParent!==null&&e.textContent.includes(label)&&!e.closest('#exb-bar,#exb-home,#exb-stats,#exb-help'));
-      if(el){el.click();clearInterval(iv);}
-      if(tries>25)clearInterval(iv);
-    },300);
+    if(location.hash!=='#/collections/'+name)location.hash='#/collections/'+name;
+    updateChrome();
   }
 
   // Botón fijo Guardar/Publicar: pulsa el botón real de Sveltia (en móvil quedaba tapado/fuera)
@@ -366,9 +373,7 @@
     if(!m){show('home');return;}
     if(m[2]){ // dentro de una entrada: volver a la lista de esa colección
       // Si el Guardar de Sveltia está activo hay cambios sin guardar: avisar antes de salir
-      const lbl=b=>[b.textContent,b.getAttribute('aria-label'),b.title].filter(Boolean).join(' ');
-      const save=[...document.querySelectorAll('#nc-root button')].find(b=>/guardar|publicar|save|publish/i.test(lbl(b))&&!/borrar|delete|eliminar/i.test(lbl(b)));
-      if(save&&!save.disabled&&!confirm('Tienes cambios sin guardar. ¿Volver a la lista y perderlos? Pulsa Cancelar y guarda primero con 💾 Guardar / Publicar.'))return;
+      if(unsavedChanges()&&!confirm('Tienes cambios sin guardar. ¿Volver a la lista y perderlos? Pulsa Cancelar y guarda primero con 💾 Guardar / Publicar.'))return;
       location.hash='#/collections/'+m[1];
     }else{ // en la lista de una colección: volver a Inicio del panel (sin cerrar sesión)
       show('home');
@@ -377,13 +382,13 @@
   };
   $('tab-home').onclick=()=>show('home');
   $('tab-stats').onclick=()=>show('stats');
-  $('tab-edit').onclick=()=>show('edit');
+  document.querySelectorAll('#exb-help .navbtn').forEach(b=>b.onclick=()=>goSection(b.dataset.section));
   document.querySelectorAll('#exb-cards [data-go]').forEach(c=>c.onclick=()=>{
     const g=c.dataset.go;
     if(g==='stats')show('stats');
-    else if(g==='textos')goCollection('Textos de la página');
-    else if(g==='descargas')goCollection('Descargas (programas gratis)');
-    else if(g==='tienda')goCollection('Tienda (productos)');
+    else if(g==='textos')goSection('textos');
+    else if(g==='descargas')goSection('descargas');
+    else if(g==='tienda')goSection('tienda');
   });
   $('exb-search').addEventListener('input',e=>{
     const q=e.target.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -418,7 +423,7 @@
   fetch('/api/live').then(r=>r.json()).then(d=>liveStatus(d.tiktok)).catch(()=>{$('exb-live-status').textContent='No se pudo revisar el estado.';});
   $('exb-live-btn').onclick=async()=>{
     const tk=findToken();
-    if(!tk){alert('Primero entra en «✏️ Editar web» con el botón azul Iniciar sesión con GitHub, y vuelve aquí.');show('edit');return;}
+    if(!tk){alert('Primero toca «📝 Textos» y entra con el botón azul Iniciar sesión con GitHub, y vuelve aquí.');show('edit');return;}
     $('exb-live-btn').disabled=true;
     try{
       const r=await fetch('/api/live',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({on:!liveOn})});
