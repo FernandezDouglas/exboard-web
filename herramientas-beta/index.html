@@ -187,6 +187,10 @@ footer{border-top:1px solid var(--line);color:#8ea3c2}
 .hotspot.bumperhot{width:13%;height:4.5%;border-radius:999px}
 .hotspot.fnhot{width:7.4%;height:4.6%;border-radius:6px}
 .hotspot.touchhot{width:31%;height:26%;border-radius:12px}
+.finger{position:absolute;z-index:3;width:4.2%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .06s;background:radial-gradient(circle,#fff 0%,#00e5ff 38%,rgba(124,77,255,.55) 68%,rgba(124,77,255,0) 78%);box-shadow:0 0 16px rgba(0,229,255,.95),0 0 34px rgba(124,77,255,.7)}
+.finger.on{opacity:1}
+.finger.f2{background:radial-gradient(circle,#fff 0%,#b388ff 38%,rgba(0,229,255,.55) 68%,rgba(0,229,255,0) 78%)}
+
 .hotspot.stickring{width:13.2%;aspect-ratio:1}
 .hotspot.sticknub{width:9.2%;aspect-ratio:1;transition:transform .03s linear,background .08s,border-color .08s,box-shadow .08s}
 .padlabel{position:absolute;z-index:3;transform:translate(-50%,-50%);padding:1px 7px;border-radius:999px;background:rgba(5,9,20,.72);border:1px solid rgba(0,229,255,.45);color:#bfefff;font-size:11px;font-weight:800;letter-spacing:.06em;pointer-events:none}
@@ -219,6 +223,8 @@ footer{border-top:1px solid var(--line);color:#8ea3c2}
 <span id="b5" class="hotspot bumperhot" style="left:79%;top:22.8%" aria-hidden="true"></span>
 <span class="padlabel" style="left:27.3%;top:3%">L2</span><span class="padlabel" style="left:79.2%;top:3%">R2</span>
 <span id="touchpad" class="hotspot touchhot" style="left:53.2%;top:36%" aria-hidden="true"></span>
+<span id="finger1" class="finger" aria-hidden="true"></span><span id="finger2" class="finger f2" aria-hidden="true"></span>
+
 <span id="create" class="hotspot pill" style="left:33.9%;top:31.3%" aria-hidden="true"></span>
 <span id="options" class="hotspot pill" style="left:72.7%;top:31.3%" aria-hidden="true"></span>
 <span id="d12" class="hotspot rect" style="left:27.2%;top:37.3%;width:6.4%;aspect-ratio:1" aria-hidden="true"></span>
@@ -240,6 +246,7 @@ footer{border-top:1px solid var(--line);color:#8ea3c2}
 <span id="paddleR" class="hotspot fnhot" style="left:68.7%;top:84.3%;width:14%;height:8.5%" aria-hidden="true"></span>
 </div></div>
 <div class="triggers"><div>L2 <span id="l2v">0%</span><div class="bar"><i id="l2"></i></div></div><div>R2 <span id="r2v">0%</span><div class="bar"><i id="r2"></i></div></div></div>
+<p class="muted">Touchpad <b id="touchText">conecta por WebHID para ver el dedo</b> · Clic <b id="touchClick">no</b></p>
 <p class="muted">Stick izquierdo <b id="axesL">0.00, 0.00</b> · Stick derecho <b id="axesR">0.00, 0.00</b></p></section>
 
 <div class="right-col">

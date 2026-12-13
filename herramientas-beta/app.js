@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 addEventListener('gamepadconnected',e=>{padIndex=e.gamepad.index;$('dot').classList.add('on');$('status').textContent='Mando conectado';$('padName').textContent=e.gamepad.id});
 addEventListener('gamepaddisconnected',()=>{padIndex=null;document.querySelectorAll('.hotspot.on').forEach(e=>e.classList.remove('on'));$('dot').classList.remove('on');$('status').textContent='Mando desconectado'});
 $('connect').onclick=()=>{$('status').textContent='Pulsa cualquier botón del mando…';const p=[...navigator.getGamepads()].find(Boolean);if(p)dispatchEvent(new GamepadEvent('gamepadconnected',{gamepad:p}))};
-$('hid').onclick=async()=>{try{if(!navigator.hid)throw Error('WebHID no disponible');const d=await navigator.hid.requestDevice({filters:[{vendorId:0x054c}]});$('status').textContent=d.length?'WebHID autorizado: '+d[0].productName:'Sin dispositivo';}catch(e){$('status').textContent='WebHID: '+e.message}};
+$('hid').onclick=async()=>{try{if(!navigator.hid)throw Error('WebHID no disponible');const d=await navigator.hid.requestDevice({filters:[{vendorId:0x054c}]});$('status').textContent=d.length?'WebHID autorizado: '+d[0].productName:'Sin dispositivo';if(d.length)attachTouch(d[0]);}catch(e){$('status').textContent='WebHID: '+e.message}};
 function drawCirc(id,trace,color){const c=$(id),x=c.getContext('2d');x.clearRect(0,0,300,300);x.strokeStyle='#334477';x.beginPath();x.arc(150,150,130,0,7);x.stroke();x.beginPath();x.arc(150,150,4,0,7);x.fillStyle='#fff';x.fill();x.strokeStyle=color;x.lineWidth=3;x.beginPath();trace.forEach((p,i)=>i?x.lineTo(150+p[0]*130,150+p[1]*130):x.moveTo(150+p[0]*130,150+p[1]*130));x.stroke()}
 function circVal(trace){if(trace.length<40)return'—';let bins=new Array(36).fill(0);trace.forEach(p=>{let r=Math.hypot(p[0],p[1]);if(r>.75){let a=Math.floor(((Math.atan2(p[1],p[0])+Math.PI)/(2*Math.PI))*36)%36;bins[a]=Math.max(bins[a],Math.min(r,1))}});let covered=bins.filter(Boolean);if(covered.length<12)return Math.round(covered.length/36*100)+'% giro';let avg=covered.reduce((a,b)=>a+b,0)/covered.length;return Math.round(avg*100)+'%'}
 function loop(ts){requestAnimationFrame(loop);const p=padIndex!==null?navigator.getGamepads()[padIndex]:[...navigator.getGamepads()].find(Boolean);if(!p)return;if(padIndex===null){padIndex=p.index;$('dot').classList.add('on');$('status').textContent='Mando conectado';$('padName').textContent=p.id}
@@ -56,3 +56,36 @@ document.querySelectorAll('[data-flowmode]').forEach(b=>b.onclick=()=>{document.
 addEventListener('gamepadconnected',()=>{setStep('step-connect','done');setStep('step-test','now')});
 $('driftBtn').addEventListener('click',()=>setTimeout(()=>{setStep('step-test','done');if(document.body.dataset.mode==='verificacion')setStep('step-verify','done');$('statHz').textContent=$('avg').textContent;$('statDrift').textContent=$('verdict').textContent;$('statCirc').textContent=$('circLv').textContent+' / '+$('circRv').textContent;$('statText').textContent='Resumen listo: compara antes y después de calibrar en modo Verificación.'},3400));
 addEventListener('error',e=>{const t=$('errorText');if(t)t.textContent='Error: '+e.message+' · Revisa cable, navegador y permiso WebHID.'});
+
+/* Touchpad DualSense/Edge por WebHID: 2 dedos 1920x1080 + clic.
+   Gamepad API solo da el clic (boton 17); el dedo requiere WebHID.
+   Reporte USB 0x01: dedos en bytes 32..39, clic en byte 9 bit 1. */
+let hidTouchDev=null;
+function parseTouchPoint(d,o){const c=d.getUint8(o);if(c&0x80)return null;
+ const x=d.getUint8(o+1)|((d.getUint8(o+2)&0x0f)<<8);
+ const y=(d.getUint8(o+2)>>4)|(d.getUint8(o+3)<<4);
+ return{x:Math.min(x,1919),y:Math.min(y,1079)}}
+function showFinger(id,pt){const e=$(id);if(!e)return;
+ if(!pt){e.classList.remove('on');return}
+ e.style.left=(53.2-15.5+pt.x/1920*31)+'%';
+ e.style.top=(36-13+pt.y/1080*26)+'%';
+ e.classList.add('on')}
+function onHidReport(e){if(e.reportId!==1||e.data.byteLength<40)return;
+ const d=e.data,f1=parseTouchPoint(d,32),f2=parseTouchPoint(d,36);
+ showFinger('finger1',f1);showFinger('finger2',f2);
+ const click=!!(d.getUint8(9)&0x02);
+ $('touchpad').classList.toggle('on',click);
+ if($('touchClick'))$('touchClick').textContent=click?'sí':'no';
+ if($('touchText'))$('touchText').textContent=
+  f1?('dedo 1: '+f1.x+', '+f1.y+(f2?' · dedo 2: '+f2.x+', '+f2.y:'')):
+  f2?('dedo 2: '+f2.x+', '+f2.y):'sin dedo';}
+async function attachTouch(dev){if(!dev||hidTouchDev===dev)return;
+ try{if(!dev.opened)await dev.open();
+ dev.addEventListener('inputreport',onHidReport);hidTouchDev=dev;
+ if($('touchText'))$('touchText').textContent='listo, toca el touchpad';
+ }catch(err){if($('touchText'))$('touchText').textContent='WebHID: '+err.message}}
+if(navigator.hid){navigator.hid.getDevices().then(ds=>{
+ const d=ds.find(x=>x.vendorId===0x054c&&[0x0ce6,0x0df2].includes(x.productId));
+ if(d)attachTouch(d)}).catch(()=>{});
+ navigator.hid.addEventListener('connect',e=>{
+  if(e.device.vendorId===0x054c)attachTouch(e.device)});}
