@@ -18,3 +18,18 @@ svg{filter:drop-shadow(0 0 7px rgba(0,229,255,.35))}
 .exboard-credits{font-size:11px;line-height:1.35;text-align:center;color:#93a7c9;padding:0 12px 8px}
 .exboard-credits strong{background:linear-gradient(90deg,#00e5ff,#b79cff);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(max-width:576px){.exboard-credits{font-size:10px}body{padding-bottom:110px}}
+
+/* Menú principal de exboardgaming.com (alcance aislado: no toca la herramienta) */
+.ex-site-nav{position:sticky;top:0;z-index:1035;background:rgba(5,6,15,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,229,255,.16);font-family:"Rajdhani",system-ui,-apple-system,"Segoe UI",sans-serif}
+.ex-site-nav-wrap{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:10px;min-height:56px}
+.ex-site-nav-name{font-family:"Orbitron",system-ui,sans-serif;font-weight:800;font-size:1.02rem;color:#fff!important;text-decoration:none;margin-right:auto;white-space:nowrap;padding:6px 0}
+.ex-site-nav nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ex-site-nav nav::-webkit-scrollbar{display:none}
+.ex-site-nav nav a{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.96rem;line-height:1.2;color:#9aa5c9!important;white-space:nowrap;transition:color .25s ease,background .25s ease,transform .25s ease,box-shadow .25s ease}
+.ex-site-nav nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:5px;height:2px;border-radius:2px;background:linear-gradient(92deg,#00e5ff,#7c4dff);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.ex-site-nav nav a:hover,.ex-site-nav nav a:focus-visible{color:#eef2ff!important;background:#11142c;transform:translateY(-1px);box-shadow:0 4px 18px rgba(0,229,255,.18)}
+.ex-site-nav nav a:hover::after,.ex-site-nav nav a:focus-visible::after{transform:scaleX(1)}
+.ex-site-nav nav a.active{color:#04050d!important;background:linear-gradient(92deg,#00e5ff,#7c4dff);box-shadow:0 4px 20px rgba(0,229,255,.35)}
+.ex-site-nav nav a.active::after{transform:scaleX(0)}
+@media(max-width:560px){.ex-site-nav-wrap{padding:0 12px;gap:6px}.ex-site-nav nav a{padding:8px 9px;font-size:.9rem}.ex-site-nav-name{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){.ex-site-nav nav a,.ex-site-nav nav a::after{transition:none}}
