@@ -6,6 +6,13 @@
       "price": "$75 USD",
       "image": "/assets/products/opti_caja_dvd_v2.png",
       "order_url": "https://discord.gg/UF9n665pkH"
+    },
+    {
+      "name": "Overclock de mandos",
+      "description": "Sube el polling rate de tu mando para una respuesta más rápida y precisa.\nConfiguración guiada y verificación de Hz.\nAtención y pedido por ticket en Discord.",
+      "price": "$15 USD",
+      "image": "/assets/products/overclock-mandos.jpg",
+      "order_url": "https://discord.gg/UF9n665pkH"
     }
   ]
 }
