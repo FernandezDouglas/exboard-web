@@ -335,11 +335,16 @@
 
   // Botón fijo Guardar/Publicar: pulsa el botón real de Sveltia (en móvil quedaba tapado/fuera)
   $('exb-save').onclick=()=>{
-    const btns=[...document.querySelectorAll('#nc-root button')].filter(b=>b.offsetParent!==null);
-    const save=btns.find(b=>/guardar|publicar|save|publish/i.test(b.textContent)&&!/borrar|delete|eliminar/i.test(b.textContent));
-    if(!save){alert('Primero abre una sección (Textos, Descargas o Tienda) y entra a editar. Luego pulsa Guardar/Publicar aquí.');return;}
-    if(save.disabled){alert('Todavía no hay cambios para guardar. Haz un cambio y vuelve a pulsar.');return;}
-    save.scrollIntoView({block:'center'}); save.click();
+    const label=b=>[b.textContent,b.getAttribute('aria-label'),b.title].filter(Boolean).join(' ');
+    const btns=[...document.querySelectorAll('#nc-root button')];
+    const cands=btns.filter(b=>/guardar|publicar|save|publish/i.test(label(b))&&!/borrar|delete|eliminar/i.test(label(b)));
+    const save=cands.find(b=>!b.disabled)||cands[0];
+    if(save&&!save.disabled){save.click();return;}
+    // En móvil Sveltia puede esconder su botón Guardar: su atajo oficial es Ctrl+S
+    const ev=new KeyboardEvent('keydown',{key:'s',code:'KeyS',ctrlKey:true,bubbles:true,cancelable:true});
+    (document.activeElement||document.body).dispatchEvent(ev);
+    document.dispatchEvent(new KeyboardEvent('keydown',{key:'s',code:'KeyS',ctrlKey:true,bubbles:true,cancelable:true}));
+    if(save&&save.disabled)setTimeout(()=>alert('Si no se guardó: revisa que el cambio esté escrito y pulsa Guardar otra vez.'),600);
   };
   $('tab-home').onclick=()=>show('home');
   $('tab-stats').onclick=()=>show('stats');
