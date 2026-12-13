@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ExBoarD Herramientas — Beta de prueba</title>
+<title>Calibración de mandos — Servicio gratis</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#212529;color:#dee2e6;font-size:15px}
 header{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;background:#1b1f23;border-bottom:1px solid #343a40}
@@ -103,77 +103,6 @@ body[data-mode="diagnostico"] .alert,body[data-mode="verificacion"] .alert{opaci
 #modeNotice{margin:0 0 12px;padding:11px 14px;border:1px solid #0d6efd;background:#10233f;border-radius:8px;color:#cfe2ff}
 @media(max-width:900px){.modes{grid-template-columns:1fr}.fstep{min-width:31%}}
 
-/* Premium ExBoarD: hero oscuro, tarjetas redondeadas, acento cian-violeta */
-:root{--cy:#00e5ff;--vi:#7c4dff;--ink:#070b14;--card:rgba(17,24,39,.78);--line:rgba(148,197,255,.16)}
-body{background:radial-gradient(900px 480px at 15% -5%,rgba(0,229,255,.18),transparent 60%),radial-gradient(900px 520px at 90% 0%,rgba(124,77,255,.22),transparent 60%),linear-gradient(180deg,#070b14,#0b1120 45%,#070b14);color:#e6edf7;min-height:100vh}
-header{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px 22px}
-.logo{letter-spacing:.2px}.logo b{background:linear-gradient(90deg,var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
-.pill{border-radius:999px;border-color:rgba(0,229,255,.35);color:#bfefff;background:rgba(0,229,255,.08)}
-main{max-width:1380px;padding:22px 18px 26px}
-.hero{position:relative;overflow:hidden;display:block;padding:34px 34px 28px;margin-bottom:18px;border-radius:24px;border:1px solid rgba(0,229,255,.25);background:linear-gradient(135deg,rgba(0,229,255,.14),rgba(124,77,255,.16) 55%,rgba(7,11,20,.55)),rgba(10,16,30,.85);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
-.hero:before{content:"EXBOARD · LAB DE MANDOS";display:block;font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--cy);margin-bottom:10px}
-.hero:after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(0,229,255,.35),transparent 65%);pointer-events:none}
-.hero h1{font-size:clamp(28px,4vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.02em;max-width:720px;white-space:normal}
-.hero>p{font-size:16px;color:#c3d2e8;max-width:680px;margin-top:10px}
-.hero .status{margin:22px 0 0;justify-content:flex-start!important;position:relative;z-index:1}
-.hero .muted{margin-top:14px;color:#93a7c4}
-button{border-radius:999px;border:0;padding:11px 20px;font-weight:700;background:linear-gradient(90deg,var(--cy),var(--vi));color:#fff;box-shadow:0 10px 24px rgba(0,229,255,.22);transition:transform .15s,box-shadow .15s,filter .15s}
-button:hover{background:linear-gradient(90deg,var(--cy),var(--vi));filter:brightness(1.1);transform:translateY(-1px)}
-button.secondary{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#e6edf7;box-shadow:none}
-button:disabled{transform:none;filter:grayscale(.3)}
-.card,.alert{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 44px rgba(0,0,0,.35);backdrop-filter:blur(10px)}
-.card h2{background:transparent;border-bottom:1px solid var(--line);border-radius:20px 20px 0 0;padding:16px 18px;font-size:17px}
-.alert{border-color:rgba(255,193,7,.45);background:linear-gradient(180deg,rgba(255,193,7,.12),rgba(17,24,39,.85))}
-.padwrap{background:radial-gradient(600px 300px at 50% 0%,rgba(0,229,255,.14),transparent 65%),#050914;border:1px solid rgba(0,229,255,.22);border-radius:18px;padding:12px;box-shadow:inset 0 0 40px rgba(0,229,255,.06)}
-.padsvg .outline,.padsvg .thin{stroke:var(--cy);filter:drop-shadow(0 0 5px rgba(0,229,255,.55))}
-.padsvg .ctl.on{fill:url(#pressGrad);stroke:#dff7ff;filter:drop-shadow(0 0 8px rgba(124,77,255,.8))}
-.metric,canvas{background:rgba(5,9,20,.72);border:1px solid var(--line);border-radius:14px}
-.metric strong{color:var(--cy)}
-.bar{background:rgba(5,9,20,.8);border-color:var(--line);border-radius:999px}.bar i{background:linear-gradient(90deg,var(--cy),var(--vi))}
-.modes{gap:14px;margin-bottom:14px}
-.modecard{border-radius:20px;padding:20px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:0 16px 36px rgba(0,0,0,.32);transition:transform .15s,border-color .15s}
-.modecard:hover{transform:translateY(-3px);border-color:rgba(0,229,255,.45)}
-.modecard strong{font-size:20px;margin:6px 0}.modecard span{color:#aebdd4}
-.modecard.active{border-color:var(--cy);background:linear-gradient(135deg,rgba(0,229,255,.18),rgba(124,77,255,.20));box-shadow:0 0 0 1px rgba(0,229,255,.6),0 18px 40px rgba(0,229,255,.14)}
-#modeNotice{border-radius:14px;border:1px solid rgba(0,229,255,.3);background:rgba(0,229,255,.08);color:#d8f6ff;padding:13px 16px}
-.flowsteps{gap:10px;margin-bottom:18px}
-.fstep{border-radius:999px;padding:10px 8px;background:rgba(255,255,255,.045);border:1px solid var(--line)}
-.fstep b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.08);margin-right:6px;font-size:13px}
-.fstep.now{border-color:var(--cy);background:linear-gradient(90deg,rgba(0,229,255,.16),rgba(124,77,255,.16))}
-.fstep.now b{background:linear-gradient(90deg,var(--cy),var(--vi));color:#fff}
-.fstep.done{border-color:rgba(57,255,154,.5)}.fstep.done b{background:#123d2a;color:#39ff9a}
-.tabs{gap:8px;border:0;margin-bottom:12px}
-.tab{border-radius:999px;border:1px solid var(--line);color:#bfefff;padding:9px 16px;background:rgba(255,255,255,.04);box-shadow:none}
-.tab.active{background:linear-gradient(90deg,var(--cy),var(--vi));color:#fff;border-color:transparent;margin:0}
-.bigbtn{border-radius:14px;padding:13px}
-.save{background:linear-gradient(90deg,#00c853,#00e5ff)}.restore{background:rgba(255,255,255,.12)}.reset{background:linear-gradient(90deg,#ff1744,#7c4dff)}
-.seg button{border-radius:0}.seg button:first-child{border-radius:999px 0 0 999px}.seg button:last-child{border-radius:0 999px 999px 0}
-.seg button.active{background:linear-gradient(90deg,var(--cy),var(--vi))}
-.info td{border-bottom-color:var(--line)}
-footer{border-top:1px solid var(--line);color:#8ea3c2}
-@media(max-width:900px){main{padding:14px 12px}.hero{padding:26px 20px;border-radius:20px}.hero .status{gap:8px}.modes{gap:10px}.modecard{padding:16px}.fstep{min-width:30%}}
-
-.padwrap{background:radial-gradient(620px 320px at 50% 18%,rgba(0,229,255,.16),transparent 65%),linear-gradient(180deg,#0a1020,#050914)}
-.padsvg{filter:drop-shadow(0 24px 28px rgba(0,0,0,.55))}
-.padsvg .outline,.padsvg .thin{stroke:none;filter:none}
-.padsvg .shell{fill:url(#shellGrad);stroke:#9aa7b8;stroke-width:1.6}
-.padsvg .shellShade{fill:url(#gripShade);opacity:.55}
-.padsvg .core{fill:url(#coreGrad);stroke:#05070c;stroke-width:1.5}
-.padsvg .touch{fill:url(#touchGrad);stroke:#2b3442;stroke-width:1.5}
-.padsvg .blackBtn{fill:url(#btnGrad);stroke:#454f5e;stroke-width:1.4}
-.padsvg .whiteBtn{fill:url(#shellGrad);stroke:#8b98aa;stroke-width:1.3}
-.padsvg .trigger{fill:url(#btnGrad);stroke:#596579;stroke-width:1.5}
-.padsvg .stickBase{fill:#0a0d13;stroke:#3d4656;stroke-width:2}
-.padsvg .stickTop{fill:url(#stickGrad);stroke:#05070b;stroke-width:2}
-.padsvg .stickDish{fill:none;stroke:#394454;stroke-width:3;opacity:.9}
-.padsvg .symbol{fill:#e8edf5;font:700 21px system-ui,Arial;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.padsvg .lbl{fill:#9fb4cf;font:700 13px system-ui,Arial;text-anchor:middle}
-.padsvg .lightstrip{fill:none;stroke:#2f7bff;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 7px rgba(47,123,255,.95))}
-.padsvg .ctl{transition:fill .08s,stroke .08s,filter .08s}
-.padsvg .ctl.on{fill:url(#pressGrad);stroke:#e6fbff;stroke-width:2.4;filter:drop-shadow(0 0 11px rgba(0,229,255,.95)) drop-shadow(0 0 18px rgba(124,77,255,.65))}
-.padsvg .stickpress.on{fill:#102a44;stroke:#00e5ff;filter:drop-shadow(0 0 13px rgba(0,229,255,.9))}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-
 /* Mando principal: imagen generada + overlays invisibles alineados */
 .padwrap{padding:0;overflow:hidden}
 .padphoto{position:relative;aspect-ratio:426/318;overflow:hidden;border-radius:17px;background:#20262d}
@@ -195,9 +124,9 @@ footer{border-top:1px solid var(--line);color:#8ea3c2}
 .hotspot.sticknub{width:9.2%;aspect-ratio:1;transition:transform .03s linear,background .08s,border-color .08s,box-shadow .08s}
 .padlabel{position:absolute;z-index:3;transform:translate(-50%,-50%);padding:1px 7px;border-radius:999px;background:rgba(5,9,20,.72);border:1px solid rgba(0,229,255,.45);color:#bfefff;font-size:11px;font-weight:800;letter-spacing:.06em;pointer-events:none}
 </style></head><body data-mode="diagnostico">
-<header><div class="logo"><b>ExBoarD</b> Herramientas</div><span class="pill">PROTOTIPO · no reemplaza la web actual</span></header>
+<header><div class="logo">🎮 Calibración de mandos</div><span class="pill">SERVICIO GRATIS</span></header>
 <main>
-<section class="hero"><h1>Herramientas de mando ExBoarD</h1><p>Conecta tu mando por cable para probar botones, sticks, polling, drift y calibración.</p>
+<section class="hero"><h1>Calibración de mandos</h1><p>Servicio gratis desde esta web. Conecta tu mando por cable para probar botones, sticks, touchpad, polling, drift y calibración.</p>
 <div class="steps"><div class="step"><b>1</b><br>Conecta el mando por cable</div><div class="step"><b>2</b><br>Pulsa Conectar mando</div><div class="step"><b>3</b><br>Mueve sticks y botones</div><div class="step"><b>4</b><br>Revisa polling y drift</div></div>
 <div class="status" style="justify-content:center"><span id="dot" class="dot"></span><strong id="status">Esperando mando…</strong>
 <button id="connect">Conectar mando</button><button id="hid" class="secondary">Conectar por WebHID</button></div>
@@ -304,5 +233,5 @@ footer{border-top:1px solid var(--line);color:#8ea3c2}
 <details><summary><b>No detecta mi mando</b></summary><p class="muted">Usa Chrome/Edge en PC, cable de datos, pulsa un botón y acepta el permiso WebHID. Bluetooth no sirve para calibrar.</p></details>
 <details><summary><b>Quedó peor, ¿qué hago?</b></summary><p class="muted">Pulsa Restaurar / deshacer temporal antes de guardar permanente. No desenchufes mientras guarda.</p></details></section>
 </main>
-<footer>ExBoarD Gaming · Prototipo aparte, no publicado en la web · Protocolo de calibración basado en <a href="https://github.com/dualshock-tools/dualshock-tools.github.io" target="_blank" rel="noopener" style="color:#9ff3ff">DualShock Calibration GUI (dualshock-tools)</a>, Copyright © 2024 the_al, <a href="LICENSE-THIRD-PARTY.txt" style="color:#9ff3ff">licencia MIT</a>. Interfaz propia ExBoarD. No afiliado a Sony.</footer>
+<footer>Servicio gratis · Código y componentes basados en <a href="https://github.com/dualshock-tools/dualshock-tools.github.io" target="_blank" rel="noopener">DualShock Calibration GUI (dualshock-tools)</a>, Copyright © 2024 the_al, licencia MIT · <a href="LICENSE-THIRD-PARTY.txt">Ver licencia</a> · No afiliado a Sony.</footer>
 <script src="app.js"></script><script src="calibracion.js" defer></script></body></html>

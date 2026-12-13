@@ -1,4 +1,4 @@
-/* Calibración PlayStation vía WebHID — prototipo ExBoarD (no publicado en la web).
+/* Calibración PlayStation vía WebHID — servicio gratis.
    Protocolo de comandos basado en DualShock Calibration GUI (dualshock-tools),
    Copyright (c) 2024 the_al, licencia MIT. Ver LICENSE-THIRD-PARTY.txt.
    No afiliado a Sony. Úsalo bajo tu responsabilidad. */
@@ -86,7 +86,7 @@ async function verifyGenuine(){
     if(year<=2021)throw new Error("Firmware de "+year+" demasiado antiguo para calibrar. Actualiza el mando en una PS5 primero.");
     originalFinetune=await readFinetune();
     if(!originalFinetune)throw new Error("El mando no responde a la consulta de ajuste fino: posible clon. Calibración bloqueada.");
-    try{localStorage.setItem("exboard-cal-original-"+dev.productId,JSON.stringify({date:new Date().toISOString(),values:originalFinetune}));}catch(e){}
+    try{localStorage.setItem("cal-original-"+dev.productId,JSON.stringify({date:new Date().toISOString(),values:originalFinetune}));}catch(e){}
     return "Firmware "+build+" · valores originales registrados: "+originalFinetune.join(", ");
   }
   const view=await recv(0xa3,3000);
@@ -214,5 +214,5 @@ if($("calReset"))$("calReset").onclick=async()=>{
   }catch(e){log("Desconecta el mando, mantén PS unos 10 segundos y vuelve a enchufarlo.");hasChanges=false;dev=null;}
   finally{busy=false;refreshButtons();}
 };
-addEventListener("exboard-mode",refreshButtons);refreshButtons();
+addEventListener("cal-mode",refreshButtons);refreshButtons();
 })();
