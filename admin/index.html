@@ -45,6 +45,9 @@
 #exb-stats .app:last-child{border-bottom:0}
 #exb-help{position:fixed;top:56px;left:0;right:0;height:42px;z-index:99997;display:flex;align-items:center;gap:8px;padding:0 14px;background:#0d0e26;border-bottom:1px solid var(--line);color:var(--mut);font-family:system-ui,sans-serif;font-size:13px;overflow-x:auto;white-space:nowrap}
 #exb-help b{color:var(--txt)}
+#exb-back{position:sticky;left:0;flex:none;padding:7px 16px;border-radius:999px;border:1px solid var(--cyan);background:#0d0e26;color:#fff;font:800 14px system-ui,sans-serif;cursor:pointer;box-shadow:8px 0 12px #0d0e26}
+#exb-back[hidden],#exb-crumb[hidden]{display:none}
+#exb-crumb{flex:none;color:var(--txt);font-weight:700}
 @media(max-width:760px){#exb-help{font-size:12px;padding:0 8px}}
 #exb-home{position:fixed;inset:98px 0 0 0;z-index:99998;overflow:auto;background:radial-gradient(900px 420px at 15% -5%,rgba(0,229,255,.16),transparent 60%),radial-gradient(900px 420px at 90% 0%,rgba(124,77,255,.2),transparent 60%),var(--bg);color:var(--txt);font-family:system-ui,sans-serif}
 #exb-home .wrap{max-width:1120px;margin:auto;padding:28px 16px 70px}
@@ -100,7 +103,7 @@
   <button id="tab-stats" type="button">📊 Estadísticas</button>
   <button id="tab-logout" type="button">🚪 Cerrar sesión</button>
 </nav>
-<div id="exb-help"><span>👉 <b>1.</b> Elige una sección</span><span>·</span><span><b>2.</b> Cambia el texto o archivo</span><span>·</span><span><b>3.</b> Pulsa <b>Guardar/Publicar</b></span><span>·</span><span>⏱️ Tu web se actualiza en 1–2 minutos</span><span>·</span><span>🔒 Solo tu GitHub puede entrar. ¿Agregar a alguien? Pídeselo a Muse: se agrega a la lista segura y como colaborador, sin panel público.</span></div>
+<div id="exb-help"><button id="exb-back" type="button" hidden>⬅️ Atrás</button><span id="exb-crumb" hidden></span><span>👉 <b>1.</b> Elige una sección</span><span>·</span><span><b>2.</b> Cambia el texto o archivo</span><span>·</span><span><b>3.</b> Pulsa <b>Guardar/Publicar</b></span><span>·</span><span>⏱️ Tu web se actualiza en 1–2 minutos</span><span>·</span><span>🔒 Solo tu GitHub puede entrar. ¿Agregar a alguien? Pídeselo a Muse: se agrega a la lista segura y como colaborador, sin panel público.</span></div>
 
 <button id="exb-save" type="button" hidden>💾 Guardar / Publicar</button>
 <section id="exb-home">
@@ -311,6 +314,16 @@
     // Guardar solo dentro del editor de una entrada abierta (no en lista de colecciones)
     const inEntry=/#\/collections\/[^/]+\/(entries\/|new(?:\/|$))/.test(location.hash);
     $('exb-save').hidden=!(currentView==='edit'&&hasToken&&!loginVisible&&inEntry);
+    // Botón Atrás + migas: visible solo editando (lista o entrada), nunca en login/Inicio/Estadísticas
+    const m=location.hash.match(/#\/collections\/([^/]+)(\/(entries\/|new(?:\/|$)))?/);
+    const showBack=currentView==='edit'&&hasToken&&!loginVisible&&!!m;
+    $('exb-back').hidden=!showBack;
+    $('exb-crumb').hidden=!showBack;
+    if(showBack){
+      const names={textos:'📝 Textos',descargas:'⬇️ Descargas',tienda:'🛒 Tienda'};
+      $('exb-crumb').textContent='📍 '+(names[m[1]]||m[1])+(inEntry?' › editando':' › lista');
+      $('exb-back').textContent=inEntry?'⬅️ Atrás a la lista':'⬅️ Atrás a Inicio';
+    }
   }
   function show(view){
     currentView=view;
@@ -347,6 +360,20 @@
     (document.activeElement||document.body).dispatchEvent(ev);
     document.dispatchEvent(new KeyboardEvent('keydown',{key:'s',code:'KeyS',ctrlKey:true,bubbles:true,cancelable:true}));
     if(save&&save.disabled)setTimeout(()=>alert('Si no se guardó: revisa que el cambio esté escrito y pulsa Guardar otra vez.'),600);
+  };
+  $('exb-back').onclick=()=>{
+    const m=location.hash.match(/#\/collections\/([^/]+)(\/(entries\/|new(?:\/|$)))?/);
+    if(!m){show('home');return;}
+    if(m[2]){ // dentro de una entrada: volver a la lista de esa colección
+      // Si el Guardar de Sveltia está activo hay cambios sin guardar: avisar antes de salir
+      const lbl=b=>[b.textContent,b.getAttribute('aria-label'),b.title].filter(Boolean).join(' ');
+      const save=[...document.querySelectorAll('#nc-root button')].find(b=>/guardar|publicar|save|publish/i.test(lbl(b))&&!/borrar|delete|eliminar/i.test(lbl(b)));
+      if(save&&!save.disabled&&!confirm('Tienes cambios sin guardar. ¿Volver a la lista y perderlos? Pulsa Cancelar y guarda primero con 💾 Guardar / Publicar.'))return;
+      location.hash='#/collections/'+m[1];
+    }else{ // en la lista de una colección: volver a Inicio del panel (sin cerrar sesión)
+      show('home');
+    }
+    updateChrome();
   };
   $('tab-home').onclick=()=>show('home');
   $('tab-stats').onclick=()=>show('stats');
