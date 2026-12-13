@@ -2,7 +2,7 @@
   "items": [
     {
       "name": "ExBoarD-PollirateControl",
-      "description": "¿Sabes a cuántos Hz responde realmente tu control? 🎮 Opti PollRate mide en tiempo real la tasa de sondeo (polling rate) de tu mando para que verifiques si está trabajando a 125, 250, 500 o 1000 Hz. Ideal para comprobar tu configuración antes de jugar competitivo y detectar si algo te está metiendo latencia. Herramienta gratuita creada por ExBoarD para la comunidad 🔥",
+      "description": "¿Sabes a cuántos Hz responde realmente tu control? 🎮 Opti PollRate mide en tiempo real la tasa de sondeo (polling rate) de tu mando para que verifiques si está trabajando a 500, 1000 o 8000 Hz. Ideal para comprobar tu configuración antes de jugar competitivo y detectar si algo te está metiendo latencia. Herramienta gratuita creada por ExBoarD para la comunidad 🔥",
       "version": "v3.1.0",
       "size": "13.2 MB",
       "file": "/downloads/ExBoarD-PolliRate-Mandos.exe",
