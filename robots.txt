@@ -3,6 +3,5 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 Disallow: /estadisticas.html
-Disallow: /herramientas-beta/
 
 Sitemap: https://exboardgaming.com/sitemap.xml

@@ -68,7 +68,7 @@ window.EX_CHATBOT = {
     {
       keywords: ["herramientas", "probador", "probar mando", "drift", "polling", "hz", "calibrar", "joystick"],
       answer: "En la sección Herramientas puedes probar tu mando en vivo, medir su polling rate y detectar drift, gratis desde Chrome o Edge en PC 🎮",
-      links: [{ label: "Abrir Herramientas", href: "/herramientas.html" }]
+      links: [{ label: "Abrir Herramientas", href: "/herramientas/" }]
     },
     {
       keywords: ["hola", "buenas", "hey", "que tal", "qué tal", "saludos"],
