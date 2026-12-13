@@ -1,5 +1,6 @@
 // Worker de exboardgaming.com: sirve la web estática y las API de analíticas.
 const CSP_SITE = "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+const CSP_BETA = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 const CSP_ADMIN = "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://unpkg.com https://api.github.com https://sveltia-cms-auth.douglasfernandez2025.workers.dev https://cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
 function secure(resp, pathname) {
   const h = new Headers(resp.headers);
@@ -7,8 +8,8 @@ function secure(resp, pathname) {
   h.set('X-Content-Type-Options', 'nosniff');
   h.set('X-Frame-Options', 'DENY');
   h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-  h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), hid=(self)');
-  h.set('Content-Security-Policy', pathname.startsWith('/admin') ? CSP_ADMIN : CSP_SITE);
+  h.set('Permissions-Policy', pathname.startsWith('/herramientas-beta') ? 'camera=(), microphone=(self), geolocation=(), payment=(), hid=(self)' : 'camera=(), microphone=(), geolocation=(), payment=(), hid=(self)');
+  h.set('Content-Security-Policy', pathname.startsWith('/admin') ? CSP_ADMIN : pathname.startsWith('/herramientas-beta') ? CSP_BETA : CSP_SITE);
   if (pathname.startsWith('/api/')) h.set('Cache-Control', 'no-store');
   return new Response(resp.body, {status: resp.status, statusText: resp.statusText, headers: h});
 }

@@ -1,237 +1,465 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calibración de mandos — Servicio gratis</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#212529;color:#dee2e6;font-size:15px}
-header{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;background:#1b1f23;border-bottom:1px solid #343a40}
-.logo{font-weight:700;font-size:19px;color:#f8f9fa}.logo b{color:#38bdf8}
-.pill{border:1px solid #495057;color:#adb5bd;border-radius:4px;padding:4px 10px;font-size:12px;background:#2b3035}
-main{max-width:1320px;margin:auto;padding:16px}
-.hero{padding:6px 2px 14px}.hero h1{font-size:24px;font-weight:600;margin:4px 0;color:#f8f9fa}.hero p{color:#adb5bd;margin:4px 0}
-.steps{display:none}
-button{border:1px solid #0d6efd;border-radius:6px;padding:8px 16px;font-weight:500;cursor:pointer;background:#0d6efd;color:#fff;font-size:15px}
-button:hover{background:#0b5ed7}button.secondary{background:#2b3035;border-color:#495057;color:#dee2e6}
-button:disabled{opacity:.55;cursor:not-allowed}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
-.card{background:#2b3035;border:1px solid #343a40;border-radius:6px;padding:0 16px 16px;margin-bottom:16px}
-.card h2{font-size:16px;font-weight:600;margin:0 -16px 12px;padding:10px 16px;border-bottom:1px solid #343a40;color:#f8f9fa;background:#262b30;border-radius:6px 6px 0 0}
-.muted{color:#adb5bd;font-size:14px}.status{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
-.dot{width:10px;height:10px;border-radius:50%;background:#dc3545}.dot.on{background:#20c997;box-shadow:0 0 8px #20c997}
-.padwrap{max-width:680px;margin:0 auto;background:#212529;border:1px solid #343a40;border-radius:6px;padding:6px}
-.padsvg{display:block;width:100%;height:auto}
-.padsvg .outline{fill:#262b30;stroke:#38bdf8;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
-.padsvg .thin{fill:none;stroke:#38bdf8;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
-.padsvg .ctl{transition:fill .08s,stroke .08s}
-.padsvg .ctl.on{fill:#0d6efd;stroke:#bfe9ff}
-.padsvg text{fill:#7dd3fc;font:600 14px system-ui,Arial;text-anchor:middle}
-.padsvg .nub{transform-box:fill-box;transform-origin:center}
-.padsvg .stickpress.on{fill:#123a52;stroke:#bfe9ff}
-.triggers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}.bar{height:10px;background:#212529;border:1px solid #343a40;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#0d6efd}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:#212529;border:1px solid #343a40;border-radius:6px;padding:10px;text-align:center;color:#adb5bd}.metric strong{font-size:26px;display:block;color:#38bdf8}
-canvas{width:100%;height:150px;background:#212529;border:1px solid #343a40;border-radius:6px}
-.circ{display:grid;grid-template-columns:1fr 1fr;gap:14px}.circ canvas{height:220px}
-.alert{border:1px solid #997404;background:#332701;border-radius:6px;padding:16px}.alert h2{color:#ffda6a;font-size:17px;margin-top:0}
-label{display:block;margin:10px 0;color:#ffe69c}input{accent-color:#ffc107;margin-right:8px}
-.tabs{display:flex;gap:2px;flex-wrap:wrap;margin:20px 0 0;border-bottom:1px solid #495057}
-.tab{background:transparent;border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;color:#6ea8fe;padding:8px 16px}
-.tab:hover{border-color:#343a40;color:#9ec5fe;background:#262b30}
-.tab.active{background:#2b3035;border-color:#495057;color:#f8f9fa;margin-bottom:-1px}
-.panel{display:none;padding-top:16px}.panel.active{display:block}
-.calgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}@media(max-width:900px){.calgrid{grid-template-columns:1fr}}
-.info{width:100%;border-collapse:collapse}.info td{padding:9px 4px;border-bottom:1px solid #343a40;color:#adb5bd}.info td:last-child{text-align:right;color:#dee2e6}
-.bigbtn{display:block;width:100%;margin:8px 0;text-align:center;padding:10px}
-.save{background:#198754;border-color:#198754}.save:hover{background:#157347}
-.restore{background:#6c757d;border-color:#6c757d}.restore:hover{background:#5c636a}
-.reset{background:#dc3545;border-color:#dc3545}.reset:hover{background:#bb2d3b}
-.joy{display:grid;grid-template-columns:1fr 1fr;gap:14px}.joy canvas{height:220px}
-.seg{display:flex;justify-content:center;margin-top:12px}.seg button{border-radius:0;background:#2b3035;border-color:#495057;color:#dee2e6;padding:6px 14px;font-size:14px}
-.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}
-.seg button.active{background:#495057;color:#fff}
-.axes{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin-top:10px;color:#adb5bd}.axes strong{color:#dee2e6;font-size:16px;display:block;font-weight:500}
-footer{text-align:center;color:#868e96;padding:22px;font-size:13px;border-top:1px solid #343a40;margin-top:10px}
-footer a{color:#6ea8fe}.ok{color:#20c997}.warn{color:#ffda6a}.bad{color:#ea868f}
+<meta name="robots" content="noindex,nofollow">
 
-/* Layout simple dos columnas, sin alturas forzadas ni recortes */
-@media(min-width:901px){
- body{font-size:14px;background:#1d2126}
- main{max-width:1440px;padding:14px 18px 18px}
- .hero{display:flex;align-items:center;gap:18px;padding:12px 16px;margin-bottom:14px;background:#262b30;border:1px solid #343a40;border-radius:8px}
- .hero h1{font-size:21px;margin:0;white-space:nowrap}
- .hero>p{margin:0;color:#adb5bd}
- .hero>p:last-child{display:none}
- .status{margin:0 0 0 auto;flex-wrap:nowrap}
- #status{white-space:nowrap}
- .workspace{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(420px,.95fr);gap:16px;align-items:start}
- .tester-card{position:sticky;top:14px;margin:0}
- .padwrap{max-width:720px}
- .right-col{min-width:0}
- .tabs{margin:0}
- .panel{padding-top:14px}
- .calgrid{grid-template-columns:1fr;gap:14px}
- .calgrid>.card,.calgrid>.alert{margin:0}
- .joy canvas{height:190px}
- .bottom-row{display:grid;grid-template-columns:1.15fr .85fr 1fr;gap:16px;margin-top:16px;align-items:start}
- .bottom-card{margin:0}
- #graph{height:120px}
- .circ canvas{height:180px}
- footer{margin-top:16px}
-}
-@media(max-width:900px){
- body{font-size:14px}
- header{padding:8px 12px}.logo{font-size:16px}.pill{display:none}
- main{padding:10px}
- .hero{padding:4px 0 10px}.hero h1{font-size:20px}
- .workspace,.bottom-row,.calgrid{display:grid;grid-template-columns:1fr;gap:10px}
- .card{padding:0 12px 12px;margin-bottom:0}
- .card h2{margin:0 -12px 8px;padding:8px 12px;font-size:14px}
- .padwrap{max-width:100%}
- #graph{height:110px}.circ canvas,.joy canvas{height:170px}
- .tabs{margin-top:4px}.tab{padding:7px 10px;font-size:13px}
- .panel{padding-top:10px}
- .bigbtn{padding:9px}
- footer{padding:14px 10px;font-size:12px}
-}
-
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 12px}
-.modecard{text-align:left;background:#262b30;border:1px solid #343a40;color:#dee2e6;padding:14px;border-radius:8px}
-.modecard strong{display:block;font-size:17px;color:#fff;margin-bottom:4px}.modecard span{color:#adb5bd;font-size:13px;line-height:1.35}
-.modecard.active{border-color:#00e5ff;box-shadow:0 0 0 1px #00e5ff,0 0 18px #00e5ff33;background:linear-gradient(135deg,#12303d,#2b2348)}
-.modecard em{font-style:normal;color:#39ff9a;font-size:12px;font-weight:700}.modecard.warn em{color:#ffda6a}
-.flowsteps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
-.fstep{flex:1;min-width:120px;text-align:center;padding:9px 6px;border:1px solid #343a40;border-radius:8px;background:#262b30;color:#868e96;font-size:13px}
-.fstep b{display:block;font-size:16px;color:#adb5bd}.fstep.done{border-color:#20c997;color:#b9f6df}.fstep.done b{color:#20c997}.fstep.now{border-color:#00e5ff;color:#fff}.fstep.now b{color:#00e5ff}
-body[data-mode="diagnostico"] .alert,body[data-mode="verificacion"] .alert{opacity:.55}
-#modeNotice{margin:0 0 12px;padding:11px 14px;border:1px solid #0d6efd;background:#10233f;border-radius:8px;color:#cfe2ff}
-@media(max-width:900px){.modes{grid-template-columns:1fr}.fstep{min-width:31%}}
-
-/* Mando principal: imagen generada + overlays invisibles alineados */
-.padwrap{padding:0;overflow:hidden}
-.padphoto{position:relative;aspect-ratio:426/318;overflow:hidden;border-radius:17px;background:#20262d}
-.padphoto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
-.hotspot{position:absolute;z-index:2;transform:translate(-50%,-50%);border:2px solid transparent;border-radius:50%;background:transparent;pointer-events:none;transition:background .08s,border-color .08s,box-shadow .08s,opacity .08s}
-.hotspot.on{background:radial-gradient(circle,rgba(0,229,255,.62) 0%,rgba(124,77,255,.42) 55%,rgba(124,77,255,0) 74%);border-color:rgba(230,251,255,.95);box-shadow:0 0 14px rgba(0,229,255,.95),0 0 28px rgba(124,77,255,.65),inset 0 0 14px rgba(255,255,255,.35)}
-.hotspot.pill{width:3.1%;height:7.2%;border-radius:999px}
-.hotspot.rect{border-radius:28%}
-.hotspot.triggerhot{width:11%;height:17%;border-radius:46% 46% 38% 38%}
-.hotspot.triggerhot.on{opacity:calc(.35 + var(--v,0)*.65)}
-.hotspot.bumperhot{width:13%;height:4.5%;border-radius:999px}
-.hotspot.fnhot{width:7.4%;height:4.6%;border-radius:6px}
-.hotspot.touchhot{width:31%;height:26%;border-radius:12px}
-.finger{position:absolute;z-index:3;width:4.2%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .06s;background:radial-gradient(circle,#fff 0%,#00e5ff 38%,rgba(124,77,255,.55) 68%,rgba(124,77,255,0) 78%);box-shadow:0 0 16px rgba(0,229,255,.95),0 0 34px rgba(124,77,255,.7)}
-.finger.on{opacity:1}
-.finger.f2{background:radial-gradient(circle,#fff 0%,#b388ff 38%,rgba(0,229,255,.55) 68%,rgba(0,229,255,0) 78%)}
-
-.hotspot.stickring{width:13.2%;aspect-ratio:1}
-.hotspot.sticknub{width:9.2%;aspect-ratio:1;transition:transform .03s linear,background .08s,border-color .08s,box-shadow .08s}
-.padlabel{position:absolute;z-index:3;transform:translate(-50%,-50%);padding:1px 7px;border-radius:999px;background:rgba(5,9,20,.72);border:1px solid rgba(0,229,255,.45);color:#bfefff;font-size:11px;font-weight:800;letter-spacing:.06em;pointer-events:none}
-</style></head><body data-mode="diagnostico">
-<header><div class="logo">🎮 Calibración de mandos</div><span class="pill">SERVICIO GRATIS</span></header>
-<main>
-<section class="hero"><h1>Calibración de mandos</h1><p>Servicio gratis desde esta web. Conecta tu mando por cable para probar botones, sticks, touchpad, polling, drift y calibración.</p>
-<div class="steps"><div class="step"><b>1</b><br>Conecta el mando por cable</div><div class="step"><b>2</b><br>Pulsa Conectar mando</div><div class="step"><b>3</b><br>Mueve sticks y botones</div><div class="step"><b>4</b><br>Revisa polling y drift</div></div>
-<div class="status" style="justify-content:center"><span id="dot" class="dot"></span><strong id="status">Esperando mando…</strong>
-<button id="connect">Conectar mando</button><button id="hid" class="secondary">Conectar por WebHID</button></div>
-<p class="muted">Funciona mejor en PC con Chrome o Edge. Todo se procesa en tu navegador.</p></section>
+<link id="bootstrap-css" href="vendor/bootstrap.min.css"
+      rel="stylesheet"
+     >
 
 
-<section class="modes" aria-label="Modos">
-<button class="modecard active" data-flowmode="diagnostico"><em>SOLO LECTURA · SEGURO</em><strong>1 · Diagnóstico</strong><span>Prueba botones, sticks, polling, drift y circularidad. No modifica el mando.</span></button>
-<button class="modecard warn" data-flowmode="calibracion"><em>MODIFICA EL MANDO</em><strong>2 · Calibración</strong><span>Centro y rango primero en temporal. Permanente solo tras confirmar dos veces.</span></button>
-<button class="modecard" data-flowmode="verificacion"><em>SOLO LECTURA</em><strong>3 · Verificación</strong><span>Vuelve a medir centro, recorrido y circularidad para comprobar el resultado.</span></button>
-</section>
-<p id="modeNotice">Diagnóstico activo: puedes probar todo sin riesgo; la calibración está bloqueada en este modo.</p>
-<nav class="flowsteps" aria-label="Pasos">
-<div class="fstep now" id="step-connect"><b>1</b>Conectar</div><div class="fstep" id="step-test"><b>2</b>Probar</div><div class="fstep" id="step-cal"><b>3</b>Calibrar</div><div class="fstep" id="step-save"><b>4</b>Guardar</div><div class="fstep" id="step-verify"><b>5</b>Verificar</div>
-</nav>
-<div class="workspace">
-<section class="card tester-card"><h2>🎮 Tester visual</h2><p class="muted" id="padName">Pulsa cualquier botón del mando para detectarlo.</p>
-<div class="padwrap"><div class="padphoto" role="img" aria-label="Mando de líneas neón estilo DualSense Edge con botones que se iluminan en vivo">
-<img src="assets/mando-edge-lineas.png" alt="Mando estilo DualSense Edge en líneas neón cian">
-<span id="b6" class="hotspot triggerhot" style="left:27.3%;top:13.1%" aria-hidden="true"></span>
-<span id="b7" class="hotspot triggerhot" style="left:79.2%;top:13.1%" aria-hidden="true"></span>
-<span id="b4" class="hotspot bumperhot" style="left:27.5%;top:22.8%" aria-hidden="true"></span>
-<span id="b5" class="hotspot bumperhot" style="left:79%;top:22.8%" aria-hidden="true"></span>
-<span class="padlabel" style="left:27.3%;top:3%">L2</span><span class="padlabel" style="left:79.2%;top:3%">R2</span>
-<span id="touchpad" class="hotspot touchhot" style="left:53.2%;top:36%" aria-hidden="true"></span>
-<span id="finger1" class="finger" aria-hidden="true"></span><span id="finger2" class="finger f2" aria-hidden="true"></span>
+<link rel="stylesheet"
+      href="vendor/all.min.css"
+     >
 
-<span id="create" class="hotspot pill" style="left:33.9%;top:31.3%" aria-hidden="true"></span>
-<span id="options" class="hotspot pill" style="left:72.7%;top:31.3%" aria-hidden="true"></span>
-<span id="d12" class="hotspot rect" style="left:27.2%;top:37.3%;width:6.4%;aspect-ratio:1" aria-hidden="true"></span>
-<span id="d13" class="hotspot rect" style="left:27.2%;top:48.3%;width:6.4%;aspect-ratio:1" aria-hidden="true"></span>
-<span id="d14" class="hotspot rect" style="left:22.9%;top:42.8%;width:6.4%;aspect-ratio:1" aria-hidden="true"></span>
-<span id="d15" class="hotspot rect" style="left:31.6%;top:42.8%;width:6.4%;aspect-ratio:1" aria-hidden="true"></span>
-<span id="bt" class="hotspot " style="left:79.2%;top:35.1%;width:6.2%;aspect-ratio:1" aria-hidden="true"></span>
-<span id="br" class="hotspot " style="left:85.4%;top:43.4%;width:6.2%;aspect-ratio:1" aria-hidden="true"></span>
-<span id="bb" class="hotspot " style="left:79.2%;top:51.7%;width:6.2%;aspect-ratio:1" aria-hidden="true"></span>
-<span id="bl" class="hotspot " style="left:73%;top:43.4%;width:6.2%;aspect-ratio:1" aria-hidden="true"></span>
-<span id="stickL" class="hotspot stickring" style="left:40%;top:58.6%" aria-hidden="true"></span>
-<span id="nubL" class="hotspot sticknub" style="left:40%;top:58.6%" aria-hidden="true"></span>
-<span id="stickR" class="hotspot stickring" style="left:66.5%;top:58.6%" aria-hidden="true"></span>
-<span id="nubR" class="hotspot sticknub" style="left:66.5%;top:58.6%" aria-hidden="true"></span>
-<span id="home" class="hotspot " style="left:53.3%;top:58.8%;width:5%;aspect-ratio:1" aria-hidden="true"></span>
-<span id="fnL" class="hotspot fnhot" style="left:40%;top:70.5%" aria-hidden="true"></span>
-<span id="fnR" class="hotspot fnhot" style="left:66.5%;top:70.5%" aria-hidden="true"></span>
-<span id="paddleL" class="hotspot fnhot" style="left:37.9%;top:84.3%;width:14%;height:8.5%" aria-hidden="true"></span>
-<span id="paddleR" class="hotspot fnhot" style="left:68.7%;top:84.3%;width:14%;height:8.5%" aria-hidden="true"></span>
-</div></div>
-<div class="triggers"><div>L2 <span id="l2v">0%</span><div class="bar"><i id="l2"></i></div></div><div>R2 <span id="r2v">0%</span><div class="bar"><i id="r2"></i></div></div></div>
-<p class="muted">Touchpad <b id="touchText">conecta por WebHID para ver el dedo</b> · Clic <b id="touchClick">no</b></p>
-<p class="muted">Stick izquierdo <b id="axesL">0.00, 0.00</b> · Stick derecho <b id="axesR">0.00, 0.00</b></p></section>
 
-<div class="right-col">
-<nav class="tabs"><button class="tab active" data-tab="cal">🎮 Calibración</button><button class="tab" data-tab="info">ℹ️ Información</button><button class="tab" data-tab="stats">📊 Estadísticas</button><button class="tab" data-tab="debug">🐞 Depuración</button></nav>
-<section id="panel-cal" class="panel active"><div class="calgrid">
-<div class="card"><h2>Información del controlador</h2><table class="info">
-<tr><td>Estado</td><td id="infoState">Esperando mando</td></tr><tr><td>Tipo de dispositivo</td><td id="infoType">Por detectar</td></tr>
-<tr><td>Conexión</td><td>Cable USB recomendado</td></tr><tr><td>Color</td><td>—</td></tr><tr><td>Firmware</td><td id="infoFirmware">—</td></tr>
-<tr><td>Número de serie</td><td>Oculto por privacidad</td></tr></table><p class="muted">No mostramos seriales ni códigos del módulo.</p></div>
-<div class="card"><h2>Calibración del joystick</h2>
-<p id="calStatus" class="muted">Acepta las 3 confirmaciones de la alerta y conecta el mando por WebHID.</p>
-<button id="calConnect" class="bigbtn" disabled>Conectar mando para calibrar (WebHID)</button>
-<button id="calCenter" class="bigbtn" disabled>1 · Calibrar el centro (temporal)</button>
-<button id="calRange" class="bigbtn" disabled>2 · Calibrar el rango (temporal)</button>
-<button id="calRangeEnd" class="bigbtn secondary" disabled>Finalizar rango</button>
-<button id="calFine" class="bigbtn secondary" disabled>Ver ajuste fino (solo lectura)</button>
-<button id="calSave" class="bigbtn save" disabled>Guardar cambios permanentemente</button>
-<button id="calUndo" class="bigbtn restore" disabled>Restaurar / deshacer temporal</button>
-<button id="calReset" class="bigbtn reset" disabled>Reiniciar controlador</button>
-<p id="calLog" class="muted">Primero temporal: prueba y solo guarda permanente si quedó mejor. Guardar permanente pide confirmar dos veces.</p></div>
-<div class="card"><h2>Información del joystick</h2><div class="joy">
-<div><canvas id="joyL" width="300" height="300"></canvas></div><div><canvas id="joyR" width="300" height="300"></canvas></div></div>
-<div class="axes"><div>LX<strong id="lx">+0.00</strong></div><div>LY<strong id="ly">+0.00</strong></div><div>RX<strong id="rx">+0.00</strong></div><div>RY<strong id="ry">+0.00</strong></div></div>
-<div class="seg"><button class="mode active" data-mode="normal">Normal</button><button class="mode" data-mode="zoom">Zoom x10</button><button class="mode" data-mode="circ">Comprobar circularidad</button></div>
-<p id="modeText" class="muted" style="text-align:center">Vista normal del centro.</p></div>
-<div class="alert"><h2>⚠️ BAJO TU RESPONSABILIDAD</h2><p>Calibrar escribe dentro del mando. No es oficial de Sony, puede empeorar el drift, afectar garantía y no repara piezas dañadas. Cable de datos, batería suficiente y no desconectar.</p>
-<label><input id="calAccept" type="checkbox" class="ack"> Entiendo el riesgo y es bajo mi responsabilidad.</label>
-<label><input id="calClone" type="checkbox" class="ack"> Mando original (no clon) conectado por cable de datos.</label>
-<label><input id="calBattery" type="checkbox" class="ack"> Batería suficiente, no desconectaré y primero modo temporal.</label></div>
-</div></section>
-<section id="panel-info" class="panel"><div class="card"><h2>Información y compatibilidad</h2><table class="info"><tr><td>Compatibles</td><td>DualShock 4 V1/V2 · DualSense · DualSense Edge</td></tr><tr><td>Navegador</td><td>Chrome o Edge en PC</td></tr><tr><td>Conexión</td><td>Cable USB de datos (no solo carga)</td></tr><tr><td>Privacidad</td><td>Todo local · serial oculto · sin cuentas</td></tr><tr><td>Polling</td><td>Estimación web; exacto con Opti PollRate</td></tr></table></div></section>
-<section id="panel-stats" class="panel"><div class="card"><h2>Estadísticas de la sesión</h2><div class="metrics"><div class="metric"><strong id="statHz">—</strong>Hz promedio</div><div class="metric"><strong id="statDrift">—</strong>drift máx.</div><div class="metric"><strong id="statCirc">—</strong>circularidad</div></div><p class="muted" id="statText">Mide polling, drift y circularidad para ver el resumen.</p></div></section>
-<section id="panel-debug" class="panel"><div class="card"><h2>Depuración y errores</h2><p class="muted" id="debugText">Esperando mando…</p><p class="muted" id="errorText">Sin errores. Si algo falla: revisa cable de datos, Chrome/Edge, permiso WebHID y que el mando sea original.</p></div></section>
-</div>
-</div>
-<div class="bottom-row">
-<section class="card bottom-card polling-card"><h2>⚡ Polling rate</h2><p class="muted">Estimación web en vivo. Para medición exacta usa Opti PollRate.</p>
-<div class="metrics"><div class="metric"><strong id="hz">—</strong>Hz actual</div><div class="metric"><strong id="avg">—</strong>promedio</div><div class="metric"><strong id="max">—</strong>máximo</div></div>
-<canvas id="graph" width="600" height="180"></canvas><p class="muted">Rango orientativo: 250 a 8000 Hz según mando y conexión.</p></section>
+<script src="vendor/jquery-3.7.1.min.js"
+       ></script>
 
-<section class="card bottom-card drift-card"><h2>🎯 Drift y centro</h2><p class="muted">Deja el mando quieto sobre la mesa y pulsa medir.</p>
-<button id="driftBtn">Medir drift 3 segundos</button><div class="metrics" style="margin-top:14px">
-<div class="metric"><strong id="driftL">—</strong>izquierdo</div><div class="metric"><strong id="driftR">—</strong>derecho</div><div class="metric"><strong id="verdict">—</strong>resultado</div></div>
-<p id="driftText" class="muted">Sin medición todavía.</p></section>
+<meta http-equiv="Permissions-Policy" content="interest-cohort=()">
+<script type="module" src="js/core.js"></script>
 
-<section class="card bottom-card circ-card"><h2>⭕ Circularidad</h2><p class="muted">Gira cada stick pegado al borde, varias vueltas.</p>
-<div class="circ"><div><h3>Izquierdo <span id="circLv">—</span></h3><canvas id="circL" width="300" height="300"></canvas></div>
-<div><h3>Derecho <span id="circRv">—</span></h3><canvas id="circR" width="300" height="300"></canvas></div></div>
-<button id="clearCirc" class="secondary">Borrar trazos</button></section>
-</div>
-<section class="card" style="margin-top:16px"><h2>❓ Ayuda rápida</h2>
-<details><summary><b>¿Por dónde empiezo?</b></summary><p class="muted">1 Conecta por cable · 2 Diagnóstico · 3 Si hay drift, Calibración temporal · 4 Verifica · 5 Solo guarda permanente si quedó mejor.</p></details>
-<details><summary><b>¿Calibrar repara el drift?</b></summary><p class="muted">No repara desgaste mecánico. Si el drift vuelve o es alto, puede necesitar reparación o cambio de stick.</p></details>
-<details><summary><b>¿Qué es temporal vs permanente?</b></summary><p class="muted">Temporal se descarta al reiniciar. Permanente escribe en el mando y pide confirmar dos veces.</p></details>
-<details><summary><b>No detecta mi mando</b></summary><p class="muted">Usa Chrome/Edge en PC, cable de datos, pulsa un botón y acepta el permiso WebHID. Bluetooth no sirve para calibrar.</p></details>
-<details><summary><b>Quedó peor, ¿qué hago?</b></summary><p class="muted">Pulsa Restaurar / deshacer temporal antes de guardar permanente. No desenchufes mientras guarda.</p></details></section>
-</main>
-<footer>Servicio gratis · Código y componentes basados en <a href="https://github.com/dualshock-tools/dualshock-tools.github.io" target="_blank" rel="noopener">DualShock Calibration GUI (dualshock-tools)</a>, Copyright © 2024 the_al, licencia MIT · <a href="LICENSE-THIRD-PARTY.txt">Ver licencia</a> · No afiliado a Sony.</footer>
-<script src="app.js"></script><script src="calibracion.js" defer></script></body></html>
+
+<meta name="apple-mobile-web-app-title" content="DS Tools" />
+
+<!-- External CSS files -->
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/finetune.css">
+
+</head>
+<body>
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+
+  <nav class="navbar bg-body-tertiary navbar-expand-md bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand ds-i18n" href="./">Calibración de mandos — Servicio gratis</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse container-fluid justify-content-end" id="navbarNavDropdown">
+
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link ds-i18n" href="#" onclick="show_faq_modal();">Frequently Asked Questions</a>
+          </li>
+          <li class="nav-item dropdown" id="navbarNavAltMarkup">
+            <a class="nav-link dropdown-toggle" id="langMenuButton" role="button" href="#" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">
+              <svg class="bi text-secondary" width="1.5em" height="1.5em" ><use xlink:href="#lang"/></svg>&nbsp;<span id="curLang">English</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="langMenuButton"  id="availLangs" style="max-height:70vh; overflow-y:auto;">
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div>
+      <li class="nav-item align-items-center d-flex" >
+        <i class="fas fa-sun"></i>
+        <div class="ms-2 form-check form-switch">
+          <input class="form-check-input" type="checkbox" role="switch" id="colorModeSwitch" />
+        </div>
+        <i class="fas fa-moon"></i>
+      </li>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container p-2">
+
+    <!-- Unsupported Browser Warning -->
+    <div id="missinghid" style="bottom: 80px; left: 0; right: 0; z-index: 1030; padding: 12px 20px; display: none;">
+      <div class="container">
+        <div style="border: 2px solid var(--bs-link-color); border-radius: 8px; color: var(--bs-link-color); padding: 12px; background-color: var(--bs-body-bg);">
+          <p class="mb-1">
+            <i class="fas fa-hand"></i>&nbsp;&nbsp;
+            <span class="ds-i18n">Unsupported browser.</span>
+          </p>
+          <p class="mb-1">
+            <span class="ds-i18n">Please use a web browser with WebHID support (e.g. Google Chrome or Microsoft Edge) on a PC or Mac.</span>
+            <span class="ds-i18n">Firefox is supported with the WebHID extension installed.</span>
+          </p>
+          <p class="mb-0">
+            <span class="ds-i18n">Using this utility on a phone or tablet is not supported.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="offlinebar" class="vstack p-2" style="display: none;">
+      <p class="ds-i18n">Please connect a DualShock 4, a DualSense, DualSense Edge or VR2 controller to your computer and press Connect.</p>
+      <button id="btnconnect" type="button" class="btn btn-outline-primary" onclick="connect()">
+        <span class="spinner-border spinner-border-sm" style="display: none;" id="connectspinner" aria-hidden="true"></span>
+        <span class="ds-i18n">Connect</span>
+      </button>
+      <br>
+    </div>
+
+    <div id="onlinebar" class="vstack p-2" style="display: none;">
+      <div class="row">
+        <div class="col-sm-9 hstack">
+          <p><b class="ds-i18n">Connected to:</b></p>&nbsp;<p id="devname"></p>
+        </div>
+        <div class="col-sm-3">
+          <p id="d-bat" style="text-align: right;"></p>
+        </div>
+      </div>
+      <button type="button" class="btn btn-outline-secondary ds-i18n" onclick="disconnect()">Disconnect</button><br>
+    </div>
+
+    <div id="mainmenu" class="container" style="display: none;">
+      <ul class="nav nav-tabs mb-3" id="mainTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="controller-tab" data-bs-toggle="tab" data-bs-target="#controller-content" type="button" role="tab" aria-controls="controller-content" aria-selected="true">
+            <i class="fas fa-gamepad"></i>&nbsp;&nbsp;<span class="ds-i18n">Calibration</span>
+          </button>
+        </li>
+        <!-- <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tests-tab" data-bs-toggle="tab" data-bs-target="#tests-content" type="button" role="tab" aria-controls="tests-content" aria-selected="false">
+            <i class="fas fa-vial"></i>&nbsp;&nbsp;<span class="ds-i18n">Tests</span>
+          </button>
+        </li> -->
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="info-tab" data-bs-toggle="tab" data-bs-target="#info-content" type="button" role="tab" aria-controls="info-content" aria-selected="false">
+            <i class="fas fa-info-circle"></i>&nbsp;&nbsp;<span class="ds-i18n">Info</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="stats-tab" data-bs-toggle="tab" data-bs-target="#stats-content" type="button" role="tab" aria-controls="stats-content" aria-selected="false" style="display: none;">
+            <i class="fas fa-chart-line"></i>&nbsp;&nbsp;<span class="ds-i18n">Stats</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="debug-tab" data-bs-toggle="tab" data-bs-target="#debug-content" type="button" role="tab" aria-controls="debug-content" aria-selected="false">
+            <i class="fas fa-bug"></i>&nbsp;&nbsp;<span class="ds-i18n">Debug</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content" id="mainTabsContent">
+        <div class="tab-pane show active" id="controller-content" role="tabpanel" aria-labelledby="controller-tab">
+          <!-- Main page content (controller info, calibration, joystick info) -->
+          <div class="row">
+            <div class="col-md-6 col-sm-12">
+              <div class="card">
+                <div class="card-header"><i class="fas fa-gamepad"></i>&nbsp;&nbsp;<span class="ds-i18n">Controller Info</span></div>
+                <div class="card-body">
+                  <dl class="row px-3 py-2" id="fwinfo"></dl>
+                  <span id="infoshowall" class="pb-4 px-4 row">
+                    <button class="btn btn-outline-secondary" onclick="show_info_tab()"><i class="fas fa-plus me-1"></i> <span class="ds-i18n">Show all</span></button>
+                  </span>
+                  </div>
+              </div>
+              <br>
+
+              <div class="d-flex justify-content-end" id="quick-tests-div">
+                <button type="button" class="btn btn-outline-primary ds-btn mb-3" onclick="show_quick_test_modal()" id="quick-test-btn">
+                  <i class="fas fa-vial" id="quick-test-icon"></i>&nbsp;&nbsp;
+                  <span id="quick-test-text" class="ds-i18n">Quick Test</span>
+                </button>
+              </div>
+
+              <div class="text-center mx-3" id="controller-svg-container">
+                <!-- DualSense 5 Controller SVG loaded from template -->
+                <div id="controller-svg-placeholder"></div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-sm-12" style="min-width: 330px;">
+              <div class="vstack gap-2 p-2">
+                <button type="button" class="btn btn-primary ds-btn" onclick="calibrate_stick_centers()" id="four-step-center-calib" style="display: none;">
+                  <span class="ds-i18n">Calibrate stick center</span>
+                </button>
+                <div class="btn-group w-100" role="group" style="display: none;" id="quick-center-calib-group">
+                  <button type="button" class="btn btn-primary ds-btn flex-grow-1" onclick="executeSelectedCenterCalibration()" id="quick-center-calib">
+                    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                    <span class="ds-i18n">Calibrate stick center</span>
+                  </button>
+                  <button type="button" class="btn btn-primary ds-btn dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" style="flex: 0 0 35px;">
+                    <span class="visually-hidden">Toggle dropdown</span>
+                  </button>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#" onclick="setCenterCalibrationMethod('quick', event)">
+                      <i class="fas fa-check me-2" id="check-quick" style="display: none;"></i><span class="ds-i18n">Use quick calibration</span>
+                    </a></li>
+                    <li><a class="dropdown-item" href="#" onclick="setCenterCalibrationMethod('four-step', event)">
+                      <i class="fas fa-check me-2" id="check-four-step"></i><span class="ds-i18n">Use four-step calibration</span>
+                    </a></li>
+                  </ul>
+                </div>
+                <div class="btn-group w-100" role="group" id="range-calib-group">
+                  <button type="button" class="btn btn-primary ds-btn flex-grow-1" onclick="executeSelectedRangeCalibration()" id="range-calib">
+                    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                    <span class="ds-i18n">Calibrate stick range</span>
+                  </button>
+                  <button type="button" class="btn btn-primary ds-btn dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" style="flex: 0 0 35px;">
+                    <span class="visually-hidden">Toggle dropdown</span>
+                  </button>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#" onclick="setRangeCalibrationMethod('normal', event)">
+                      <i class="fas fa-check me-2" id="check-range-normal"></i><span class="ds-i18n">Use normal mode</span>
+                    </a></li>
+                    <li><a class="dropdown-item" href="#" onclick="setRangeCalibrationMethod('expert', event)">
+                      <i class="fas fa-check me-2" id="check-range-expert" style="display: none;"></i><span class="ds-i18n">Use expert mode</span>
+                    </a></li>
+                  </ul>
+                </div>
+                <button type="button" class="btn btn-primary ds-btn" onclick="ds5_finetune()" id="ds5finetune">
+                  <span class="ds-i18n">Finetune stick calibration</span>
+                </button>
+                <hr>
+                <button id="savechanges" type="button" class="btn btn-success ds-btn ds-i18n" onclick="flash_all_changes()">Save changes permanently</button>
+                <button id="restore-calibration-btn" type="button" class="btn btn-secondary ds-btn ds-i18n" onclick="openCalibrationHistoryModal()">Restore calibration</button>
+                <button type="button" class="btn btn-danger ds-btn ds-i18n" onclick="reboot_controller()" id="resetBtn">Reboot controller</button>
+
+                <div class="card" >
+                  <div class="card-header"><i class="fas fa-crosshairs"></i>&nbsp;&nbsp;<span class="ds-i18n">Joystick Info</span></div>
+                  <div class="vstack px-2">
+                    <center>
+                      <div style="position: relative; display: inline-block;">
+                        <canvas id="stickCanvas" width="300" height="150"></canvas>
+                        <svg
+                          id="circularityCheckIcon" class="bi" width="32" height="32"
+                          style="cursor: pointer; color: #ff4000cb; position: absolute; top: 25px; right: -30px; display: none;"
+                          onclick="show_circularity_warning()"
+                        >
+                          <use xlink:href="#info"/></svg>
+                      </div>
+                    </center>
+                  </div>
+                  <div class="px-2">
+                    <div class="hstack">
+                      <div class="vstack" style="text-align: center;">
+                        <span>LX:</span>
+                        <pre id="lx-lbl" style="min-width: 80px;"></pre>
+                      </div>
+
+                      <div class="vstack" style="text-align: center;">
+                        <span>LY:</span>
+                        <pre id="ly-lbl" style="min-width: 80px;"></pre>
+                      </div>
+
+                      <div id="stick-item-rx" class="vstack" style="text-align: center;">
+                        <span>RX:</span>
+                        <pre id="rx-lbl" style="min-width: 80px;"></pre>
+                      </div>
+
+                      <div id="stick-item-ry" class="vstack" style="text-align: center;">
+                        <span>RY:</span>
+                        <pre id="ry-lbl" style="min-width: 80px;"></pre>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="px-2">
+                    <center>
+                      <div class="btn-group mb-3" role="group" aria-label="Display mode options">
+                        <input type="radio" class="btn-check" name="displayMode" id="normalMode" value="normal" checked>
+                        <label class="btn btn-outline-secondary btn-sm ds-i18n" for="normalMode">Normal</label>
+
+                        <input type="radio" class="btn-check" name="displayMode" id="centerZoomMode" value="centerZoom">
+                        <label class="btn btn-outline-secondary btn-sm ds-i18n" for="centerZoomMode">10x zoom</label>
+
+                        <input type="radio" class="btn-check" name="displayMode" id="checkCircularityMode" value="checkCircularity">
+                        <label class="btn btn-outline-secondary btn-sm ds-i18n" for="checkCircularityMode">Check circularity</label>
+                      </div>
+                    </center>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- <div class="tab-pane" id="tests-content" role="tabpanel" aria-labelledby="tests-tab">
+          <div class="card text-bg-light mt-3" style="min-height: 500px;">
+            <div class="card-header">
+              <i class="fas fa-vial"></i>&nbsp;&nbsp;<span class="ds-i18n">Tests</span>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-4">
+                  <div class="list-group" id="tests-list" role="tablist">
+                    <a class="list-group-item list-group-item-action active ds-i18n" id="haptic-test-tab" data-bs-toggle="list" href="#haptic-test-pane">Haptic Motors</a>
+                  </div>
+                </div>
+                <div class="col-8">
+                  <div class="bg-white border rounded-3 p-4">
+                    <div class="tab-content">
+                      <div class="tab-pane show active" id="haptic-test-pane" role="tabpanel" aria-labelledby="haptic-test-tab">
+                        <h5 class="ds-i18n">Test the Haptic Motors</h5>
+                        <p class="ds-i18n">Press L2 to test the strong (left) haptic motor</p>
+                        <p class="ds-i18n">Press R2 to test the weak (right) haptic motor</p>
+                        <p class="ds-i18n">The motor strength will match how hard you press the trigger</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> -->
+        <div class="tab-pane" id="info-content" role="tabpanel" aria-labelledby="info-tab">
+          <div class="container-fluid py-4">
+            <div class="row">
+              <div class="col-lg-12 col-xl-6 py-3">
+                <div class="card">
+                  <h5 class="card-header"><i class="fas fa-code"></i>&nbsp;&nbsp;<span class="ds-i18n">Software</span></h5>
+                  <div class="card-body">
+                    <dl class="row" id="fwinfoextra-fw"></dl>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-12 col-xl-6 py-3">
+                <div class="card">
+                  <h5 class="card-header"><i class="fas fa-microchip"></i>&nbsp;&nbsp;<span class="ds-i18n">Hardware</span></h5>
+                  <div class="card-body">
+                    <dl class="row" id="fwinfoextra-hw"></dl>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-12 col-xl-6 py-3" id="info-card-battery" style="display: none;">
+                <div class="card">
+                  <h5 class="card-header"><i class="fas fa-battery-half"></i>&nbsp;&nbsp;<span class="ds-i18n">Battery</span></h5>
+                  <div class="card-body">
+                    <dl class="row" id="fwinfoextra-battery"></dl>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-12 col-xl-6 py-3" id="info-card-touchpad" style="display: none;">
+                <div class="card">
+                  <h5 class="card-header"><i class="fas fa-hand-pointer"></i>&nbsp;&nbsp;<span class="ds-i18n">Touchpad</span></h5>
+                  <div class="card-body">
+                    <dl class="row" id="fwinfoextra-touchpad"></dl>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="stats-content" role="tabpanel" aria-labelledby="stats-tab">
+          <div class="container-fluid py-4">
+            <div class="row">
+              <div class="col-lg-12 col-xl-6 py-3" id="stats-card-usage" style="display: none;">
+                <div class="card">
+                  <h5 class="card-header"><i class="fas fa-chart-line"></i>&nbsp;&nbsp;<span class="ds-i18n">Usage Statistics</span></h5>
+                  <div class="card-body">
+                    <dl class="row" id="stats-usage"></dl>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-12 col-xl-6 py-3" id="stats-card-presses" style="display: none;">
+                <div class="card">
+                  <h5 class="card-header"><i class="fas fa-gamepad"></i>&nbsp;&nbsp;<span class="ds-i18n">Button &amp; Touchpad Presses</span></h5>
+                  <div class="card-body">
+                    <dl class="row" id="stats-presses"></dl>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-12 col-xl-6 py-3" id="stats-card-errors" style="display: none;">
+                <div class="card">
+                  <h5 class="card-header"><i class="fas fa-triangle-exclamation"></i>&nbsp;&nbsp;<span class="ds-i18n">Diagnostics</span></h5>
+                  <div class="card-body">
+                    <dl class="row" id="stats-errors"></dl>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="debug-content" role="tabpanel" aria-labelledby="debug-tab">
+          <div class="container-fluid py-4">
+            <div class="row">
+              <p class="ds-i18n">Sections below are not useful, just some debug infos or manual commands</p>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 col-sm-12">
+                <div class="card">
+                  <div class="card-header"><i class="fas fa-bug"></i>&nbsp;&nbsp;<span class="ds-i18n">Debug Info</span></div>
+                  <div class="vstack p-2">
+                    <div class="hstack"><p class="ds-i18n">NVS Status</p><p class="ms-auto ds-i18n" id="d-nvstatus">Unknown</p></div>
+                  </div>
+                </div>
+                <br>
+              </div>
+
+              <div class="col-md-6 col-sm-12">
+                <div class="card">
+                  <div class="card-header"><i class="fas fa-skull-crossbones"></i>&nbsp;&nbsp;<span class="ds-i18n">Debug buttons</span></div>
+                  <div class="vstack gap-2 p-2">
+                    <div class="hstack gap-2">
+                      <button type="button" class="btn btn-success ds-btn ds-i18n" onclick="refresh_nvstatus()">Query NVS status</button>
+                      <button type="button" class="btn btn-primary ds-btn ds-i18n" onclick="nvsunlock()">NVS unlock</button>
+                      <button type="button" class="btn btn-primary ds-btn ds-i18n" onclick="nvslock()">NVS lock</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alert Messages Container -->
+  <div class="container-fluid fixed-bottom " style="z-index: 1040; pointer-events: none; bottom: 70px;">
+    <div class="container">
+      <div id="alert-container" class="mb-3" style="pointer-events: auto;">
+        <!-- Alert messages will be dynamically inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- About drift and this utility -->
+  <div id="aboutdrift" style="position: fixed; bottom: 6em; left: 0; right: 0; z-index: 0; display: none;">
+    <div class="container">
+      <div class="mb-4" style="border: 2px solid var(--bs-link-color); border-radius: 8px; color: var(--bs-link-color); padding: 12px; background-color: var(--bs-body-bg);">
+        <p class="mb-2">
+          <i class="fas fa-hand-point-up"></i>&nbsp;&nbsp;
+          <span class="ds-i18n">This utility cannot fix stick drift.</span>
+        </p>
+        <p class="mb-2">
+          <span class="ds-i18n">Drift is caused by mechanical parts in the joystick being worn out, and they need to be replaced to fix the drift.</span>
+          <span class="ds-i18n">After they have been replaced, this utility can be used to calibrate the controller to work with the new joysticks.</span></p>
+        <p class="mb-0">
+          <i class="fas fa-regular fa-triangle-exclamation"></i>&nbsp;&nbsp;
+          <span class="ds-i18n">Calibrating without replacing the joysticks may help temporarily, but it may also make the problem worse, with no way to undo it.</span>
+        </p>
+      </div>
+
+      <div id="lastConnected" class="gap-2">
+        <span class="text-muted"><i class="fas fa-history"></i>&nbsp;&nbsp;<span class="ds-i18n">Last connected</span>:</span>
+        <span id="lastConnectedInfo"></span>
+        <div id="lastConnectedWarning" style="display: none;">
+          <p class="text-danger" style="margin-top: 8px; margin-bottom: 0;">
+            <i class="fas fa-regular fa-triangle-exclamation"></i>&nbsp;&nbsp;<span class="ds-i18n">This controller has unsaved changes that will be lost when the controller is rebooted.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Footer -->
+  <footer class="fixed-bottom bg-body-tertiary border-top">
+    <div class="container">
+      <div class="d-flex flex-column flex-sm-row justify-content-between py-3" id="footbody">
+        <p class="mb-0"><a target="_blank" href="https://github.com/dualshock-tools/dualshock-tools.github.io/commits/main/"><span class="ds-i18n">Version</span> 2.37</a> (2026-12-12) - <a href="#" class="ds-i18n" onclick="show_donate_modal();">Support this project</a>&nbsp;<span id="authorMsg"></span></p>
+
+        <ul class="list-unstyled d-flex mb-0">
+          <li class="ms-3"><a class="text-body" href="mailto:ds4@the.al" target="_blank"><i class="fa-solid fa-envelope fs-4"></i></a></li>
+          <li class="ms-3"><a class="text-body" href="https://discord.gg/w2P7Rrs2Yp" target="_blank"><i class="fa-brands fa-discord fs-4"></i></a></li>
+          <li class="ms-3"><a class="text-body" href="https://github.com/dualshock-tools/" target="_blank"><i class="fa-brands fa-github fs-4"></i></a></li>
+          <li class="ms-3"><a class="text-body" href="https://the.al/ds_history/"><i class="fa-solid fa-clock-rotate-left fs-4"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  <p class="mb-0 small text-muted">Servicio gratis. Basado en <a target="_blank" href="https://github.com/dualshock-tools/dualshock-tools.github.io">DualShock Calibration GUI (dualshock-tools)</a>, Copyright © 2024 the_al, licencia <a href="LICENSE.txt">MIT</a>. No afiliado a Sony.</p></footer>
+
+</body>
+
+</html>

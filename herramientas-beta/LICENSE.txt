@@ -1,7 +1,3 @@
-Calibración PlayStation en exboardgaming.com/herramientas-beta
-Protocolo basado en DualShock Calibration GUI (dualshock-tools)
-https://github.com/dualshock-tools/dualshock-tools.github.io
-
 MIT License
 
 Copyright (c) 2024 the_al
