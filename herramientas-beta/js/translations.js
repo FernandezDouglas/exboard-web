@@ -59,7 +59,7 @@ export function lang_init(appState, handleLanguageChangeCb, welcomeModalCb) {
       console.error("Failed to set forced language:", error);
     });
   } else {
-    const nlang = navigator.language.replace('-', '_').toLowerCase();
+    const nlang = "es_es"; // Español predeterminado para ExBoarD
     const ljson = available_langs[nlang];
     if(ljson) {
       la("lang_init", {"l": nlang});
