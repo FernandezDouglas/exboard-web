@@ -42,13 +42,13 @@ window.EX_CHATBOT = {
     },
     {
       keywords: ["tienda", "comprar", "precio", "precios", "producto", "productos", "cuanto cuesta", "cuánto cuesta", "venden"],
-      answer: "En la Tienda ExBoarD encuentras sus productos y servicios con precio y botón de pedido directo. Échale un ojo 👇",
-      links: [{ label: "Ir a la tienda", href: "#tienda" }]
+      answer: "En la Tienda ExBoarD encuentras sus productos y servicios con precio. El pedido se hace por Discord: entra y abre tu ticket en la sección de tickets 🎫",
+      links: [{ label: "Ir a la tienda", href: "#tienda" }, { label: "Abrir Discord", href: "https://discord.gg/UF9n665pkH" }]
     },
     {
-      keywords: ["optimizacion", "optimización", "optimizar", "pc", "fps", "lag", "bios", "windows", "tuning", "rendimiento", "latencia"],
-      answer: "ExBoarD ofrece optimización pro de PC gaming: Windows + tuning seguro de BIOS (XMP/EXPO, ReBAR), GPU y polling rate de control/mouse. El servicio está en la tienda con su precio y botón para pedirlo.",
-      links: [{ label: "Ver optimización en la tienda", href: "#tienda" }, { label: "Descargar Opti PollRate", href: "#descargas" }]
+      keywords: ["optimizacion", "optimización", "optimizar", "pc", "fps", "lag", "bios", "windows", "tuning", "rendimiento", "latencia", "ticket", "tickets"],
+      answer: "ExBoarD ofrece optimización pro de PC gaming: Windows + tuning seguro de BIOS (XMP/EXPO, ReBAR), GPU y polling rate de control/mouse. El servicio está en la tienda con su precio y se pide abriendo un ticket en Discord 🎫",
+      links: [{ label: "Ver optimización en la tienda", href: "#tienda" }, { label: "Abrir Discord", href: "https://discord.gg/UF9n665pkH" }]
     },
     {
       keywords: ["meta", "clase", "clases", "loadout", "arma", "armas", "warzone", "mw4", "corta", "larga", "codigo", "código"],
@@ -62,8 +62,8 @@ window.EX_CHATBOT = {
     },
     {
       keywords: ["contacto", "contactar", "mensaje", "escribir", "hablar", "correo", "email", "whatsapp"],
-      answer: "La forma más rápida de hablar con ExBoarD es por mensaje en sus redes (TikTok o Instagram @exboard_) o con el botón de pedido de la tienda si es por un servicio.",
-      links: [{ label: "Ver redes", href: "#redes" }, { label: "Ir a la tienda", href: "#tienda" }]
+      answer: "Para optimizaciones y atención, entra a Discord y abre tu ticket en la sección de tickets 🎫 Para lo demás, mensaje en sus redes (TikTok o Instagram @exboard_).",
+      links: [{ label: "Abrir Discord", href: "https://discord.gg/UF9n665pkH" }, { label: "Ir a la tienda", href: "#tienda" }]
     },
     {
       keywords: ["herramientas", "probador", "probar mando", "drift", "polling", "hz", "calibrar", "joystick"],

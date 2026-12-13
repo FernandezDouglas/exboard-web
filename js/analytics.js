@@ -26,12 +26,12 @@
   if(location.pathname.indexOf('/herramientas')===0)window.exbTrack('abrir');
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]'); if(!a)return;
-    // Salidas de acción (WhatsApp/Tienda): solo cuentan al Confirmar en el modal.
+    // Salidas de acción (Tienda/Discord): solo cuentan al Confirmar en el modal.
     if(window.exbNeedsConfirm&&window.exbNeedsConfirm(a))return;
     var h=a.href||'';
-    if(/tiktok\.com|instagram\.com|facebook\.com|youtube\.com|twitch\.tv|kick\.com|discord\.gg/.test(h)) send('click_red',a.hostname);
+    if(/discord\.gg|discord\.com/.test(h)&&a.dataset.confirmed==='1') send('click_tienda','discord');
+    else if(/tiktok\.com|instagram\.com|facebook\.com|youtube\.com|twitch\.tv|kick\.com|discord\.gg/.test(h)) send('click_red',a.hostname);
     else if(/\/downloads\//.test(h)||/\.(exe|zip|msi)$/i.test(h)) send('click_descarga',h.split('/').pop());
-    else if(/wa\.me|whatsapp/.test(h)) send('click_tienda','whatsapp');
     else if(a.hostname&&a.hostname!==location.hostname) send('click_externo',a.hostname);
   },true);
 })();

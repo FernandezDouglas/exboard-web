@@ -110,7 +110,7 @@ collections:
     label: 🛒 Tienda (productos)
     label_singular: Producto
     icon: shopping_bag
-    description: "Lo que vendes, como la optimización. Para agregar uno: entra, pulsa **+** en la lista, pon foto, precio y enlace para pedir."
+    description: "Lo que vendes, como la optimización. El pedido va por Discord con ticket: pon foto, precio y la invitación de Discord."
     files:
       - name: products
         label: Mis productos
@@ -152,4 +152,4 @@ collections:
                 name: order_url
                 widget: string
                 required: false
-                hint: "Tu WhatsApp o Instagram. Ejemplo: https://wa.me/57…"
+                hint: "Invitación de Discord para abrir ticket. Ejemplo: https://discord.gg/UF9n665pkH"

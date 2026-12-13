@@ -1,7 +1,7 @@
 // Confirmación antes de salir a otra app por una acción (pedir/comprar/contactar).
-// Criterio: confirma WhatsApp, correo, teléfono y botones marcados
-// data-confirm-action (Tienda). NO confirma navegación interna ni redes,
-// videos, directos o Discord: esos enlaces abren directo como siempre.
+// Criterio: confirma correo, teléfono y botones marcados
+// data-confirm-action (Tienda, pedido por Discord). NO confirma navegación
+// interna ni redes, videos, directos o el enlace normal de Discord.
 // La analítica solo se registra al pulsar Confirmar (ver analytics.js).
 (function () {
   "use strict";
@@ -10,14 +10,13 @@
     if (!a || a.dataset.confirmed === "1") return false;
     if (a.hasAttribute("data-confirm-action")) return true;
     var h = a.getAttribute("href") || "";
-    return /^https?:\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)\//i.test(h) ||
-           /^(mailto|tel):/i.test(h);
+    return /^(mailto|tel):/i.test(h);
   }
   window.exbNeedsConfirm = needsConfirm;
 
   function destinationName(a) {
     var h = a.getAttribute("href") || "";
-    if (/wa\.me|whatsapp/i.test(h)) return "WhatsApp";
+    if (/discord\.gg|discord\.com/i.test(h)) return "Discord";
     if (/^mailto:/i.test(h)) return "tu correo";
     if (/^tel:/i.test(h)) return "el teléfono";
     try { return new URL(h, location.href).hostname; } catch (e) { return "otra app"; }
@@ -40,7 +39,7 @@
 
     var icon = document.createElement("div");
     icon.className = "dl-modal-icon";
-    icon.textContent = dest === "WhatsApp" ? "💬" : "🛒";
+    icon.textContent = dest === "Discord" ? "🎫" : "🛒";
     box.appendChild(icon);
 
     var h = document.createElement("h3");
@@ -58,7 +57,9 @@
 
     var note = document.createElement("p");
     note.className = "dl-modal-note";
-    note.textContent = "Saldrás de exboardgaming.com y se abrirá " + dest + ".";
+    note.textContent = dest === "Discord"
+      ? "Saldrás de exboardgaming.com y entrarás a Discord. Ahí abre tu ticket en la sección de tickets para pedir tu optimización."
+      : "Saldrás de exboardgaming.com y se abrirá " + dest + ".";
     box.appendChild(note);
 
     var row = document.createElement("div");
