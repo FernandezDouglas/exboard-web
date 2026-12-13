@@ -1,0 +1,20 @@
+/* ExBoarD visual layer: colors only, calibration logic untouched */
+:root,[data-bs-theme="dark"]{--bs-body-bg:#070b1d;--bs-body-color:#eef6ff;--bs-tertiary-bg:#0d1430;--bs-secondary-bg:#111a3d;--bs-border-color:rgba(0,229,255,.28);--bs-primary:#00cfff;--bs-primary-rgb:0,207,255;--bs-link-color:#35e7ff;--bs-link-hover-color:#b79cff;--bs-card-bg:rgba(13,20,48,.88)}
+body{background:radial-gradient(900px 520px at 12% -10%,rgba(0,229,255,.24),transparent 60%),radial-gradient(900px 560px at 92% 0,rgba(124,77,255,.30),transparent 62%),linear-gradient(145deg,#050816,#0a1030 55%,#160b38);min-height:100vh}
+.navbar,footer.fixed-bottom{background:rgba(7,11,29,.88)!important;backdrop-filter:blur(14px);border-color:rgba(0,229,255,.30)!important;box-shadow:0 0 24px rgba(0,229,255,.12)}
+.navbar-brand{font-weight:800;background:linear-gradient(90deg,#00e5ff,#7c4dff);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.card,.accordion-item,.modal-content,.dropdown-menu{background:rgba(13,20,48,.90)!important;border-color:rgba(0,229,255,.28)!important;box-shadow:0 10px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05)}
+.card-header,.accordion-button{background:linear-gradient(90deg,rgba(0,229,255,.13),rgba(124,77,255,.16))!important;color:#eef6ff!important}
+.btn-primary,.btn-outline-primary:hover{background:linear-gradient(90deg,#00cfff,#7c4dff)!important;border-color:transparent!important;color:white!important;box-shadow:0 0 18px rgba(0,207,255,.28)}
+.btn-outline-primary{border-color:#00cfff!important;color:#65ecff!important}
+.btn-success{background:linear-gradient(90deg,#00c853,#00bfa5)!important;border-color:transparent!important}
+.nav-tabs .nav-link.active{background:linear-gradient(90deg,rgba(0,229,255,.20),rgba(124,77,255,.24))!important;border-color:rgba(0,229,255,.4)!important;color:white!important}
+a{color:#35e7ff}a:hover{color:#c4a8ff}
+.progress-bar{background:linear-gradient(90deg,#00e5ff,#7c4dff)!important}
+.stick-card-active{border-color:#00e5ff!important;box-shadow:0 0 18px rgba(124,77,255,.45)!important}
+.stick-card-active .card-header{background:linear-gradient(90deg,#00a8cc,#7c4dff)!important}
+.form-check-input:checked{background-color:#7c4dff;border-color:#00e5ff}
+svg{filter:drop-shadow(0 0 7px rgba(0,229,255,.35))}
+.exboard-credits{font-size:11px;line-height:1.35;text-align:center;color:#93a7c9;padding:0 12px 8px}
+.exboard-credits strong{background:linear-gradient(90deg,#00e5ff,#b79cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:576px){.exboard-credits{font-size:10px}body{padding-bottom:110px}}
