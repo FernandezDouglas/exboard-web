@@ -308,7 +308,9 @@
     const loginVisible=!!(root&&[...root.querySelectorAll('button')].some(b=>b.offsetParent!==null&&/Iniciar sesión con GitHub|Sign in with GitHub/i.test(b.textContent)));
     $('exb-bar').style.display=hasToken?'':'none';
     $('exb-help').style.display=hasToken?'':'none';
-    $('exb-save').hidden=!(currentView==='edit'&&hasToken&&!loginVisible);
+    // Guardar solo dentro del editor de una entrada abierta (no en lista de colecciones)
+    const inEntry=/#\/collections\/[^/]+\/(entries\/|new(?:\/|$))/.test(location.hash);
+    $('exb-save').hidden=!(currentView==='edit'&&hasToken&&!loginVisible&&inEntry);
   }
   function show(view){
     currentView=view;
