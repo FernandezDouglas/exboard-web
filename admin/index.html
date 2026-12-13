@@ -301,14 +301,24 @@
   }
   // Navegación: SOLO mostrar/ocultar la capa de estadísticas.
   // Nunca tocar location.hash: Sveltia CMS lo usa para sus rutas y pisarlo rompía el editor.
+  let currentView='home';
+  function updateChrome(){
+    const hasToken=!!findToken();
+    const root=document.querySelector('#nc-root');
+    const loginVisible=!!(root&&[...root.querySelectorAll('button')].some(b=>b.offsetParent!==null&&/Iniciar sesión con GitHub|Sign in with GitHub/i.test(b.textContent)));
+    $('exb-bar').style.display=hasToken?'':'none';
+    $('exb-help').style.display=hasToken?'':'none';
+    $('exb-save').hidden=!(currentView==='edit'&&hasToken&&!loginVisible);
+  }
   function show(view){
+    currentView=view;
     $('exb-home').hidden=view!=='home';
     $('exb-stats').hidden=view!=='stats';
     $('tab-home').classList.toggle('active',view==='home');
     $('tab-stats').classList.toggle('active',view==='stats');
     $('tab-edit').classList.toggle('active',view==='edit');
     document.body.style.overflow=view==='edit'?'':'hidden';
-    $('exb-save').hidden=view!=='edit';
+    updateChrome();
     if(view==='stats')load();
   }
   function goCollection(label){
@@ -419,6 +429,7 @@
       $('exb-idle-count').textContent=Math.max(1,Math.ceil((IDLE_MS-idle)/1000));
     } else $('exb-idle').hidden=true;
   },1000);
+  setInterval(updateChrome,500); updateChrome();
   const params=new URLSearchParams(location.search);
   if(params.get('tab')==='estadisticas'&&findToken())show('stats');
   else if(params.has('login')||!findToken()||location.hash.startsWith('#/'))show('edit');
