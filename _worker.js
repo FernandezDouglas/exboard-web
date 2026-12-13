@@ -15,8 +15,9 @@ function secure(resp, pathname) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.protocol === 'http:') {
+    if (url.protocol === 'http:' || url.hostname === 'www.exboardgaming.com') {
       url.protocol = 'https:';
+      url.hostname = 'exboardgaming.com';
       return Response.redirect(url.toString(), 301);
     }
     let resp;
