@@ -26,6 +26,10 @@
         var btn = document.createElement("a"); btn.className = "btn btn-grad";
         btn.href = d.order_url || "https://www.instagram.com/exboard_";
         btn.target = "_blank"; btn.rel = "noopener"; btn.textContent = "Pedir por mensaje";
+        // Salida de acción: confirm-actions.js pregunta antes de abrir WhatsApp/otra app.
+        btn.setAttribute("data-confirm-action", "");
+        if (d.name) btn.dataset.confirmName = d.name;
+        if (d.price) btn.dataset.confirmPrice = d.price;
         card.appendChild(btn);
         grid.appendChild(card);
       });

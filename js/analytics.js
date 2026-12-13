@@ -26,6 +26,8 @@
   if(location.pathname.indexOf('/herramientas')===0)window.exbTrack('abrir');
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]'); if(!a)return;
+    // Salidas de acción (WhatsApp/Tienda): solo cuentan al Confirmar en el modal.
+    if(window.exbNeedsConfirm&&window.exbNeedsConfirm(a))return;
     var h=a.href||'';
     if(/tiktok\.com|instagram\.com|facebook\.com|youtube\.com|twitch\.tv|kick\.com|discord\.gg/.test(h)) send('click_red',a.hostname);
     else if(/\/downloads\//.test(h)||/\.(exe|zip|msi)$/i.test(h)) send('click_descarga',h.split('/').pop());
