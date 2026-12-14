@@ -24,6 +24,7 @@
   };
   send('pageview',document.title);
   if(location.pathname.indexOf('/herramientas')===0)window.exbTrack('abrir');
+  if(location.pathname.indexOf('/herramientas')===0)document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#btnconnect'))window.exbTrack('mando',true);},true);
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]'); if(!a)return;
     // Salidas de acción (Tienda/Discord): solo cuentan al Confirmar en el modal.
