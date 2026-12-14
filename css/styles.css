@@ -241,21 +241,14 @@ h2 .grad-text {
 .updated { color: var(--muted); font-size: 0.92rem; font-weight: 600; }
 
 /* ---------- BIO ---------- */
-.bio-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; align-items: start; }
-.bio-main, .bio-card {
+.bio-grid { display: grid; grid-template-columns: 1fr; }
+.bio-main {
   background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px;
 }
 .bio-main p { margin: 0 0 14px; color: #d7defa; font-weight: 500; font-size: 1.08rem; }
 .bio-main p:last-child { margin-bottom: 0; }
 .bio-main strong { color: #fff; }
 .bio-main .accent { color: var(--cyan); font-weight: 700; }
-.bio-card h3 { margin: 0 0 14px; font-family: "Orbitron", sans-serif; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.bio-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.bio-list li { display: grid; gap: 2px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
-.bio-list li:last-child { border-bottom: 0; padding-bottom: 0; }
-.bio-list span { color: var(--muted); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; }
-.bio-list b { font-weight: 700; font-size: 1.05rem; }
-.bio-list b .green { color: var(--green); }
 .spec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
 .spec {
   background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px;
