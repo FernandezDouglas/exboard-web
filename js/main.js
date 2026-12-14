@@ -120,3 +120,35 @@
     });
   });
 })();
+
+// Menú hamburguesa móvil en cascada (responsive aprobado 2026-12-14)
+(function () {
+  var btn = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  if (!btn || !nav) return;
+  function close() {
+    nav.classList.remove('open');
+    btn.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Abrir menú');
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = nav.classList.toggle('open');
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) close();
+  });
+  document.addEventListener('click', function (e) {
+    if (nav.classList.contains('open') && !e.target.closest('.topnav')) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 860) close();
+  });
+})();
