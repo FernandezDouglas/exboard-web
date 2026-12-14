@@ -153,3 +153,23 @@ collections:
                 widget: string
                 required: false
                 hint: "Invitación de Discord para abrir ticket. Ejemplo: https://discord.gg/UF9n665pkH"
+              - label: "Texto del botón (opcional)"
+                name: button_label
+                widget: string
+                required: false
+                hint: "Vacío = «Pedir por Discord». Para afiliados escribe: Comprar"
+              - label: "Etiqueta sobre el nombre (opcional)"
+                name: badge
+                widget: string
+                required: false
+                hint: "Ejemplo: Recomendado por ExBoarD"
+              - label: "Aviso bajo el botón (opcional)"
+                name: note
+                widget: text
+                required: false
+                hint: "Para enlaces de afiliado: avisa que ExBoarD puede recibir comisión sin costo extra."
+              - label: "Título de confirmación (opcional)"
+                name: confirm_title
+                widget: string
+                required: false
+                hint: "Ejemplo: ¿Comprar en Razer?"

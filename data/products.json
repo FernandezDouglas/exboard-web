@@ -13,6 +13,17 @@
       "price": "$15 USD",
       "image": "/assets/products/overclock-mandos.jpg",
       "order_url": "https://discord.gg/UF9n665pkH"
+    },
+    {
+      "name": "Audífonos Razer",
+      "description": "Los audífonos que uso para jugar y competir en Warzone. Escucha pasos, dirección y distancia con claridad para reaccionar antes que el enemigo.",
+      "price": "Ver precio en Razer",
+      "image": "/assets/products/audifonos-razer.svg",
+      "order_url": "https://razer.a9yw.net/gR2bvg",
+      "button_label": "Comprar",
+      "badge": "Recomendado por ExBoarD",
+      "note": "Enlace de afiliado: si compras desde aquí, ExBoarD puede recibir una comisión sin costo extra para ti.",
+      "confirm_title": "¿Comprar en Razer?"
     }
   ]
 }

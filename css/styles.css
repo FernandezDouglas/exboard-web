@@ -597,3 +597,7 @@ button.social-card{font:inherit;color:inherit;text-align:left;cursor:pointer;wid
   .live-pill-ico, .live-pill-ico svg { width: 19px; height: 19px; flex-basis: 19px; }
   .live-icon-dot { width: 8px; height: 8px; flex: none; }
 }
+
+/* Tienda: etiqueta y aviso de afiliado (Audífonos Razer) */
+.product-badge { align-self: flex-start; color: var(--green); border: 1px solid rgba(57,255,136,.4); border-radius: 999px; padding: 5px 10px; font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.product-note { font-size: .82rem; opacity: .75; }

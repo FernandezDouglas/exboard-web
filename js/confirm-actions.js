@@ -43,9 +43,9 @@
     box.appendChild(icon);
 
     var h = document.createElement("h3");
-    h.textContent = product
+    h.textContent = a.dataset.confirmTitle || (product
       ? "¿Pedir " + product + " por " + dest + "?"
-      : "¿Abrir " + dest + "?";
+      : "¿Abrir " + dest + "?");
     box.appendChild(h);
 
     if (price) {
