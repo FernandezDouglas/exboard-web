@@ -151,7 +151,7 @@ section[id] { scroll-margin-top: 70px; }
   color: #d7defa;
 }
 .hero-tag strong { color: var(--cyan); font-weight: 700; }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; align-items: center; }
 .btn {
   display: inline-flex; align-items: center; gap: 9px;
   min-height: 48px; padding: 12px 22px;
@@ -518,14 +518,15 @@ button.social-card{font:inherit;color:inherit;text-align:left;cursor:pointer;wid
 .dl-modal-cancel:hover{border-color:#00e5ff}
 
 /* Directos: solo iconos arriba, offline rojo / online verde con punto rojo LIVE */
-.live-icons{display:flex;justify-content:center;gap:18px;padding:18px 16px 2px}
-.live-icon{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;text-decoration:none;background:rgba(10,8,32,.82);border:2px solid #ff003c;color:#ff3355;box-shadow:0 0 16px rgba(255,0,60,.45),inset 0 0 14px rgba(255,0,60,.18);transition:transform .15s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}
-.live-icon:hover,.live-icon:focus-visible{transform:translateY(-2px) scale(1.05)}
-.live-icon:focus-visible{outline:2px solid #00e5ff;outline-offset:3px}
-.live-icon svg{width:27px;height:27px}
-.live-icon-k{font-family:"Orbitron",sans-serif;font-weight:900;font-size:1.55rem;line-height:1}
-.live-icon-dot{display:none;position:absolute;top:1px;right:1px;width:14px;height:14px;border-radius:50%;background:#ff003c;border:2px solid #0b0620;box-shadow:0 0 12px #ff003c;animation:livepulse 1.2s infinite}
-.live-icon.is-online{border-color:#3dff7a;color:#3dff7a;box-shadow:0 0 20px rgba(61,255,122,.55),inset 0 0 14px rgba(61,255,122,.2)}
-.live-icon.is-online .live-icon-dot{display:block}
+.live-pills{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.live-pill{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);text-decoration:none;font-weight:900;transition:transform .15s ease,border-color .2s ease}
+.live-pill:hover,.live-pill:focus-visible{transform:translateY(-2px)}
+.live-pill:focus-visible{outline:2px solid #00e5ff;outline-offset:3px}
+.live-pill-ico{width:24px;height:24px;display:inline-flex;flex:0 0 24px}
+.live-pill-ico svg{width:24px;height:24px;display:block}
+.live-state{color:#ff5266}
+.live-pill.is-online .live-state{color:#00e676}
+.live-icon-dot{display:none;width:10px;height:10px;border-radius:50%;background:#ff1744;box-shadow:0 0 12px #ff1744;animation:livepulse 1.2s infinite}
+.live-pill.is-online .live-icon-dot{display:block}
 @keyframes livepulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.65}}
-@media(max-width:760px){.live-icons{gap:14px;padding-top:14px}.live-icon{width:50px;height:50px}.live-icon svg{width:24px;height:24px}}
+@media(max-width:760px){.live-pills{flex-basis:100%}}
