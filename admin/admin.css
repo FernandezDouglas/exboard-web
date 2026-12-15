@@ -181,3 +181,17 @@ body.locked #exb-bar,body.locked #exb-help,body.locked #exb-home,body.locked #ex
 
 #exb-gate[hidden]{display:none!important}
 #exb-gate .btn:disabled{opacity:.65;cursor:wait}
+
+/* Alertas visibles de guardado en editores (2026-12-15) */
+#exb-editor .editor-msg{font-weight:800;min-height:24px}
+#exb-editor .editor-msg.success{color:#5CFFB1}
+#exb-editor .editor-msg.error{color:#FF8FA3}
+#exb-editor .editor-msg.warning,#exb-editor .editor-msg.dirty{color:#FFD166}
+#exb-editor .editor-msg.saving{color:#7DEBFF}
+#exb-editor-toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:100000;width:min(560px,calc(100vw - 28px));padding:16px 18px;border-radius:16px;border:2px solid #33437A;background:#101936;color:#fff;font:800 16px/1.4 Inter,system-ui,sans-serif;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.22s ease}
+#exb-editor-toast.show{opacity:1;transform:translate(-50%,0)}
+#exb-editor-toast.success{border-color:#19D37A;background:#062B1D}
+#exb-editor-toast.error{border-color:#FF4D6D;background:#3A0A18}
+#exb-editor-toast.warning{border-color:#FFC53D;background:#332400}
+#exb-editor-toast.saving{border-color:#00E5FF;background:#062A38}
+@media(max-width:760px){#exb-editor-toast{bottom:92px;font-size:15px}}

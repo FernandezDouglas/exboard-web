@@ -32,7 +32,18 @@
   const headers=()=>({Authorization:'Bearer '+findToken(),Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'});
   const b64utf8=s=>{const b=new TextEncoder().encode(s);let bin='';b.forEach(c=>bin+=String.fromCharCode(c));return btoa(bin);};
   const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
-  function msg(t){$('exb-editor-msg').textContent=t||'';}
+  let toastTimer=null;
+  function toast(t,type){
+    let el=$('exb-editor-toast');
+    if(!el){el=document.createElement('div');el.id='exb-editor-toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el);}
+    el.className='show '+(type||'info'); el.textContent=t;
+    clearTimeout(toastTimer);
+    if(type!=='saving')toastTimer=setTimeout(()=>{el.className='';},type==='error'?9000:6500);
+  }
+  function msg(t,type){
+    const el=$('exb-editor-msg'); el.textContent=t||''; el.className='mut editor-msg '+(type||'');
+    if(t&&(type==='success'||type==='error'||type==='warning'||type==='saving'))toast(t,type);
+  }
   function fieldHtml(f,val){
     const [name,label,type,hint]=f;
     const input=type==='textarea'
@@ -55,11 +66,11 @@
         '<button class="btn ghost danger" type="button" data-del="'+i+'">Eliminar</button></div>'+
         '<form class="form editor-form" data-item="'+i+'">'+sch.fields.map(f=>fieldHtml(f,it[f[0]])).join('')+'</form></div>').join('')+
         '<div class="toolbar"><button class="btn ghost" id="exb-editor-add" type="button">➕ Agregar '+esc(sch.singular.toLowerCase())+'</button></div>';
-      const add=$('exb-editor-add'); if(add)add.onclick=()=>{collect();data.items.push({});dirty=true;render();msg('Nuevo elemento agregado. Llénalo y guarda.');};
-      document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{collect();if(confirm('¿Eliminar este elemento? Se aplicará al guardar.')){data.items.splice(+b.dataset.del,1);dirty=true;render();}});
+      const add=$('exb-editor-add'); if(add)add.onclick=()=>{collect();data.items.push({});dirty=true;render();msg('⚠️ Nuevo elemento agregado. Llénalo y pulsa Guardar / Publicar.','warning');};
+      document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{collect();if(confirm('¿Eliminar este elemento? Se aplicará al guardar.')){data.items.splice(+b.dataset.del,1);dirty=true;render();msg('⚠️ Elemento eliminado en pantalla. Pulsa Guardar / Publicar para aplicar la eliminación.','warning');}});
       document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{collect();const i=+b.dataset.i,j=i+ +b.dataset.move;if(j<0||j>=data.items.length)return;[data.items[i],data.items[j]]=[data.items[j],data.items[i]];dirty=true;render();});
     }
-    document.querySelectorAll('#exb-editor-body [data-field]').forEach(el=>el.addEventListener('input',()=>{dirty=true;msg('Cambios sin guardar.');}));
+    document.querySelectorAll('#exb-editor-body [data-field]').forEach(el=>el.addEventListener('input',()=>{dirty=true;msg('⚠️ Cambios sin guardar. Pulsa Guardar / Publicar para aplicarlos.','dirty');}));
     document.querySelectorAll('#exb-editor-body [data-upload]').forEach(el=>el.addEventListener('change',()=>upload(el)));
   }
   function collect(){
@@ -85,42 +96,42 @@
   }
   async function upload(input){
     const file=input.files[0]; if(!file)return;
-    if(file.size>25*1024*1024){alert('Archivo muy grande: máximo 25 MB.');input.value='';return;}
+    if(file.size>25*1024*1024){msg('❌ Archivo muy grande: máximo 25 MB. No se subió.','error');input.value='';return;}
     const folder=input.dataset.folder;
     const safe=file.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9._-]+/g,'-');
     const path=folder+'/'+safe;
-    msg('Subiendo '+file.name+'…');
+    msg('⏳ Subiendo '+file.name+'…','saving');
     try{
       let oldSha=''; try{oldSha=(await gh('/contents/'+path+'?ref=main')).sha;}catch(e){}
       const buf=new Uint8Array(await file.arrayBuffer()); let bin='';
       for(let i=0;i<buf.length;i+=32768)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));
       await gh('/contents/'+path,{method:'PUT',body:JSON.stringify({message:'Admin: subir '+path,content:btoa(bin),branch:'main',...(oldSha?{sha:oldSha}:{})})});
       const form=input.closest('form'); form.querySelector('[data-field="'+input.dataset.upload+'"]').value='/'+path;
-      dirty=true; msg('Archivo subido: /'+path+'. Ahora guarda para publicar el cambio.');
-    }catch(e){alert('No se pudo subir el archivo: '+e.message);msg('');}
+      dirty=true; msg('✅ Archivo subido: /'+path+'. Ahora pulsa Guardar / Publicar para aplicar el cambio.','success');
+    }catch(e){msg('❌ No se pudo subir el archivo: '+e.message,'error');}
   }
   async function save(){
     collect();
     const sch=SCHEMAS[current];
-    if(sch.kind==='items'&&(data.items||[]).some(it=>!it.name)){alert('Cada elemento necesita nombre antes de guardar.');return;}
-    const btn=$('exb-editor-save'); btn.disabled=true; msg('Guardando en GitHub…');
+    if(sch.kind==='items'&&(data.items||[]).some(it=>!it.name)){msg('❌ No se guardó: cada elemento necesita nombre antes de guardar.','error');return;}
+    const btn=$('exb-editor-save'); btn.disabled=true; msg('⏳ Guardando en GitHub…','saving'); btn.textContent='⏳ Guardando…';
     try{
       const body={message:'Admin: actualizar '+current,content:b64utf8(JSON.stringify(data,null,2)+'\n'),sha,branch:'main'};
       const d=await gh('/contents/'+sch.path,{method:'PUT',body:JSON.stringify(body)});
-      sha=d.content.sha; dirty=false; render(); msg('✅ Guardado. Se verá en tu web en 1–2 minutos.');
+      sha=d.content.sha; dirty=false; render(); msg('✅ Guardado correctamente. Se verá en tu web en 1–2 minutos.','success');
     }catch(e){
-      msg('❌ No se pudo guardar ('+e.message+'). Si alguien cambió datos, recarga y vuelve a intentarlo.');
+      msg('❌ No se guardó: '+e.message+'. Tus cambios siguen en pantalla; recarga los datos solo si hace falta y vuelve a intentarlo.','error');
     }
-    btn.disabled=false;
+    btn.disabled=false; btn.textContent='💾 Guardar / Publicar';
   }
   async function open(name){
     if(!SCHEMAS[name])return;
     if(current!==name||!data){current=name;data=null;
       $('exb-editor-title').textContent=SCHEMAS[name].title;$('exb-editor-sub').textContent=SCHEMAS[name].sub;$('exb-editor-body').innerHTML='';
-      try{await load();}catch(e){msg('❌ No se pudieron cargar los datos: '+e.message);}
+      try{await load();}catch(e){msg('❌ No se pudieron cargar los datos: '+e.message,'error');}
     }
   }
   $('exb-editor-save').onclick=save;
-  $('exb-editor-reload').onclick=()=>{if(dirty&&!confirm('Hay cambios sin guardar. ¿Recargar y perderlos?'))return;load().catch(e=>msg('❌ '+e.message));};
+  $('exb-editor-reload').onclick=()=>{if(dirty&&!confirm('Hay cambios sin guardar. ¿Recargar y perderlos?'))return;load().catch(e=>msg('❌ No se pudieron recargar los datos: '+e.message,'error'));};
   window.ExbEditors={open,isDirty:()=>dirty};
 })();
