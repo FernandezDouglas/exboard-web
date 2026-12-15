@@ -218,3 +218,8 @@ body.locked #exb-bar,body.locked #exb-help,body.locked #exb-home,body.locked #ex
 #exb-bot input,#exb-bot textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #33437A;background:#0A1128;color:#fff;font-size:15px;font-family:inherit;margin-top:6px}
 #exb-bot textarea{min-height:74px;resize:vertical}
 #exb-bot input:focus,#exb-bot textarea:focus{outline:2px solid var(--cyan);outline-offset:1px}
+
+/* Etiquetas editables bajo el título (2026-12-15) */
+#exb-editor .tag-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;margin:10px 0}
+#exb-editor .tag-row .btn{padding:11px 14px}
+@media(max-width:760px){#exb-editor .tag-row{grid-template-columns:minmax(0,1fr) auto auto}#exb-editor .tag-row .danger{grid-column:1/-1}}

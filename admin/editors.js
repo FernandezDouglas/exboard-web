@@ -22,6 +22,7 @@
       ['socials.discord','Discord','text','Invitación https completa.']]},
     textos:{title:'📝 Textos de la página',sub:'Portada, Sobre/Bio completa, Redes, Descargas y Tienda. Cambia, guarda y en 1–2 minutos se ve en tu web.',path:'data/content.json',kind:'object',fields:[
       ['hero_tagline','1️⃣ Frase de la portada','textarea','La frase grande bajo tu nombre al entrar a la web.'],
+      ['hero_tags','🏷️ Etiquetas bajo el título','taglist','Streamer, Gamer, Warzone Pro-Player… Agrega, elimina o reordena con ↑ ↓. Máximo 8.'],
       ['bio_title_prefix','2️⃣ Título de Sobre (antes del nombre)','text','Ejemplo: Sobre. El nombre del gamer se cambia en Marca.'],
       ['bio_sub','3️⃣ Texto corto de Bio','text','La línea pequeña bajo el título «Sobre».'],
       ['bio_long','4️⃣ Bio larga completa','textarea','El párrafo principal de Sobre. No pongas datos personales.'],
@@ -104,12 +105,24 @@
     if(logo&&(logo.startsWith('/')||/^https:\/\//i.test(logo))){img.src=logo;img.hidden=false;}else img.hidden=true;
     document.querySelectorAll('[data-color-code]').forEach(el=>{el.textContent=val(el.dataset.colorCode);});
   }
+  function tagListHtml(f){
+    const [name,label,,hint]=f;
+    const tags=Array.isArray(data[name])?data[name]:[];
+    return '<div class="card tag-editor"><h2 style="margin:0 0 6px">'+esc(label)+'</h2>'+
+      (hint?'<p class="mut" style="margin:0 0 12px">'+esc(hint)+'</p>':'')+
+      tags.map((tag,i)=>'<div class="tag-row"><input type="text" maxlength="40" data-tag-list="'+esc(name)+'" data-tag-index="'+i+'" value="'+esc(tag)+'" aria-label="Etiqueta '+(i+1)+'">'+
+        '<button class="btn ghost" type="button" data-tag-move="-1" data-tag-name="'+esc(name)+'" data-tag-index="'+i+'" '+(i===0?'disabled':'')+' aria-label="Subir etiqueta">↑</button>'+
+        '<button class="btn ghost" type="button" data-tag-move="1" data-tag-name="'+esc(name)+'" data-tag-index="'+i+'" '+(i===tags.length-1?'disabled':'')+' aria-label="Bajar etiqueta">↓</button>'+
+        '<button class="btn ghost danger" type="button" data-tag-del="'+esc(name)+'" data-tag-index="'+i+'">Eliminar</button></div>').join('')+
+      '<div class="toolbar"><button class="btn ghost" type="button" data-tag-add="'+esc(name)+'" '+(tags.length>=8?'disabled':'')+'>➕ Agregar etiqueta</button></div></div>';
+  }
   function render(){
     const sch=SCHEMAS[current];
     $('exb-editor-title').textContent=sch.title;
     $('exb-editor-sub').textContent=sch.sub;
     if(sch.kind==='object'){
-      $('exb-editor-body').innerHTML='<div class="card"><form class="form editor-form" data-item="0">'+sch.fields.map(f=>fieldHtml(f,getVal(data,f[0]))).join('')+'</form></div>'+brandPreviewHtml();
+      $('exb-editor-body').innerHTML='<div class="card"><form class="form editor-form" data-item="0">'+sch.fields.filter(f=>f[2]!=='taglist').map(f=>fieldHtml(f,getVal(data,f[0]))).join('')+'</form></div>'+
+        sch.fields.filter(f=>f[2]==='taglist').map(tagListHtml).join('')+brandPreviewHtml();
     }else{
       const items=data.items||[];
       $('exb-editor-body').innerHTML=items.map((it,i)=>
@@ -132,6 +145,28 @@
       }
       dirty=true;msg('⚠️ Cambios sin guardar. Pulsa Guardar / Publicar para aplicarlos.','dirty');updateBrandPreview();
     }));
+    document.querySelectorAll('#exb-editor-body [data-tag-list]').forEach(el=>el.addEventListener('input',()=>{
+      dirty=true;msg('⚠️ Cambios sin guardar. Pulsa Guardar / Publicar para aplicarlos.','dirty');
+    }));
+    document.querySelectorAll('#exb-editor-body [data-tag-add]').forEach(b=>b.onclick=()=>{
+      collect();const name=b.dataset.tagAdd;if(!Array.isArray(data[name]))data[name]=[];
+      if(data[name].length>=8){msg('❌ Máximo 8 etiquetas.','error');return;}
+      data[name].push('Nueva etiqueta');dirty=true;render();
+      msg('⚠️ Etiqueta agregada. Edítala y pulsa Guardar / Publicar.','warning');
+    });
+    document.querySelectorAll('#exb-editor-body [data-tag-del]').forEach(b=>b.onclick=()=>{
+      collect();const name=b.dataset.tagDel,i=+b.dataset.tagIndex;
+      if(confirm('¿Eliminar esta etiqueta? Se aplicará al guardar.')){
+        data[name].splice(i,1);dirty=true;render();
+        msg('⚠️ Etiqueta eliminada en pantalla. Pulsa Guardar / Publicar para aplicar la eliminación.','warning');
+      }
+    });
+    document.querySelectorAll('#exb-editor-body [data-tag-move]').forEach(b=>b.onclick=()=>{
+      collect();const name=b.dataset.tagName,i=+b.dataset.tagIndex,j=i+ +b.dataset.tagMove;
+      if(j<0||j>=data[name].length)return;
+      [data[name][i],data[name][j]]=[data[name][j],data[name][i]];
+      dirty=true;render();msg('⚠️ Orden cambiado. Pulsa Guardar / Publicar para aplicarlo.','warning');
+    });
     updateBrandPreview();
     document.querySelectorAll('#exb-editor-body [data-upload]').forEach(el=>el.addEventListener('change',()=>upload(el)));
   }
@@ -140,6 +175,11 @@
     document.querySelectorAll('#exb-editor-body form[data-item]').forEach(form=>{
       const target=sch.kind==='object'?data:data.items[+form.dataset.item];
       form.querySelectorAll('[data-field]').forEach(el=>setVal(target,el.dataset.field,el.value.trim()));
+    });
+    sch.fields.filter(f=>f[2]==='taglist').forEach(f=>{
+      data[f[0]]=Array.from(document.querySelectorAll('[data-tag-list="'+f[0]+'"]'))
+        .sort((a,b)=>+a.dataset.tagIndex-+b.dataset.tagIndex)
+        .map(el=>el.value.trim()).filter(Boolean);
     });
   }
   async function gh(path,opts){
@@ -173,6 +213,10 @@
     collect();
     const sch=SCHEMAS[current];
     if(sch.kind==='items'&&(data.items||[]).some(it=>!it.name)){msg('❌ No se guardó: cada elemento necesita nombre antes de guardar.','error');return;}
+    if(current==='textos'){
+      const tags=Array.isArray(data.hero_tags)?data.hero_tags:[];
+      if(tags.length>8||tags.some(tag=>!tag||tag.length>40)){msg('❌ No se guardó: usa máximo 8 etiquetas de hasta 40 caracteres.','error');return;}
+    }
     if(current==='marca'){
       const badUrl=v=>v&&!/^https:\/\//i.test(v);
       if(!data.name||!data.title){msg('❌ No se guardó: Marca necesita nombre y título.','error');return;}
