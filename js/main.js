@@ -81,7 +81,6 @@
 
   // Filtro de la sección de noticias por red.
   var chips = document.querySelectorAll(".chip");
-  var posts = document.querySelectorAll("#feed .post");
   var empty = document.getElementById("feedEmpty");
   chips.forEach(function (chip) {
     chip.addEventListener("click", function () {
@@ -89,7 +88,7 @@
       chip.setAttribute("aria-pressed", "true");
       var f = chip.getAttribute("data-filter");
       var visibleCount = 0;
-      posts.forEach(function (p) {
+      document.querySelectorAll("#feed .post").forEach(function (p) {
         var nets = (p.getAttribute("data-nets") || "").split(" ");
         var show = f === "all" || nets.indexOf(f) !== -1;
         p.style.display = show ? "" : "none";

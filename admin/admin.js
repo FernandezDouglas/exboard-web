@@ -63,7 +63,7 @@
     $('exb-back').hidden=!showBack;
     $('exb-crumb').hidden=!showBack;
     if(showBack){
-      const names={marca:'🎨 Marca',textos:'📝 Textos',descargas:'⬇️ Descargas',tienda:'🛒 Tienda'};
+      const names={marca:'🎨 Marca',textos:'📝 Textos',noticias:'📰 Noticias',descargas:'⬇️ Descargas',tienda:'🛒 Tienda'};
       $('exb-crumb').textContent='📍 '+(names[currentSection]||currentSection);
       $('exb-back').textContent='⬅️ Atrás a Inicio';
     }
@@ -113,6 +113,7 @@
     else if(g==='bot')show('bot');
     else if(g==='marca')goSection('marca');
     else if(g==='textos')goSection('textos');
+    else if(g==='noticias')goSection('noticias');
     else if(g==='descargas')goSection('descargas');
     else if(g==='tienda')goSection('tienda');
   });
@@ -209,7 +210,7 @@
       if(tab==='pedidos')show('orders');
       else if(tab==='bot')show('bot');
       else if(tab==='estadisticas')show('stats');
-      else if(tab==='marca'||tab==='textos'||tab==='descargas'||tab==='tienda')goSection(tab);
+      else if(tab==='marca'||tab==='textos'||tab==='noticias'||tab==='descargas'||tab==='tienda')goSection(tab);
       else show('home');
     }catch(e){
       // Token vencido (8 h): renovarlo una vez con el refresh token guardado.

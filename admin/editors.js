@@ -42,6 +42,21 @@
       ['redes_sub','Texto corto de Redes','textarea','La línea bajo «Mis redes».'],
       ['descargas_sub','Texto corto de Descargas','textarea','La línea bajo «Descargas».'],
       ['tienda_sub','Texto corto de Tienda','textarea','La línea bajo «Tienda».']]},
+    noticias:{title:'📰 Noticias y últimos videos',sub:'Título de la sección y tarjetas de video. Agrega, elimina o reordena con ↑ ↓; guarda y en 1–2 minutos se ve en tu web.',path:'data/news.json',kind:'news',singular:'Video',headerFields:[
+      ['title','Título de la sección','text','Ejemplo: Noticias y últimos videos'],
+      ['updated','Texto de actualización','text','Ejemplo: Actualizado el 15 de diciembre de 2026'],
+      ['subtitle','Texto corto bajo el título','textarea','La línea que explica la sección.']],fields:[
+      ['title','Título de la tarjeta','text','Ejemplo: ¿Jugar en PC es ventaja o excusa?'],
+      ['thumb_title','Texto grande de la miniatura','text','Corto y llamativo. Ejemplo: PC vs PS5'],
+      ['image','Miniatura (foto, opcional)','upload','Sube JPG/PNG/WebP (máx. 25 MB) o pega ruta/enlace https. Vacío = degradado con texto.','assets/noticias'],
+      ['badge','Etiqueta (opcional)','text','Ejemplo: Nuevo'],
+      ['date','Fecha / hora (opcional)','text','Ejemplo: 15 dic, 7:00 PM'],
+      ['meta','Dato corto (opcional)','text','Ejemplo: Debate abierto o 1.000 vistas'],
+      ['text','Texto de la tarjeta','textarea','Descripción corta del video.'],
+      ['facebook','Enlace Facebook (opcional)','text','Enlace https completo al video.'],
+      ['tiktok','Enlace TikTok (opcional)','text','Enlace https completo al video.'],
+      ['youtube','Enlace YouTube (opcional)','text','Enlace https completo al video.'],
+      ['instagram','Enlace Instagram (opcional)','text','Enlace https completo al video.']]},
     descargas:{title:'⬇️ Descargas',sub:'Tus programas gratis para la comunidad, con confirmación antes de descargar.',path:'data/downloads.json',kind:'items',singular:'Programa',fields:[
       ['name','Nombre del programa','text','Ejemplo: Opti PollRate'],
       ['description','¿Para qué sirve?','textarea','Explícalo simple, como a tu comunidad.'],
@@ -143,8 +158,9 @@
         sch.fields.filter(f=>f[2]==='taglist').map(f=>tagListHtml(f)).join(''))+brandPreviewHtml();
     }else{
       const items=data.items||[];
-      $('exb-editor-body').innerHTML=items.map((it,i)=>
-        '<div class="card editor-item"><div class="toolbar"><h2 style="margin:0">'+esc(it.icon||'')+' '+esc(it.name||sch.singular+' '+(i+1))+'</h2><span class="sp"></span>'+
+      const headerHtml=sch.kind==='news'?'<section class="card editor-section"><h2 class="editor-section-title">📰 Encabezado de la sección</h2><form class="form editor-form" data-item="header">'+sch.headerFields.map(f=>fieldHtml(f,data[f[0]])).join('')+'</form></section>':'';
+      $('exb-editor-body').innerHTML=headerHtml+items.map((it,i)=>
+        '<div class="card editor-item"><div class="toolbar"><h2 style="margin:0">'+esc(it.icon||'')+' '+esc(it.name||it.title||sch.singular+' '+(i+1))+'</h2><span class="sp"></span>'+
         '<button class="btn ghost" type="button" data-move="-1" data-i="'+i+'">↑</button><button class="btn ghost" type="button" data-move="1" data-i="'+i+'">↓</button>'+
         '<button class="btn ghost danger" type="button" data-del="'+i+'">Eliminar</button></div>'+
         '<form class="form editor-form" data-item="'+i+'">'+sch.fields.map(f=>fieldHtml(f,it[f[0]])).join('')+'</form></div>').join('')+
@@ -191,7 +207,7 @@
   function collect(){
     const sch=SCHEMAS[current]; if(!data)return;
     document.querySelectorAll('#exb-editor-body form[data-item]').forEach(form=>{
-      const target=sch.kind==='object'?data:data.items[+form.dataset.item];
+      const target=(sch.kind==='object'||form.dataset.item==='header')?data:data.items[+form.dataset.item];
       form.querySelectorAll('[data-field]').forEach(el=>setVal(target,el.dataset.field,el.value.trim()));
     });
     sch.fields.filter(f=>f[2]==='taglist').forEach(f=>{
@@ -231,6 +247,14 @@
     collect();
     const sch=SCHEMAS[current];
     if(sch.kind==='items'&&(data.items||[]).some(it=>!it.name)){msg('❌ No se guardó: cada elemento necesita nombre antes de guardar.','error');return;}
+    if(current==='noticias'){
+      const badUrl=v=>v&&!/^https:\/\//i.test(v);
+      if(!data.title){msg('❌ No se guardó: Noticias necesita título de sección.','error');return;}
+      if((data.items||[]).length>24){msg('❌ No se guardó: máximo 24 tarjetas de video.','error');return;}
+      if((data.items||[]).some(it=>!it.title)){msg('❌ No se guardó: cada tarjeta necesita título.','error');return;}
+      if((data.items||[]).some(it=>['facebook','tiktok','youtube','instagram'].some(k=>badUrl(it[k])))){msg('❌ No se guardó: los enlaces de video deben empezar con https://','error');return;}
+      if((data.items||[]).some(it=>it.image&&!/^(https:\/\/|\/(?!\/))/.test(it.image))){msg('❌ No se guardó: la miniatura debe ser ruta /assets/... o enlace https.','error');return;}
+    }
     if(current==='textos'){
       const tags=Array.isArray(data.hero_tags)?data.hero_tags:[];
       if(tags.length>8||tags.some(tag=>!tag||tag.length>40)){msg('❌ No se guardó: usa máximo 8 etiquetas de hasta 40 caracteres.','error');return;}
