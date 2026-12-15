@@ -32,7 +32,7 @@ window.EX_CHATBOT = {
     },
     {
       keywords: ["directo", "directos", "live", "stream", "transmite", "twitch", "kick", "cuando juega", "horario"],
-      answer: "El directo que casi siempre prende es TikTok. A veces también transmite en Twitch y Kick. Sígueme en TikTok y activa las notificaciones para no perderte ninguno 🔴",
+      answer: "Directos diarios 6–9 PM hora Colombia 🇨🇴 en TikTok 🔴 A veces también transmite en Twitch y Kick. Sígueme en TikTok y activa las notificaciones para no perderte ninguno.",
       links: [{ label: "TikTok en vivo", href: "https://www.tiktok.com/@exboard_" }, { label: "Twitch", href: "https://www.twitch.tv/exboard" }, { label: "Kick", href: "https://kick.com/exboard" }]
     },
     {
