@@ -78,10 +78,10 @@
     if (!links || !links.length) return;
     var wrap = el("div", "exchat-links");
     links.forEach(function (l) {
-      if (!l || !l.href || !(/^(#|https:\/\/)/.test(l.href))) return;
+      if (!l || !l.href || !(/^(#|https:\/\/|mailto:)/.test(l.href))) return;
       var a = el("a", "exchat-link", l.label || l.href);
       a.href = l.href;
-      if (l.href.charAt(0) !== "#") { a.target = "_blank"; a.rel = "noopener"; }
+      if (/^https:\/\//.test(l.href)) { a.target = "_blank"; a.rel = "noopener"; }
       else a.addEventListener("click", function () { toggle(false); });
       wrap.appendChild(a);
     });
@@ -131,6 +131,7 @@
     button.setAttribute("aria-expanded", String(open));
     button.setAttribute("aria-label", open ? "Cerrar chat con EX" : "Abrir chat con EX, asistente de ExBoarD");
     root.classList.toggle("open", open);
+    document.body.classList.toggle("exchat-open", open);
     if (open) {
       if (!greeted) { greeted = true; var g = addMsg(data.greeting, "bot"); g.classList.add("exchat-greet"); }
       input.focus();

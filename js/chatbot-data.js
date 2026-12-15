@@ -61,9 +61,9 @@ window.EX_CHATBOT = {
       links: [{ label: "Últimos videos", href: "#noticias" }]
     },
     {
-      keywords: ["contacto", "contactar", "mensaje", "escribir", "hablar", "correo", "email", "whatsapp"],
-      answer: "Para optimizaciones y atención, entra a Discord y abre tu ticket en la sección de tickets 🎫 Para lo demás, mensaje en sus redes (TikTok o Instagram @exboard_).",
-      links: [{ label: "Abrir Discord", href: "https://discord.gg/UF9n665pkH" }, { label: "Ir a la tienda", href: "#tienda" }]
+      keywords: ["contacto", "contactar", "mensaje", "escribir", "hablar", "correo", "email", "whatsapp", "colaboracion", "colaboraciones", "patrocinio", "marca", "prensa", "negocio"],
+      answer: "Para optimizaciones y atención, abre tu ticket en Discord 🎫 Correo general: contacto@exboardgaming.com. Colaboraciones y marcas: colaboraciones@exboardgaming.com.",
+      links: [{ label: "Abrir Discord", href: "https://discord.gg/UF9n665pkH" }, { label: "contacto@exboardgaming.com", href: "mailto:contacto@exboardgaming.com" }, { label: "colaboraciones@exboardgaming.com", href: "mailto:colaboraciones@exboardgaming.com" }]
     },
     {
       keywords: ["herramientas", "probador", "probar mando", "drift", "polling", "hz", "calibrar", "joystick"],
