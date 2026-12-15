@@ -15,16 +15,16 @@
 #exb-bar button{padding:9px 18px;border-radius:999px;border:1px solid #33336b;background:transparent;color:var(--txt);font-weight:700;cursor:pointer;font-size:14px;transition:.2s}
 #exb-bar button:hover{border-color:var(--cyan)}
 #exb-bar button.active{background:linear-gradient(90deg,var(--cyan),var(--violet));border-color:transparent;color:#fff;box-shadow:0 4px 18px rgba(0,229,255,.25)}
-#exb-stats{position:fixed;inset:98px 0 0 0;z-index:99998;overflow:auto;background:radial-gradient(900px 420px at 15% -5%,rgba(0,229,255,.14),transparent 60%),radial-gradient(900px 420px at 90% 0%,rgba(124,77,255,.18),transparent 60%),var(--bg);color:var(--txt);font-family:system-ui,sans-serif}
-#exb-stats .wrap{max-width:1120px;margin:auto;padding:26px 16px 70px}
-#exb-stats h1{font-size:30px;margin:0 0 4px}#exb-stats h2{font-size:17px;margin:0 0 14px}
-#exb-stats .sub{color:var(--mut);margin:0 0 18px}
-#exb-stats .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-#exb-stats .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:14px 0}
-#exb-stats .kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:16px;position:relative;overflow:hidden}
-#exb-stats .kpi:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
-#exb-stats .num{font-size:34px;font-weight:800;line-height:1.05}
-#exb-stats .lbl{color:var(--mut);font-size:13px;margin-top:4px}
+#exb-stats,#exb-orders{position:fixed;inset:98px 0 0 0;z-index:99998;overflow:auto;background:radial-gradient(900px 420px at 15% -5%,rgba(0,229,255,.14),transparent 60%),radial-gradient(900px 420px at 90% 0%,rgba(124,77,255,.18),transparent 60%),var(--bg);color:var(--txt);font-family:system-ui,sans-serif}
+#exb-stats .wrap,#exb-orders .wrap{max-width:1120px;margin:auto;padding:26px 16px 70px}
+#exb-stats h1,#exb-orders h1{font-size:30px;margin:0 0 4px}#exb-stats h2,#exb-orders h2{font-size:17px;margin:0 0 14px}
+#exb-stats .sub,#exb-orders .sub{color:var(--mut);margin:0 0 18px}
+#exb-stats .card,#exb-orders .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#exb-stats .kpis,#exb-orders .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:14px 0}
+#exb-stats .kpi,#exb-orders .kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:16px;position:relative;overflow:hidden}
+#exb-stats .kpi:before,#exb-orders .kpi:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+#exb-stats .num,#exb-orders .num{font-size:34px;font-weight:800;line-height:1.05}
+#exb-stats .lbl,#exb-orders .lbl{color:var(--mut);font-size:13px;margin-top:4px}
 #exb-stats .delta{font-size:12px;font-weight:700;margin-top:6px}.up{color:var(--green)}.down{color:#FF7A90}.flat{color:var(--mut)}
 #exb-stats .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:760px){.cols{grid-template-columns:1fr!important}#exb-bar{gap:6px;padding:0 8px}#exb-bar .brand{font-size:15px;margin-right:2px}#exb-bar button{flex:1;padding:9px 6px;font-size:13px}}
@@ -33,16 +33,33 @@
 #exb-stats .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
 #exb-stats .bar.gold i{background:linear-gradient(90deg,#FF9F1C,var(--gold))}
 #exb-stats .val{text-align:right;font-weight:800}
-#exb-stats .mut{color:var(--mut)}#exb-stats .empty{color:var(--mut);padding:10px 0}
+#exb-stats .mut,#exb-orders .mut{color:var(--mut)}#exb-stats .empty,#exb-orders .empty{color:var(--mut);padding:10px 0}
 #exb-stats canvas{width:100%;height:240px;display:block}
-#exb-stats input{padding:12px;border-radius:10px;border:1px solid #33336b;background:#0b0c20;color:var(--txt);font-size:15px}
-#exb-stats .btn{padding:11px 18px;border-radius:999px;border:0;background:linear-gradient(90deg,var(--cyan),var(--violet));font-weight:700;cursor:pointer;color:#fff}
-#exb-stats .btn.ghost{background:transparent;border:1px solid #33336b;color:var(--txt)}
-#exb-stats .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 2px}
-#exb-stats .toolbar .sp{flex:1}
+#exb-stats input,#exb-orders input,#exb-orders select,#exb-orders textarea{padding:12px;border-radius:10px;border:1px solid #33336b;background:#0b0c20;color:var(--txt);font-size:15px}
+#exb-stats .btn,#exb-orders .btn{padding:11px 18px;border-radius:999px;border:0;background:linear-gradient(90deg,var(--cyan),var(--violet));font-weight:700;cursor:pointer;color:#fff}
+#exb-stats .btn.ghost,#exb-orders .btn.ghost{background:transparent;border:1px solid #33336b;color:var(--txt)}
+#exb-stats .toolbar,#exb-orders .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 2px}
+#exb-stats .toolbar .sp,#exb-orders .toolbar .sp{flex:1}
 #exb-stats .stars{color:var(--gold);font-size:20px;letter-spacing:2px}
 #exb-stats .app{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
 #exb-stats .app:last-child{border-bottom:0}
+
+#exb-orders .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+#exb-orders label{display:flex;flex-direction:column;gap:6px;color:var(--mut);font-size:13px;font-weight:700}
+#exb-orders textarea{min-height:74px;resize:vertical;font:inherit}
+#exb-orders .order{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;background:rgba(7,8,18,.45)}
+#exb-orders .order.highlight{outline:2px solid var(--cyan)}
+#exb-orders .order-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+#exb-orders .code{font-size:20px;font-weight:900;letter-spacing:.04em;color:#fff}
+#exb-orders .badge{border-radius:999px;padding:5px 11px;font-size:12px;font-weight:900;text-transform:uppercase}
+#exb-orders .badge.pendiente{background:rgba(255,201,77,.16);color:var(--gold)}
+#exb-orders .badge.usado{background:rgba(55,224,139,.16);color:var(--green)}
+#exb-orders .badge.cancelado{background:rgba(255,122,144,.16);color:#FF9DB4}
+#exb-orders .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:12px 0;color:var(--mut);font-size:14px}
+#exb-orders .meta b{color:var(--txt)}
+#exb-orders .actions{display:flex;gap:8px;flex-wrap:wrap}
+#exb-orders .receipt{white-space:pre-wrap;background:#070812;border:1px dashed var(--cyan);border-radius:14px;padding:16px;color:var(--txt);line-height:1.55}
+@media(max-width:760px){#exb-orders .actions .btn{flex:1}}
 #exb-help{position:fixed;top:56px;left:0;right:0;height:42px;z-index:99997;display:flex;align-items:center;gap:8px;padding:0 14px;background:#0d0e26;border-bottom:1px solid var(--line);color:var(--mut);font-family:system-ui,sans-serif;font-size:13px;overflow-x:auto;white-space:nowrap}
 #exb-help b{color:var(--txt)}
 #exb-back{position:sticky;left:0;flex:none;padding:7px 16px;border-radius:999px;border:1px solid var(--cyan);background:#0d0e26;color:#fff;font:800 14px system-ui,sans-serif;cursor:pointer;box-shadow:8px 0 12px #0d0e26}
@@ -104,6 +121,7 @@
   <span class="brand">Panel <span>ExBoarD</span></span>
   <button id="tab-home" class="active" type="button">🏠 Inicio</button>
   <button id="tab-stats" type="button">📊 Estadísticas</button>
+  <button id="tab-orders" type="button">🧾 Pedidos</button>
   <button id="tab-logout" type="button">🚪 Cerrar sesión</button>
 </nav>
 <div id="exb-help"><button id="exb-back" type="button" hidden>⬅️ Atrás</button><button class="navbtn" data-section="textos" type="button">📝 Textos</button><button class="navbtn" data-section="descargas" type="button">⬇️ Descargas</button><button class="navbtn" data-section="tienda" type="button">🛒 Tienda</button><span id="exb-crumb" hidden></span><span>👉 Cambia algo y pulsa <b>Guardar/Publicar</b> · ⏱️ Se ve en tu web en 1–2 minutos</span></div>
@@ -125,6 +143,7 @@
    <button class="big" data-go="descargas" data-search="descargas programas app opti pollrate exe"><div class="ico">⬇️</div><b>Descargas</b><span>Tus programas gratis</span></button>
    <button class="big" data-go="tienda" data-search="tienda productos precio optimizacion vender whatsapp"><div class="ico">🛒</div><b>Tienda</b><span>Productos y precios</span></button>
    <button class="big" data-go="stats" data-search="estadisticas visitas clics paises calificaciones"><div class="ico">📊</div><b>Estadísticas</b><span>Visitas, clics y calificaciones</span></button>
+   <button class="big" data-go="orders" data-search="pedidos recibos clientes optimizacion overclock discord verificar codigo"><div class="ico">🧾</div><b>Pedidos</b><span>Recibos manuales y verificación</span></button>
    <a class="big" href="/" target="_blank" rel="noopener" style="text-decoration:none" data-search="ver mi web pagina sitio exboardgaming"><div class="ico">🌐</div><b>Ver mi web</b><span>exboardgaming.com en otra pestaña</span></a>
   </div>
   <h2>⚡ Enlaces rápidos</h2>
@@ -177,6 +196,62 @@
       <div class="card"><h2>🖱️ Todos los clics</h2><div id="exb-clicks"></div></div>
     </div>
   </div>
+</section>
+
+<section id="exb-orders" hidden>
+ <div class="wrap">
+  <h1>🧾 Pedidos <span>ExBoarD</span></h1>
+  <p class="sub">Recibos manuales persistentes. Sin pagos automáticos todavía: registra el pago recibido, entrega el código y verifica en Discord.</p>
+  <div class="card" id="exb-orders-login" hidden>
+    <p>Primero toca «📝 Textos» y entra con el botón azul <b>Iniciar sesión con GitHub</b> y vuelve aquí. Solo tu GitHub puede ver o cambiar pedidos.</p>
+  </div>
+  <p class="mut" id="exb-orders-msg"></p>
+  <div id="exb-orders-panel" hidden>
+    <div class="kpis" id="exb-orders-kpis"></div>
+    <div class="card">
+      <h2>➕ Crear recibo manual</h2>
+      <form id="exb-order-form" class="form">
+        <label>Producto
+          <select id="ord-product" required>
+            <option value="Optimización" data-amount="75">Optimización — $75 USD</option>
+            <option value="Overclock de mandos" data-amount="15">Overclock de mandos — $15 USD</option>
+            <option value="Otro servicio" data-amount="">Otro servicio</option>
+          </select>
+        </label>
+        <label>Monto USD<input id="ord-amount" type="number" min="0" max="10000" step="0.01" value="75" required></label>
+        <label>Método recibido
+          <select id="ord-method"><option>Manual</option><option>PayPal</option><option>Binance</option><option>Discord</option><option>Otro</option></select>
+        </label>
+        <label>Cliente<input id="ord-customer" maxlength="80" placeholder="Nombre o usuario" required></label>
+        <label>Contacto / ticket<input id="ord-contact" maxlength="120" placeholder="Discord, ticket o correo"></label>
+        <label>Nota<textarea id="ord-note" maxlength="300" placeholder="Detalle interno opcional"></textarea></label>
+        <div style="display:flex;align-items:end"><button class="btn" type="submit">🧾 Generar recibo</button></div>
+      </form>
+      <div id="exb-receipt-box" hidden style="margin-top:16px">
+        <h2>Recibo para entregar</h2>
+        <div class="receipt" id="exb-receipt"></div>
+        <div class="toolbar"><button class="btn" id="exb-copy-receipt" type="button">📋 Copiar recibo</button><button class="btn ghost" id="exb-print-receipt" type="button">🖨️ Imprimir</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🔎 Verificar código</h2>
+      <div class="toolbar">
+        <input id="ord-verify-code" placeholder="EXB-XXXX-XXXX" style="flex:1;min-width:190px;text-transform:uppercase">
+        <button class="btn" id="ord-verify" type="button">Verificar</button>
+      </div>
+      <p class="mut" id="ord-verify-result"></p>
+    </div>
+    <div class="card">
+      <div class="toolbar">
+        <h2 style="margin:0">Pedidos registrados</h2><span class="sp"></span>
+        <input id="ord-search" type="search" placeholder="Buscar código, cliente, producto…" style="min-width:220px">
+        <select id="ord-filter"><option value="">Todos</option><option value="pendiente">Pendientes</option><option value="usado">Usados</option><option value="cancelado">Cancelados</option></select>
+        <button class="btn ghost" id="ord-refresh" type="button">↻ Actualizar</button>
+      </div>
+      <div id="exb-orders-list"></div>
+    </div>
+  </div>
+ </div>
 </section>
 <script src="https://unpkg.com/@sveltia/cms@5.7.4/dist/sveltia-cms.js"></script>
 <script>
@@ -305,6 +380,88 @@
       $('exb-msg').textContent='No se pudo verificar tu acceso admin. Toca primero «📝 Textos» y entra con GitHub y vuelve aquí.';
     }
   }
+
+  // ---- Pedidos / recibos manuales ----
+  let orders=[], lastReceipt='';
+  const statusLabel={pendiente:'Pendiente',usado:'Usado',cancelado:'Cancelado'};
+  const money=n=>'$'+Number(n||0).toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2})+' USD';
+  const orderDate=v=>v?new Date(v).toLocaleString('es',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+  async function ordersApi(method,body){
+    token=token||findToken();
+    if(!token)throw new Error('sin-token');
+    const r=await fetch('/api/orders',{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:body?JSON.stringify(body):undefined});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d.error||r.status);
+    return d;
+  }
+  function receiptText(o){
+    return '🧾 RECIBO ExBoarD\nCódigo: '+o.code+'\nProducto: '+o.product+'\nMonto: '+money(o.amount)+'\nCliente: '+o.customer+'\nFecha: '+orderDate(o.createdAt)+'\nEstado: '+statusLabel[o.status]+'\n\nAbre tu ticket en Discord y pega este código para verificar tu servicio.';
+  }
+  function renderOrders(){
+    const q=$('ord-search').value.trim().toLowerCase(), f=$('ord-filter').value;
+    const counts={pendiente:0,usado:0,cancelado:0}; let total=0;
+    orders.forEach(o=>{counts[o.status]=(counts[o.status]||0)+1;if(o.status!=='cancelado')total+=Number(o.amount||0);});
+    $('exb-orders-kpis').innerHTML=[['🧾 Pedidos',orders.length],['⏳ Pendientes',counts.pendiente],['✅ Usados',counts.usado],['💵 Total registrado',money(total)]]
+      .map(([l,v])=>'<div class="kpi"><div class="num">'+esc(v)+'</div><div class="lbl">'+l+'</div></div>').join('');
+    const rows=orders.filter(o=>(!f||o.status===f)&&(!q||[o.code,o.customer,o.product,o.contact,o.method].join(' ').toLowerCase().includes(q)));
+    $('exb-orders-list').innerHTML=rows.length?rows.map(o=>
+      '<article class="order" id="order-'+esc(o.code)+'"><div class="order-head"><span class="code">'+esc(o.code)+'</span><span class="badge '+esc(o.status)+'">'+esc(statusLabel[o.status]||o.status)+'</span></div>'+
+      '<div class="meta"><span>Producto<br><b>'+esc(o.product)+'</b></span><span>Monto<br><b>'+esc(money(o.amount))+'</b></span><span>Cliente<br><b>'+esc(o.customer)+'</b></span><span>Método<br><b>'+esc(o.method)+'</b></span><span>Contacto / ticket<br><b>'+esc(o.contact||'—')+'</b></span><span>Creado<br><b>'+esc(orderDate(o.createdAt))+'</b></span>'+(o.usedAt?'<span>Usado<br><b>'+esc(orderDate(o.usedAt))+'</b></span>':'')+(o.note?'<span>Nota<br><b>'+esc(o.note)+'</b></span>':'')+'</div>'+
+      '<div class="actions"><button class="btn ghost" data-order-copy="'+esc(o.code)+'" type="button">📋 Copiar recibo</button>'+
+      (o.status==='pendiente'?'<button class="btn" data-order-action="used" data-code="'+esc(o.code)+'" type="button">✅ Marcar usado</button><button class="btn ghost" data-order-action="cancel" data-code="'+esc(o.code)+'" type="button">Cancelar</button>':'')+
+      (o.status!=='pendiente'?'<button class="btn" data-order-action="reactivate" data-code="'+esc(o.code)+'" type="button">↩️ Reactivar</button>':'')+
+      '</div></article>').join(''):'<p class="empty">No hay pedidos con ese filtro todavía.</p>';
+    document.querySelectorAll('[data-order-copy]').forEach(b=>b.onclick=async()=>{
+      const o=orders.find(x=>x.code===b.dataset.orderCopy); if(!o)return;
+      await navigator.clipboard.writeText(receiptText(o)); $('exb-orders-msg').textContent='Recibo '+o.code+' copiado.';
+    });
+    document.querySelectorAll('[data-order-action]').forEach(b=>b.onclick=async()=>{
+      const labels={used:'marcar usado',cancel:'cancelar',reactivate:'reactivar'};
+      if(!confirm('¿Seguro que quieres '+labels[b.dataset.orderAction]+' el recibo '+b.dataset.code+'?'))return;
+      b.disabled=true;
+      try{const d=await ordersApi('POST',{action:b.dataset.orderAction,code:b.dataset.code});
+        orders=orders.map(o=>o.code===d.order.code?d.order:o); renderOrders();
+        $('exb-orders-msg').textContent='Recibo '+d.order.code+': '+statusLabel[d.order.status]+'.';
+      }catch(e){alert('No se pudo actualizar el pedido. Revisa tu sesión.');b.disabled=false;}
+    });
+  }
+  async function loadOrders(){
+    token=token||findToken();
+    if(!token){$('exb-orders-login').hidden=false;$('exb-orders-panel').hidden=true;return;}
+    $('exb-orders-msg').textContent='Cargando pedidos…';
+    try{const d=await ordersApi('GET');orders=d.orders||[];
+      $('exb-orders-login').hidden=true;$('exb-orders-panel').hidden=false;$('exb-orders-msg').textContent='';
+      renderOrders();
+    }catch(e){$('exb-orders-login').hidden=false;$('exb-orders-panel').hidden=true;
+      $('exb-orders-msg').textContent='No se pudo verificar tu acceso admin. Entra con GitHub desde Textos y vuelve aquí.';}
+  }
+  $('ord-product').onchange=e=>{const a=e.target.selectedOptions[0].dataset.amount;if(a)$('ord-amount').value=a;};
+  $('exb-order-form').onsubmit=async e=>{
+    e.preventDefault();
+    const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
+    try{const d=await ordersApi('POST',{action:'create',product:$('ord-product').value,amount:Number($('ord-amount').value),method:$('ord-method').value,customer:$('ord-customer').value.trim(),contact:$('ord-contact').value.trim(),note:$('ord-note').value.trim()});
+      orders.unshift(d.order);lastReceipt=receiptText(d.order);
+      $('exb-receipt').textContent=lastReceipt;$('exb-receipt-box').hidden=false;
+      $('exb-orders-msg').textContent='Recibo creado: '+d.order.code;
+      e.target.reset();$('ord-amount').value='75';renderOrders();
+      $('exb-receipt-box').scrollIntoView({behavior:'smooth',block:'center'});
+    }catch(err){alert('No se pudo crear el recibo. Revisa los datos y tu sesión.');}
+    btn.disabled=false;
+  };
+  $('exb-copy-receipt').onclick=async()=>{if(lastReceipt){await navigator.clipboard.writeText(lastReceipt);$('exb-orders-msg').textContent='Recibo copiado.';}};
+  $('exb-print-receipt').onclick=()=>window.print();
+  $('ord-search').addEventListener('input',renderOrders);
+  $('ord-filter').onchange=renderOrders;
+  $('ord-refresh').onclick=loadOrders;
+  $('ord-verify').onclick=async()=>{
+    const code=$('ord-verify-code').value.trim().toUpperCase();
+    if(!code)return;
+    try{const d=await ordersApi('POST',{action:'verify',code});const o=d.order;
+      $('ord-verify-result').innerHTML='✅ <b>'+esc(o.code)+'</b> · '+esc(o.product)+' · '+esc(money(o.amount))+' · Cliente: '+esc(o.customer)+' · Estado: <b>'+esc(statusLabel[o.status])+'</b>';
+      const el=$('order-'+o.code);if(el){el.classList.add('highlight');el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>el.classList.remove('highlight'),3500);}
+    }catch(e){$('ord-verify-result').textContent='❌ Código no encontrado o sin acceso admin.';}
+  };
+
   // Navegación: SOLO mostrar/ocultar la capa de estadísticas.
   // Nunca tocar location.hash: Sveltia CMS lo usa para sus rutas y pisarlo rompía el editor.
   let currentView='home';
@@ -334,11 +491,14 @@
     currentView=view;
     $('exb-home').hidden=view!=='home';
     $('exb-stats').hidden=view!=='stats';
+    $('exb-orders').hidden=view!=='orders';
     $('tab-home').classList.toggle('active',view==='home');
     $('tab-stats').classList.toggle('active',view==='stats');
+    $('tab-orders').classList.toggle('active',view==='orders');
     document.body.style.overflow=view==='edit'?'':'hidden';
     updateChrome();
     if(view==='stats')load();
+    if(view==='orders')loadOrders();
   }
   function unsavedChanges(){
     const inEntry=/#\/collections\/[^/]+\/(entries\/|new(?:\/|$))/.test(location.hash);
@@ -382,10 +542,12 @@
   };
   $('tab-home').onclick=()=>show('home');
   $('tab-stats').onclick=()=>show('stats');
+  $('tab-orders').onclick=()=>show('orders');
   document.querySelectorAll('#exb-help .navbtn').forEach(b=>b.onclick=()=>goSection(b.dataset.section));
   document.querySelectorAll('#exb-cards [data-go]').forEach(c=>c.onclick=()=>{
     const g=c.dataset.go;
     if(g==='stats')show('stats');
+    else if(g==='orders')show('orders');
     else if(g==='textos')goSection('textos');
     else if(g==='descargas')goSection('descargas');
     else if(g==='tienda')goSection('tienda');
@@ -470,7 +632,8 @@
   },1000);
   setInterval(updateChrome,500); updateChrome();
   const params=new URLSearchParams(location.search);
-  if(params.get('tab')==='estadisticas'&&findToken())show('stats');
+  if(params.get('tab')==='pedidos'&&findToken())show('orders');
+  else if(params.get('tab')==='estadisticas'&&findToken())show('stats');
   else if(params.has('login')||!findToken()||location.hash.startsWith('#/'))show('edit');
   else show('home');
 })();
