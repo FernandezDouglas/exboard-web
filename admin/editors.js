@@ -122,8 +122,14 @@
       const title=section[0],names=section[1];
       const normal=names.map(n=>byName[n]).filter(f=>f&&f[2]!=='taglist');
       const lists=names.map(n=>byName[n]).filter(f=>f&&f[2]==='taglist');
+      const bioCards=[1,2,3,4].map(n=>['bio_card'+n+'_kicker','bio_card'+n+'_title','bio_card'+n+'_text']);
+      const bioNames=new Set(bioCards.flat());
+      const intro=normal.filter(f=>!bioNames.has(f[0]));
+      const hasBioCards=normal.some(f=>bioNames.has(f[0]));
+      const fieldsHtml=intro.map(f=>fieldHtml(f,getVal(data,f[0]))).join('')+
+        (hasBioCards?bioCards.map((card,i)=>'<div class="bio-card-row" aria-label="Tarjeta '+(i+1)+' de Bio">'+card.map(n=>byName[n]).filter(Boolean).map(f=>fieldHtml(f,getVal(data,f[0]))).join('')+'</div>').join(''):'');
       return '<section class="card editor-section"><h2 class="editor-section-title">'+esc(title)+'</h2>'+
-        (normal.length?'<form class="form editor-form" data-item="0">'+normal.map(f=>fieldHtml(f,getVal(data,f[0]))).join('')+'</form>':'')+
+        (normal.length?'<form class="form editor-form" data-item="0">'+fieldsHtml+'</form>':'')+
         lists.map(f=>tagListHtml(f,true)).join('')+'</section>';
     }).join('');
   }

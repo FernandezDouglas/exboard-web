@@ -226,3 +226,10 @@ body.locked #exb-bar,body.locked #exb-help,body.locked #exb-home,body.locked #ex
 
 /* Textos organizado por secciones (2026-12-15) */
 #exb-editor .editor-section-title{margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:22px}
+
+
+/* Tarjetas Bio: una fila por tarjeta en PC, apiladas en móvil (2026-12-15) */
+#exb-editor .bio-card-row{grid-column:1/-1;display:grid;grid-template-columns:minmax(180px,.8fr) minmax(220px,1fr) minmax(320px,1.6fr);gap:14px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(10,17,40,.45)}
+#exb-editor .bio-card-row label{min-width:0}
+#exb-editor .bio-card-row textarea{min-height:92px}
+@media(max-width:900px){#exb-editor .bio-card-row{grid-template-columns:1fr}}
