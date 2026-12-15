@@ -24,6 +24,12 @@
       "badge": "Recomendado por ExBoarD",
       "note": "Enlace de afiliado: si compras desde aquí, ExBoarD puede recibir una comisión sin costo extra para ti.",
       "confirm_title": "¿Comprar en Razer?"
+    },
+    {
+      "name": "prueba de producto",
+      "description": "solo prueba",
+      "price": "100",
+      "confirm_title": "es prueba na ma"
     }
   ]
 }
