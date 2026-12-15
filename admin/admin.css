@@ -195,3 +195,14 @@ body.locked #exb-bar,body.locked #exb-help,body.locked #exb-home,body.locked #ex
 #exb-editor-toast.warning{border-color:#FFC53D;background:#332400}
 #exb-editor-toast.saving{border-color:#00E5FF;background:#062A38}
 @media(max-width:760px){#exb-editor-toast{bottom:92px;font-size:15px}}
+
+
+/* Marca editable (2026-12-15) */
+#exb-editor .color-row{display:flex;align-items:center;gap:10px}
+#exb-editor input[type=color]{width:72px;height:48px;padding:4px;cursor:pointer}
+#exb-editor .color-row code{color:var(--txt);font-weight:800}
+#exb-editor .brand-preview{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-color:var(--cyan)}
+#exb-editor .brand-preview img{width:64px;height:64px;object-fit:contain}
+#exb-editor .brand-preview b{display:block;font-size:26px;color:#fff}
+#exb-editor .brand-preview span{display:block;color:var(--mut)}
+#exb-editor .brand-preview .btn{margin-left:auto}

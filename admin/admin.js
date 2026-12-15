@@ -63,7 +63,7 @@
     $('exb-back').hidden=!showBack;
     $('exb-crumb').hidden=!showBack;
     if(showBack){
-      const names={textos:'📝 Textos',descargas:'⬇️ Descargas',tienda:'🛒 Tienda'};
+      const names={marca:'🎨 Marca',textos:'📝 Textos',descargas:'⬇️ Descargas',tienda:'🛒 Tienda'};
       $('exb-crumb').textContent='📍 '+(names[currentSection]||currentSection);
       $('exb-back').textContent='⬅️ Atrás a Inicio';
     }
@@ -106,6 +106,7 @@
     const g=c.dataset.go;
     if(g==='stats')show('stats');
     else if(g==='orders')show('orders');
+    else if(g==='marca')goSection('marca');
     else if(g==='textos')goSection('textos');
     else if(g==='descargas')goSection('descargas');
     else if(g==='tienda')goSection('tienda');
@@ -197,12 +198,12 @@
       // El hash #/collections/... es residual de la versión anterior, no una
       // ruta elegida: se limpia para que el panel abra en Inicio. Los enlaces
       // directos intencionales usan ?tab= (pedidos, estadisticas, textos,
-      // descargas, tienda) y se siguen respetando.
+      // descargas, tienda, marca) y se siguen respetando.
       if(/^#\/collections\//.test(location.hash))
         history.replaceState(null,'',location.pathname+location.search);
       if(tab==='pedidos')show('orders');
       else if(tab==='estadisticas')show('stats');
-      else if(tab==='textos'||tab==='descargas'||tab==='tienda')goSection(tab);
+      else if(tab==='marca'||tab==='textos'||tab==='descargas'||tab==='tienda')goSection(tab);
       else show('home');
     }catch(e){
       // Token vencido (8 h): renovarlo una vez con el refresh token guardado.

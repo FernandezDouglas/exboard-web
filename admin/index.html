@@ -6,7 +6,7 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
-<link rel="stylesheet" href="/admin/admin.css?v=20261215f"/>
+<link rel="stylesheet" href="/admin/admin.css?v=20261215g"/>
 </head>
 <body class="locked">
 <nav id="exb-bar" hidden>
@@ -15,6 +15,7 @@
   <div id="exb-nav-links">
     <button id="tab-home" class="active" type="button">🏠 Inicio</button>
     <button id="tab-stats" type="button">📊 Estadísticas</button>
+    <button class="navbtn" data-section="marca" type="button">🎨 Marca</button>
     <button class="navbtn" data-section="textos" type="button">📝 Textos</button>
     <button class="navbtn" data-section="descargas" type="button">⬇️ Descargas</button>
     <button class="navbtn" data-section="tienda" type="button">🛒 Tienda</button>
@@ -36,8 +37,9 @@
     <div id="exb-live-status">Revisando estado…</div></div>
     <button id="exb-live-btn" type="button">Estoy en vivo en TikTok</button>
   </div>
-  <input id="exb-search" type="search" placeholder="🔎 Buscar: textos, tienda, estadísticas, discord, correo…" aria-label="Buscar en el panel">
+  <input id="exb-search" type="search" placeholder="🔎 Buscar: marca, textos, tienda, estadísticas, discord, correo…" aria-label="Buscar en el panel">
   <div class="grid" id="exb-cards">
+   <button class="big" data-go="marca" data-search="marca nombre gamer titulo logo colores plantilla redes"><div class="ico">🎨</div><b>Marca</b><span>Nombre, logo, colores y redes</span></button>
    <button class="big" data-go="textos" data-search="textos portada bio redes editar palabras"><div class="ico">📝</div><b>Textos</b><span>Portada, Bio y frases de tu web</span></button>
    <button class="big" data-go="descargas" data-search="descargas programas app opti pollrate exe"><div class="ico">⬇️</div><b>Descargas</b><span>Tus programas gratis</span></button>
    <button class="big" data-go="tienda" data-search="tienda productos precio optimizacion vender whatsapp"><div class="ico">🛒</div><b>Tienda</b><span>Productos y precios</span></button>
@@ -149,9 +151,9 @@
  </div>
 </section>
 <section id="exb-editor" hidden><div class="wrap"><h1 id="exb-editor-title"></h1><p class="sub" id="exb-editor-sub"></p><p class="mut" id="exb-editor-msg"></p><div id="exb-editor-body"></div><div class="toolbar editor-actions"><button class="btn" id="exb-editor-save" type="button">💾 Guardar / Publicar</button><button class="btn ghost" id="exb-editor-reload" type="button">↻ Recargar datos</button></div></div></section>
-<script src="/admin/admin.js?v=20261215f"></script>
-<script src="/admin/editors.js?v=20261215f"></script>
-<script src="/admin/stats.js?v=20261215f"></script>
-<script src="/admin/orders.js?v=20261215f"></script>
+<script src="/admin/admin.js?v=20261215g"></script>
+<script src="/admin/editors.js?v=20261215g"></script>
+<script src="/admin/stats.js?v=20261215g"></script>
+<script src="/admin/orders.js?v=20261215g"></script>
 </body>
 </html>
