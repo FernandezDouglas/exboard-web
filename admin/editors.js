@@ -20,7 +20,7 @@
       ['socials.twitch','Twitch','text','Enlace https completo.'],
       ['socials.kick','Kick','text','Enlace https completo.'],
       ['socials.discord','Discord','text','Invitación https completa.']]},
-    textos:{title:'📝 Textos de la página',sub:'Organizado por secciones: Portada, Etiquetas, Sobre, Redes, Descargas y Tienda. Cambia, guarda y en 1–2 minutos se ve en tu web.',path:'data/content.json',kind:'object',sections:[['🏠 Portada',['hero_tagline']],['🏷️ Etiquetas',['hero_tags']],['👤 Sobre',['bio_title_prefix','bio_sub','bio_long','bio_phrase','bio_card1_kicker','bio_card1_title','bio_card1_text','bio_card2_kicker','bio_card2_title','bio_card2_text','bio_card3_kicker','bio_card3_title','bio_card3_text','bio_card4_kicker','bio_card4_title','bio_card4_text']],['🔗 Redes',['redes_sub']],['⬇️ Descargas',['descargas_sub']],['🛒 Tienda',['tienda_sub']]],fields:[
+    textos:{title:'📝 Textos de la página',sub:'Organizado por secciones: Portada, Etiquetas, Sobre y Redes. Cambia, guarda y en 1–2 minutos se ve en tu web.',path:'data/content.json',kind:'object',sections:[['🏠 Portada',['hero_tagline']],['🏷️ Etiquetas',['hero_tags']],['👤 Sobre',['bio_title_prefix','bio_sub','bio_long','bio_phrase','bio_card1_kicker','bio_card1_title','bio_card1_text','bio_card2_kicker','bio_card2_title','bio_card2_text','bio_card3_kicker','bio_card3_title','bio_card3_text','bio_card4_kicker','bio_card4_title','bio_card4_text']],['🔗 Redes',['redes_sub']]],fields:[
       ['hero_tagline','Frase de la portada','textarea','La frase grande bajo tu nombre al entrar a la web.'],
       ['hero_tags','Etiquetas bajo el título','taglist','Streamer, Gamer, Warzone Pro-Player… Agrega, elimina o reordena con ↑ ↓. Máximo 8.'],
       ['bio_title_prefix','Título de Sobre (antes del nombre)','text','Ejemplo: Sobre. El nombre del gamer se cambia en Marca.'],
@@ -39,9 +39,7 @@
       ['bio_card4_kicker','Tarjeta 4 de Bio · etiqueta','text','La palabra pequeña arriba de la tarjeta.'],
       ['bio_card4_title','Tarjeta 4 de Bio · título','text','Título visible de la tarjeta.'],
       ['bio_card4_text','Tarjeta 4 de Bio · texto','textarea','Texto visible de la tarjeta.'],
-      ['redes_sub','Texto corto de Redes','textarea','La línea bajo «Mis redes».'],
-      ['descargas_sub','Texto corto de Descargas','textarea','La línea bajo «Descargas».'],
-      ['tienda_sub','Texto corto de Tienda','textarea','La línea bajo «Tienda».']]},
+      ['redes_sub','Texto corto de Redes','textarea','La línea bajo «Mis redes».']]},
     noticias:{title:'📰 Noticias y últimos videos',sub:'Título de la sección y tarjetas de video. Agrega, elimina o reordena con ↑ ↓; guarda y en 1–2 minutos se ve en tu web.',path:'data/news.json',kind:'news',singular:'Video',headerFields:[
       ['title','Título de la sección','text','Ejemplo: Noticias y últimos videos'],
       ['updated','Texto de actualización','text','Ejemplo: Actualizado el 15 de diciembre de 2026'],
@@ -53,18 +51,19 @@
       ['date','Fecha / hora (opcional)','text','Ejemplo: 15 dic, 7:00 PM'],
       ['meta','Dato corto (opcional)','text','Ejemplo: Debate abierto o 1.000 vistas'],
       ['text','Texto de la tarjeta','textarea','Descripción corta del video.'],
+      ['tags','Etiquetas','text','Separadas por comas. Ejemplo: Meta, Warzone, Debate. Máximo 8.'],
       ['facebook','Enlace Facebook (opcional)','text','Enlace https completo al video.'],
       ['tiktok','Enlace TikTok (opcional)','text','Enlace https completo al video.'],
       ['youtube','Enlace YouTube (opcional)','text','Enlace https completo al video.'],
       ['instagram','Enlace Instagram (opcional)','text','Enlace https completo al video.']]},
-    descargas:{title:'⬇️ Descargas',sub:'Tus programas gratis para la comunidad, con confirmación antes de descargar.',path:'data/downloads.json',kind:'items',singular:'Programa',fields:[
+    descargas:{title:'⬇️ Descargas',sub:'Título, texto, visibilidad y programas gratis para la comunidad.',path:'data/downloads.json',kind:'items',singular:'Programa',headerTitle:'⬇️ Encabezado y visibilidad',headerFields:[['enabled','Sección en la web','toggle','Activa u oculta Descargas y su enlace del menú.'],['title','Título de la sección','text','Ejemplo: Descargas para la comunidad'],['subtitle','Texto bajo el título','textarea','La línea que explica la sección.'],['empty_title','Título si no hay programas','text','Ejemplo: Pronto'],['empty_text','Texto si no hay programas','textarea','Mensaje cuando la lista está vacía.']],fields:[
       ['name','Nombre del programa','text','Ejemplo: Opti PollRate'],
       ['description','¿Para qué sirve?','textarea','Explícalo simple, como a tu comunidad.'],
       ['version','Versión','text','Ejemplo: v3.1.0'],
       ['size','Tamaño del archivo','text','Ejemplo: 13.2 MB'],
       ['file','Archivo para descargar','upload','Sube .exe/.zip (máx. 25 MB) o deja la ruta actual.','downloads'],
       ['icon','Emoji de la tarjeta','text','Un solo emoji, ejemplo: 🎮']]},
-    tienda:{title:'🛒 Tienda',sub:'Productos con foto, precio y botón para pedir por Discord o comprar.',path:'data/products.json',kind:'items',singular:'Producto',fields:[
+    tienda:{title:'🛒 Tienda',sub:'Título, texto, visibilidad y productos con foto y precio.',path:'data/products.json',kind:'items',singular:'Producto',headerTitle:'🛒 Encabezado y visibilidad',headerFields:[['enabled','Sección en la web','toggle','Activa u oculta Tienda y su enlace del menú.'],['title','Título de la sección','text','Ejemplo: Tienda ExBoarD'],['subtitle','Texto bajo el título','textarea','La línea que explica la sección.'],['empty_title','Título si no hay productos','text','Ejemplo: Pronto'],['empty_text','Texto si no hay productos','textarea','Mensaje cuando la lista está vacía.']],fields:[
       ['name','Nombre del producto','text','Ejemplo: Optimización Pro'],
       ['description','¿Qué incluye?','textarea','Qué recibe el cliente, en líneas cortas.'],
       ['price','Precio','text','Ejemplo: $75 USD'],
@@ -96,6 +95,8 @@
   }
   function fieldHtml(f,val){
     const [name,label,type,hint]=f;
+    if(Array.isArray(val))val=val.join(', ');
+    if(type==='toggle')return '<label>'+esc(label)+'<button class="section-toggle'+(val===false?' off':'')+'" type="button" data-header-toggle="'+name+'" aria-pressed="'+(val!==false)+'">'+(val===false?'🚫 Oculta en la web — tocar para activar':'✅ Activa en la web — tocar para ocultar')+'</button>'+(hint?'<small>'+esc(hint)+'</small>':'')+'</label>';
     let input;
     if(type==='textarea')input='<textarea data-field="'+name+'" rows="4">'+esc(val||'')+'</textarea>';
     else if(type==='select')input='<select data-field="'+name+'">'+(f[5]||[]).map(o=>'<option value="'+esc(o[0])+'"'+(o[0]===val?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select>';
@@ -158,7 +159,7 @@
         sch.fields.filter(f=>f[2]==='taglist').map(f=>tagListHtml(f)).join(''))+brandPreviewHtml();
     }else{
       const items=data.items||[];
-      const headerHtml=sch.kind==='news'?'<section class="card editor-section"><h2 class="editor-section-title">📰 Encabezado de la sección</h2><form class="form editor-form" data-item="header">'+sch.headerFields.map(f=>fieldHtml(f,data[f[0]])).join('')+'</form></section>':'';
+      const headerHtml=sch.headerFields?'<section class="card editor-section"><h2 class="editor-section-title">'+esc(sch.headerTitle||'Encabezado de la sección')+'</h2><form class="form editor-form" data-item="header">'+sch.headerFields.map(f=>fieldHtml(f,data[f[0]])).join('')+'</form></section>':'';
       $('exb-editor-body').innerHTML=headerHtml+items.map((it,i)=>
         '<div class="card editor-item"><div class="toolbar"><h2 style="margin:0">'+esc(it.icon||'')+' '+esc(it.name||it.title||sch.singular+' '+(i+1))+'</h2><span class="sp"></span>'+
         '<button class="btn ghost" type="button" data-move="-1" data-i="'+i+'">↑</button><button class="btn ghost" type="button" data-move="1" data-i="'+i+'">↓</button>'+
@@ -202,6 +203,7 @@
       dirty=true;render();msg('⚠️ Orden cambiado. Pulsa Guardar / Publicar para aplicarlo.','warning');
     });
     updateBrandPreview();
+    document.querySelectorAll('#exb-editor-body [data-header-toggle]').forEach(b=>b.onclick=()=>{collect();const k=b.dataset.headerToggle;data[k]=data[k]===false;dirty=true;render();msg(data[k]?'⚠️ Sección activada en pantalla. Pulsa Guardar / Publicar para mostrarla en la web.':'⚠️ Sección oculta en pantalla. Pulsa Guardar / Publicar para ocultarla en la web.','warning');});
     document.querySelectorAll('#exb-editor-body [data-upload]').forEach(el=>el.addEventListener('change',()=>upload(el)));
   }
   function collect(){
@@ -210,6 +212,7 @@
       const target=(sch.kind==='object'||form.dataset.item==='header')?data:data.items[+form.dataset.item];
       form.querySelectorAll('[data-field]').forEach(el=>setVal(target,el.dataset.field,el.value.trim()));
     });
+    if(current==='noticias')(data.items||[]).forEach(it=>{if(typeof it.tags==='string')it.tags=it.tags.split(',').map(t=>t.trim()).filter(Boolean).slice(0,8);});
     sch.fields.filter(f=>f[2]==='taglist').forEach(f=>{
       data[f[0]]=Array.from(document.querySelectorAll('[data-tag-list="'+f[0]+'"]'))
         .sort((a,b)=>+a.dataset.tagIndex-+b.dataset.tagIndex)
@@ -253,8 +256,10 @@
       if((data.items||[]).length>24){msg('❌ No se guardó: máximo 24 tarjetas de video.','error');return;}
       if((data.items||[]).some(it=>!it.title)){msg('❌ No se guardó: cada tarjeta necesita título.','error');return;}
       if((data.items||[]).some(it=>['facebook','tiktok','youtube','instagram'].some(k=>badUrl(it[k])))){msg('❌ No se guardó: los enlaces de video deben empezar con https://','error');return;}
+      if((data.items||[]).some(it=>Array.isArray(it.tags)&&(it.tags.length>8||it.tags.some(t=>!t||t.length>30)))){msg('❌ No se guardó: usa máximo 8 etiquetas de hasta 30 caracteres por tarjeta.','error');return;}
       if((data.items||[]).some(it=>it.image&&!/^(https:\/\/|\/(?!\/))/.test(it.image))){msg('❌ No se guardó: la miniatura debe ser ruta /assets/... o enlace https.','error');return;}
     }
+    if((current==='descargas'||current==='tienda')&&!data.title){msg('❌ No se guardó: la sección necesita título.','error');return;}
     if(current==='textos'){
       const tags=Array.isArray(data.hero_tags)?data.hero_tags:[];
       if(tags.length>8||tags.some(tag=>!tag||tag.length>40)){msg('❌ No se guardó: usa máximo 8 etiquetas de hasta 40 caracteres.','error');return;}

@@ -13,7 +13,12 @@
       "gradient": "linear-gradient(120deg, #7c4dff, #00e5ff)",
       "facebook": "https://facebook.com/reel/1941313824305237/",
       "tiktok": "https://www.tiktok.com/@exboard_/video/7716602839987981582",
-      "youtube": "https://youtube.com/shorts/mjrKL0cORPs"
+      "youtube": "https://youtube.com/shorts/mjrKL0cORPs",
+      "tags": [
+        "Debate",
+        "PC",
+        "PS5"
+      ]
     },
     {
       "title": "¿Cómo ver Warzone así de colorido?",
@@ -25,7 +30,12 @@
       "gradient": "linear-gradient(120deg, #00e5ff, #7c4dff)",
       "facebook": "https://facebook.com/reel/1018016544712238/",
       "tiktok": "https://www.tiktok.com/@exboard_/video/7717691682522762509",
-      "youtube": "https://youtube.com/shorts/qHinSmNCPp4"
+      "youtube": "https://youtube.com/shorts/qHinSmNCPp4",
+      "tags": [
+        "Tip",
+        "Gráficos",
+        "Warzone"
+      ]
     },
     {
       "title": "¿La PPSh-41 le quitó el trono a la CSG-35?",
@@ -35,7 +45,12 @@
       "facebook": "https://www.facebook.com/profile.php?id=61577159882038",
       "tiktok": "https://www.tiktok.com/@exboard_",
       "youtube": "https://www.youtube.com/@ExBoarD",
-      "instagram": "https://www.instagram.com/exboard_"
+      "instagram": "https://www.instagram.com/exboard_",
+      "tags": [
+        "Meta",
+        "PPSh-41",
+        "CSG-35"
+      ]
     },
     {
       "title": "Axion y CSG-35 en acción",
@@ -47,7 +62,12 @@
       "facebook": "https://www.facebook.com/profile.php?id=61577159882038",
       "tiktok": "https://www.tiktok.com/@exboard_",
       "youtube": "https://www.youtube.com/@ExBoarD",
-      "instagram": "https://www.instagram.com/exboard_"
+      "instagram": "https://www.instagram.com/exboard_",
+      "tags": [
+        "Meta",
+        "Axion",
+        "CSG-35"
+      ]
     },
     {
       "title": "El video que explotó en Facebook",
@@ -59,7 +79,12 @@
       "facebook": "https://www.facebook.com/profile.php?id=61577159882038",
       "tiktok": "https://www.tiktok.com/@exboard_",
       "youtube": "https://www.youtube.com/@ExBoarD",
-      "instagram": "https://www.instagram.com/exboard_"
+      "instagram": "https://www.instagram.com/exboard_",
+      "tags": [
+        "Comunidad",
+        "Facebook",
+        "Warzone"
+      ]
     },
     {
       "title": "ISO Nightshade vs CSG-35: mi elección en corta",
@@ -71,7 +96,12 @@
       "facebook": "https://www.facebook.com/profile.php?id=61577159882038",
       "tiktok": "https://www.tiktok.com/@exboard_",
       "youtube": "https://youtube.com/shorts/7puMw9jIc8E",
-      "instagram": "https://www.instagram.com/exboard_"
+      "instagram": "https://www.instagram.com/exboard_",
+      "tags": [
+        "Meta",
+        "ISO Nightshade",
+        "CSG-35"
+      ]
     }
   ]
 }

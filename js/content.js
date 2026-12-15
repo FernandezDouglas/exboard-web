@@ -101,6 +101,12 @@
         if (typeof it.text === "string" && it.text.trim()) {
           var p = document.createElement("p"); p.textContent = it.text.trim(); body.appendChild(p);
         }
+        var tags = Array.isArray(it.tags) ? it.tags.filter(function (t) { return typeof t === "string" && t.trim() && t.trim().length <= 30; }).slice(0, 8) : [];
+        if (tags.length) {
+          var tagRow = document.createElement("div"); tagRow.className = "post-tags";
+          tags.forEach(function (t) { var s = document.createElement("span"); s.textContent = t.trim(); tagRow.appendChild(s); });
+          body.appendChild(tagRow);
+        }
         if (nets.length) {
           var links = document.createElement("div"); links.className = "post-links";
           nets.forEach(function (k) {

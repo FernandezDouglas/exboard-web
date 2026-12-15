@@ -1,4 +1,9 @@
 {
+  "enabled": true,
+  "title": "Descargas para la comunidad",
+  "subtitle": "Programas y archivos hechos por ExBoarD, gratis para la comunidad.",
+  "empty_title": "Pronto",
+  "empty_text": "Programas y archivos hechos por ExBoarD para la comunidad. Estoy preparando las primeras descargas — vuelve pronto.",
   "items": [
     {
       "name": "ExBoarD-PollirateControl",

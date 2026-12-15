@@ -1,4 +1,9 @@
 {
+  "enabled": true,
+  "title": "Tienda ExBoarD",
+  "subtitle": "Productos y servicios de ExBoarD para la comunidad. Pide tu optimización abriendo un ticket en Discord.",
+  "empty_title": "Pronto",
+  "empty_text": "Estoy preparando los primeros productos de la tienda. Vuelve pronto.",
   "items": [
     {
       "name": "Optimización",

@@ -233,3 +233,6 @@ body.locked #exb-bar,body.locked #exb-help,body.locked #exb-home,body.locked #ex
 #exb-editor .bio-card-row label{min-width:0}
 #exb-editor .bio-card-row textarea{min-height:92px}
 @media(max-width:900px){#exb-editor .bio-card-row{grid-template-columns:1fr}}
+
+#exb-editor .section-toggle{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(61,255,122,.14);color:#fff;font-weight:800;cursor:pointer}
+#exb-editor .section-toggle.off{background:rgba(255,42,60,.16)}

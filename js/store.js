@@ -8,6 +8,15 @@
   fetch("data/products.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
+      if (data && data.enabled === false) {
+        var sec = document.getElementById("tienda"); if (sec) sec.hidden = true;
+        document.querySelectorAll('a[href="#tienda"]').forEach(function (a) { a.hidden = true; });
+        return;
+      }
+      document.querySelectorAll("[data-store]").forEach(function (el) {
+        var v = data && data[el.getAttribute("data-store")];
+        if (typeof v === "string" && v.trim()) el.textContent = v.trim();
+      });
       var items = (data && data.items) || [];
       if (!items.length) { showEmpty(); return; }
       if (empty) empty.style.display = "none";

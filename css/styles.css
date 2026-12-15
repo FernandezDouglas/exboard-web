@@ -381,6 +381,8 @@ h2 .grad-text {
 .post-meta .views { color: var(--green); font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 0.85rem; }
 .post h3 { margin: 0; font-size: 1.22rem; font-weight: 700; line-height: 1.25; }
 .post p { margin: 0; color: var(--muted); font-weight: 500; }
+.post-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.post-tags span { border:1px solid rgba(61,255,122,.45); color:var(--green); border-radius:999px; padding:2px 9px; font-size:.82rem; font-weight:700; }
 .post-links { margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
 .post-links a {
   display: inline-flex; align-items: center; gap: 6px;
