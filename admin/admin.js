@@ -13,82 +13,59 @@
   window.ExbAdmin={$,esc,fmt,findToken};
   // Navegación: SOLO mostrar/ocultar la capa de estadísticas.
   // Nunca tocar location.hash: Sveltia CMS lo usa para sus rutas y pisarlo rompía el editor.
-  let currentView='home';
+  let currentView='home', currentSection='', authed=false, validating=false, lastToken='';
   function updateChrome(){
-    const hasToken=!!findToken();
+    const hasToken=authed;
+    $('exb-gate').hidden=authed;
+    $('exb-bar').hidden=!authed;
+    $('exb-help').hidden=!authed;
+    document.body.classList.toggle('locked',!authed);
+    if(!authed){$('exb-home').hidden=true;$('exb-stats').hidden=true;$('exb-orders').hidden=true;$('exb-editor').hidden=true;$('exb-save').hidden=true;return;}
     const root=document.querySelector('#nc-root');
-    const loginVisible=!!(root&&[...root.querySelectorAll('button')].some(b=>b.offsetParent!==null&&/Iniciar sesión con GitHub|Sign in with GitHub/i.test(b.textContent)));
+    const loginVisible=false;
     $('exb-bar').style.display=hasToken?'':'none';
     $('exb-help').style.display=hasToken?'':'none';
     // Guardar solo dentro del editor de una entrada abierta (no en lista de colecciones)
     const inEntry=/#\/collections\/[^/]+\/(entries\/|new(?:\/|$))/.test(location.hash);
-    $('exb-save').hidden=!(currentView==='edit'&&hasToken&&!loginVisible&&inEntry);
+    $('exb-save').hidden=true;
     // Botón Atrás + migas: visible solo editando (lista o entrada), nunca en login/Inicio/Estadísticas
     const m=location.hash.match(/#\/collections\/([^/]+)(\/(entries\/|new(?:\/|$)))?/);
-    const showBack=currentView==='edit'&&hasToken&&!loginVisible&&!!m;
+    const showBack=currentView==='editor'&&hasToken;
     $('exb-back').hidden=!showBack;
     $('exb-crumb').hidden=!showBack;
     if(showBack){
       const names={textos:'📝 Textos',descargas:'⬇️ Descargas',tienda:'🛒 Tienda'};
-      $('exb-crumb').textContent='📍 '+(names[m[1]]||m[1])+(inEntry?' › editando':' › lista');
-      $('exb-back').textContent=inEntry?'⬅️ Atrás a la lista':'⬅️ Atrás a Inicio';
+      $('exb-crumb').textContent='📍 '+(names[currentSection]||currentSection);
+      $('exb-back').textContent='⬅️ Atrás a Inicio';
     }
     document.querySelectorAll('#exb-bar .navbtn').forEach(b=>
-      b.classList.toggle('active',currentView==='edit'&&!!m&&b.dataset.section===m[1]));
+      b.classList.toggle('active',currentView==='editor'&&b.dataset.section===currentSection));
   }
   function show(view){
+    if(!authed){updateChrome();return;}
     currentView=view;
     $('exb-home').hidden=view!=='home';
     $('exb-stats').hidden=view!=='stats';
     $('exb-orders').hidden=view!=='orders';
+    $('exb-editor').hidden=view!=='editor';
     $('tab-home').classList.toggle('active',view==='home');
     $('tab-stats').classList.toggle('active',view==='stats');
     $('tab-orders').classList.toggle('active',view==='orders');
-    document.body.style.overflow=view==='edit'?'':'hidden';
+    document.body.style.overflow='';
     updateChrome();
     if(view==='stats'&&window.ExbStats)window.ExbStats.load();
     if(view==='orders'&&window.ExbOrders)window.ExbOrders.loadOrders();
   }
-  function unsavedChanges(){
-    const inEntry=/#\/collections\/[^/]+\/(entries\/|new(?:\/|$))/.test(location.hash);
-    if(!inEntry)return false;
-    const lbl=b=>[b.textContent,b.getAttribute('aria-label'),b.title].filter(Boolean).join(' ');
-    const save=[...document.querySelectorAll('#nc-root button')].find(b=>/guardar|publicar|save|publish/i.test(lbl(b))&&!/borrar|delete|eliminar/i.test(lbl(b)));
-    return !!(save&&!save.disabled);
-  }
+  function unsavedChanges(){return !!(window.ExbEditors&&window.ExbEditors.isDirty());}
   function goSection(name){
-    if(currentView==='edit'&&unsavedChanges()&&
-       !confirm('Tienes cambios sin guardar. ¿Cambiar de sección y perderlos? Pulsa Cancelar y guarda primero con 💾 Guardar / Publicar.'))return;
-    show('edit');
-    if(location.hash!=='#/collections/'+name)location.hash='#/collections/'+name;
+    if(currentView==='editor'&&currentSection!==name&&unsavedChanges()&&
+       !confirm('Tienes cambios sin guardar. ¿Cambiar de sección y perderlos? Pulsa Cancelar y guarda primero.'))return;
+    currentSection=name; show('editor');
+    if(window.ExbEditors)window.ExbEditors.open(name);
     updateChrome();
   }
 
-  // Botón fijo Guardar/Publicar: pulsa el botón real de Sveltia (en móvil quedaba tapado/fuera)
-  $('exb-save').onclick=()=>{
-    const label=b=>[b.textContent,b.getAttribute('aria-label'),b.title].filter(Boolean).join(' ');
-    const btns=[...document.querySelectorAll('#nc-root button')];
-    const cands=btns.filter(b=>/guardar|publicar|save|publish/i.test(label(b))&&!/borrar|delete|eliminar/i.test(label(b)));
-    const save=cands.find(b=>!b.disabled)||cands[0];
-    if(save&&!save.disabled){save.click();return;}
-    // En móvil Sveltia puede esconder su botón Guardar: su atajo oficial es Ctrl+S
-    const ev=new KeyboardEvent('keydown',{key:'s',code:'KeyS',ctrlKey:true,bubbles:true,cancelable:true});
-    (document.activeElement||document.body).dispatchEvent(ev);
-    document.dispatchEvent(new KeyboardEvent('keydown',{key:'s',code:'KeyS',ctrlKey:true,bubbles:true,cancelable:true}));
-    if(save&&save.disabled)setTimeout(()=>alert('Si no se guardó: revisa que el cambio esté escrito y pulsa Guardar otra vez.'),600);
-  };
-  $('exb-back').onclick=()=>{
-    const m=location.hash.match(/#\/collections\/([^/]+)(\/(entries\/|new(?:\/|$)))?/);
-    if(!m){show('home');return;}
-    if(m[2]){ // dentro de una entrada: volver a la lista de esa colección
-      // Si el Guardar de Sveltia está activo hay cambios sin guardar: avisar antes de salir
-      if(unsavedChanges()&&!confirm('Tienes cambios sin guardar. ¿Volver a la lista y perderlos? Pulsa Cancelar y guarda primero con 💾 Guardar / Publicar.'))return;
-      location.hash='#/collections/'+m[1];
-    }else{ // en la lista de una colección: volver a Inicio del panel (sin cerrar sesión)
-      show('home');
-    }
-    updateChrome();
-  };
+  $('exb-back').onclick=()=>{ if(unsavedChanges()&&!confirm('Tienes cambios sin guardar. ¿Volver a Inicio y perderlos?'))return; show('home'); };
   const closeMenu=()=>{$('exb-bar').classList.remove('open');$('exb-menu-btn').setAttribute('aria-expanded','false');};
   $('exb-menu-btn').onclick=()=>{const open=$('exb-bar').classList.toggle('open');$('exb-menu-btn').setAttribute('aria-expanded',String(open));};
   document.querySelectorAll('#exb-nav-links button').forEach(b=>b.addEventListener('click',closeMenu));
@@ -133,7 +110,7 @@
   fetch('/api/live').then(r=>r.json()).then(d=>liveStatus(d.tiktok)).catch(()=>{$('exb-live-status').textContent='No se pudo revisar el estado.';});
   $('exb-live-btn').onclick=async()=>{
     const tk=findToken();
-    if(!tk){alert('Primero toca «📝 Textos» y entra con el botón azul Iniciar sesión con GitHub, y vuelve aquí.');show('edit');return;}
+    if(!tk||!authed){alert('Inicia sesión con tu GitHub primero.');return;}
     $('exb-live-btn').disabled=true;
     try{
       const r=await fetch('/api/live',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({on:!liveOn})});
@@ -169,7 +146,7 @@
     document.addEventListener(ev,()=>{ if($('exb-idle').hidden) lastActivity=Date.now(); },{passive:true}));
   $('exb-idle-stay').onclick=resetIdle;
   setInterval(()=>{
-    if(!findToken()){ $('exb-idle').hidden=true; lastActivity=Date.now(); return; }
+    if(!authed){ $('exb-idle').hidden=true; lastActivity=Date.now(); return; }
     const idle=Date.now()-lastActivity;
     if(idle>=IDLE_MS){ logout(); return; }
     if(idle>=IDLE_MS-WARN_MS){
@@ -177,12 +154,31 @@
       $('exb-idle-count').textContent=Math.max(1,Math.ceil((IDLE_MS-idle)/1000));
     } else $('exb-idle').hidden=true;
   },1000);
-  setInterval(updateChrome,500); updateChrome();
-  document.addEventListener('DOMContentLoaded',()=>{
-  const params=new URLSearchParams(location.search);
-  if(params.get('tab')==='pedidos'&&findToken())show('orders');
-  else if(params.get('tab')==='estadisticas'&&findToken())show('stats');
-  else if(params.has('login')||!findToken()||location.hash.startsWith('#/'))show('edit');
-  else show('home');
-  });
+  async function validateSession(){
+    const tk=findToken();
+    if(!tk){authed=false;lastToken='';$('exb-gate-msg').textContent='Inicia sesión para entrar al panel.';$('exb-gate-login').hidden=false;updateChrome();return;}
+    if(validating||tk===lastToken&&authed)return;
+    validating=true;$('exb-gate-msg').textContent='Verificando tu sesión…';$('exb-gate-login').hidden=true;
+    try{
+      const r=await fetch('/api/admin/me',{headers:{Authorization:'Bearer '+tk}});
+      if(!r.ok)throw new Error(r.status);
+      authed=true;lastToken=tk;document.body.classList.remove('login-open');
+      const params=new URLSearchParams(location.search);
+      const hashSection=(location.hash.match(/#\/collections\/(textos|descargas|tienda)/)||[])[1];
+      if(params.get('tab')==='pedidos')show('orders');
+      else if(params.get('tab')==='estadisticas')show('stats');
+      else if(hashSection)goSection(hashSection);
+      else show('home');
+    }catch(e){
+      authed=false;lastToken='';
+      if(e.message==='401'||e.message==='403'){try{Object.keys(localStorage).forEach(k=>{if(/sveltia|decap|netlify/i.test(k))localStorage.removeItem(k);});}catch(_){}}
+      $('exb-gate-msg').textContent='Sesión no válida. Inicia sesión con tu GitHub.';
+      $('exb-gate-login').hidden=false;updateChrome();
+    }
+    validating=false;
+  }
+  $('exb-gate-login').onclick=()=>{document.body.classList.add('login-open');$('exb-gate').hidden=true;};
+  setInterval(()=>{if(!authed)validateSession();updateChrome();},1000);
+  document.addEventListener('DOMContentLoaded',validateSession);
+  validateSession();
 })();

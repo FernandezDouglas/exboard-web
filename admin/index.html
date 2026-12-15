@@ -6,10 +6,10 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
-<link rel="stylesheet" href="/admin/admin.css"/>
+<link rel="stylesheet" href="/admin/admin.css?v=20261215b"/>
 </head>
-<body>
-<nav id="exb-bar">
+<body class="locked">
+<nav id="exb-bar" hidden>
   <span class="brand">Panel <span>ExBoarD</span></span>
   <button id="exb-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
   <div id="exb-nav-links">
@@ -22,10 +22,11 @@
     <button id="tab-logout" type="button">🚪 Cerrar sesión</button>
   </div>
 </nav>
-<div id="exb-help"><button id="exb-back" type="button" hidden>⬅️ Atrás</button><span id="exb-crumb" hidden></span><span>👉 Cambia algo y pulsa <b>Guardar/Publicar</b> · ⏱️ Se ve en tu web en 1–2 minutos</span></div>
+<div id="exb-help" hidden><button id="exb-back" type="button" hidden>⬅️ Atrás</button><span id="exb-crumb" hidden></span><span>👉 Cambia algo y pulsa <b>Guardar/Publicar</b> · ⏱️ Se ve en tu web en 1–2 minutos</span></div>
 
+<section id="exb-gate"><div class="gate-card"><div class="gate-logo">Panel <span>ExBoarD</span></div><h1>Acceso privado</h1><p id="exb-gate-msg">Verificando tu sesión…</p><button id="exb-gate-login" class="btn" type="button" hidden>Iniciar sesión con GitHub</button><p class="mut">Solo la cuenta GitHub autorizada puede entrar. Sin sesión no se muestra el panel.</p></div></section>
 <button id="exb-save" type="button" hidden>💾 Guardar / Publicar</button>
-<section id="exb-home">
+<section id="exb-home" hidden>
  <div class="wrap">
   <h1>Hola, <span>ExBoarD</span> 👋</h1>
   <p class="sub">¿Qué quieres hacer hoy? Toca una tarjeta y listo.</p>
@@ -66,7 +67,7 @@
   <div class="wrap">
     <h1>📊 Estadísticas <span>ExBoarD</span></h1>
     <p class="sub">Rendimiento de exboardgaming.com en tiempo real, sin cookies ni datos personales. Mismo acceso del panel admin.</p>
-    <div class="card" id="exb-login" hidden><p>Primero toca «📝 Textos» y entra con el botón azul <b>Iniciar sesión con GitHub</b> y vuelve aquí. Solo tu GitHub puede ver las estadísticas.</p></div>
+    <div class="card" id="exb-login" hidden><p>Inicia sesión con tu GitHub para ver las estadísticas.</p></div>
     <p class="mut" id="exb-msg"></p>
     <div id="exb-panel" hidden>
       <div class="toolbar">
@@ -97,7 +98,7 @@
   <h1>🧾 Pedidos <span>ExBoarD</span></h1>
   <p class="sub">Recibos manuales persistentes. Sin pagos automáticos todavía: registra el pago recibido, entrega el código y verifica en Discord.</p>
   <div class="card" id="exb-orders-login" hidden>
-    <p>Primero toca «📝 Textos» y entra con el botón azul <b>Iniciar sesión con GitHub</b> y vuelve aquí. Solo tu GitHub puede ver o cambiar pedidos.</p>
+    <p>Inicia sesión con tu GitHub para ver o cambiar pedidos.</p>
   </div>
   <p class="mut" id="exb-orders-msg"></p>
   <div id="exb-orders-panel" hidden>
@@ -147,9 +148,11 @@
   </div>
  </div>
 </section>
+<section id="exb-editor" hidden><div class="wrap"><h1 id="exb-editor-title"></h1><p class="sub" id="exb-editor-sub"></p><p class="mut" id="exb-editor-msg"></p><div id="exb-editor-body"></div><div class="toolbar editor-actions"><button class="btn" id="exb-editor-save" type="button">💾 Guardar / Publicar</button><button class="btn ghost" id="exb-editor-reload" type="button">↻ Recargar datos</button></div></div></section>
 <script src="https://unpkg.com/@sveltia/cms@5.7.4/dist/sveltia-cms.js"></script>
-<script src="/admin/admin.js"></script>
-<script src="/admin/stats.js"></script>
-<script src="/admin/orders.js"></script>
+<script src="/admin/admin.js?v=20261215b"></script>
+<script src="/admin/editors.js?v=20261215b"></script>
+<script src="/admin/stats.js?v=20261215b"></script>
+<script src="/admin/orders.js?v=20261215b"></script>
 </body>
 </html>

@@ -147,3 +147,33 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color
 #nc-root [role="dialog"],#nc-root [role="menu"],#nc-root [role="listbox"]{background-color:#101936!important;border:1px solid var(--line)!important;border-radius:18px!important;color:var(--txt)!important;box-shadow:0 16px 40px rgba(0,0,0,.45)}
 @media(max-width:900px){#exb-bar,#exb-help{padding-left:10px;padding-right:10px}#exb-nav-links{background:rgba(5,8,20,.98);border-bottom:1px solid var(--line)}#exb-nav-links button{width:100%;text-align:left}}
 @media(max-width:760px){#exb-home .wrap,#exb-stats .wrap,#exb-orders .wrap{padding:22px 14px 56px}}
+
+/* Puerta de login + editores propios estilo Pedidos (2026-12-15) */
+[hidden]{display:none!important}
+body.locked #exb-bar,body.locked #exb-help,body.locked #exb-home,body.locked #exb-stats,body.locked #exb-orders,body.locked #exb-editor{display:none!important}
+#nc-root{display:none!important}
+body.login-open #nc-root{display:block!important;top:0!important}
+#exb-gate{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(900px 500px at 15% 0,rgba(0,229,255,.16),transparent 60%),radial-gradient(900px 500px at 90% 0,rgba(124,77,255,.2),transparent 60%),var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif}
+#exb-gate .gate-card{width:min(430px,100%);background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:30px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+#exb-gate .gate-logo{font-weight:900;font-size:20px}#exb-gate .gate-logo span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+#exb-gate h1{font-size:32px;margin:14px 0 8px}#exb-gate .mut{color:var(--mut);font-size:13px;line-height:1.5}
+#exb-gate .btn{width:100%;padding:15px 20px;border:0;border-radius:999px;background:linear-gradient(90deg,#00CFFF,var(--violet));color:#fff;font-weight:900;font-size:16px;cursor:pointer;margin:14px 0}
+#exb-editor{position:fixed;inset:98px 0 0 0;z-index:99998;overflow:auto;background:radial-gradient(900px 420px at 15% -5%,rgba(0,229,255,.14),transparent 60%),radial-gradient(900px 420px at 90% 0%,rgba(124,77,255,.18),transparent 60%),var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif}
+#exb-editor .wrap{max-width:1180px;margin:auto;padding:28px 16px 70px}
+#exb-editor h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 8px}#exb-editor h2{font-size:19px}
+#exb-editor .sub{color:#C8D2FF;margin:0 0 18px}#exb-editor .mut{color:var(--mut)}
+#exb-editor .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 16px 40px rgba(0,0,0,.38)}
+#exb-editor .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+#exb-editor label{display:flex;flex-direction:column;gap:7px;color:var(--mut);font-size:13px;font-weight:800}
+#exb-editor label small{font-weight:500;line-height:1.4}
+#exb-editor input,#exb-editor textarea,#exb-editor select{padding:12px;border-radius:12px;border:1px solid #33437A;background:#0A1128;color:#fff;font-size:15px;font-family:inherit;width:100%}
+#exb-editor textarea{resize:vertical;min-height:92px}
+#exb-editor input:focus,#exb-editor textarea:focus{outline:2px solid var(--cyan);outline-offset:1px}
+#exb-editor .btn{padding:12px 20px;border-radius:999px;border:0;background:linear-gradient(90deg,#00CFFF,var(--violet));font-weight:800;cursor:pointer;color:#fff}
+#exb-editor .btn.ghost{background:#101936;border:1px solid #33437A;color:#fff}
+#exb-editor .btn.danger{border-color:#5b2340;color:#FF9DB4}
+#exb-editor .btn:disabled{opacity:.55;cursor:wait}
+#exb-editor .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 14px}
+#exb-editor .toolbar .sp{flex:1}
+#exb-editor .editor-actions{position:sticky;bottom:14px;background:rgba(5,8,20,.92);border:1px solid var(--line);border-radius:18px;padding:12px;backdrop-filter:blur(8px)}
+@media(max-width:760px){#exb-editor{inset:98px 0 0 0}#exb-editor .wrap{padding:22px 14px 56px}#exb-editor .form{grid-template-columns:1fr}#exb-editor .editor-actions .btn{flex:1}#exb-gate .gate-card{padding:24px 18px}}
