@@ -11,7 +11,7 @@
     return null;
   }
   function saveSession(token,refreshToken){
-    try{localStorage.setItem(SESSION_KEY,JSON.stringify({token,refreshToken:refreshToken||'',savedAt:Date.now()}));}catch(e){}
+    try{localStorage.setItem(SESSION_KEY,JSON.stringify({token,refreshToken:refreshToken||'',savedAt:Date.now()}));localStorage.setItem('exboard-no-count','1');}catch(e){}
   }
   function clearSession(){
     try{localStorage.removeItem(SESSION_KEY);}catch(e){}

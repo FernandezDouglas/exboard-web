@@ -25,7 +25,7 @@
       if(v&&days.length<=14){x.fillStyle='#eef2ff';x.font='bold 12px system-ui';x.textAlign='center';x.fillText(v,i*bw+bw/2,base-h-6);}});
     x.fillStyle='#9aa3c7';x.font='12px system-ui';x.textAlign='left';
     x.fillText(days[0].day,2,228);x.textAlign='right';x.fillText(days[days.length-1].day,c.width-2,228);
-    x.textAlign='left';x.fillText('máx '+max+' visitas/día',2,16);
+    x.textAlign='left';x.fillText('máx '+max+' visitas únicas/día',2,16);
   }
   function delta(cur,prev){
     if(!prev&&!cur)return '<div class="delta flat">sin cambio</div>';
@@ -63,16 +63,16 @@
     const votes=ratings.reduce((a,r)=>a+r.count,0);
     const avg=votes?ratings.reduce((a,r)=>a+r.average*r.count,0)/votes:0;
     const kpis=[
-      ['👀 Visitas hoy',fmt(today),delta(today,pv(all.slice(-2,-1)))],
-      ['📅 Visitas 7 días',fmt(d7),delta(d7,pv(all.slice(-14,-7)))],
-      ['🗓️ Visitas 30 días',fmt(d30),''],
+      ['👀 Visitas únicas hoy',fmt(today),delta(today,pv(all.slice(-2,-1)))],
+      ['📅 Visitas únicas 7 días',fmt(d7),delta(d7,pv(all.slice(-14,-7)))],
+      ['🗓️ Visitas únicas 30 días',fmt(d30),''],
       ['🔗 Clics en redes',fmt(clicks),'<div class="delta flat">últimos '+range+' días</div>'],
       ['⬇️ Descargas',fmt(downloads),'<div class="delta flat">'+conv.toFixed(1)+'% de las visitas</div>'],
       ['🛒 Tienda / WhatsApp',fmt(store),'<div class="delta flat">últimos '+range+' días</div>'],
       ['⭐ Calificación apps',votes?avg.toFixed(1)+' ★':'—','<div class="delta flat">'+fmt(votes)+' votos en total</div>']
     ];
     $('exb-kpis').innerHTML=kpis.map(([l,v,d])=>'<div class="kpi"><div class="num">'+v+'</div><div class="lbl">'+l+'</div>'+d+'</div>').join('');
-    $('exb-chart-title').textContent='Visitas por día ('+range+' días)';
+    $('exb-chart-title').textContent='Visitas únicas por día ('+range+' días)';
     draw(days);
     bars($('exb-pages'),merge(days,'pages'),k=>k==='/'?'Inicio (/)':k);
     const labels=merge(days,'labels'), nets={};
@@ -96,6 +96,13 @@
       .map(([l,k,arr])=>'<div class="kpi"><div class="num">'+fmt(toolSum(arr,k))+'</div><div class="lbl">'+l+(k==='abrir'?' · aperturas':'')+'</div></div>').join('')+'</div>';
     bars($('exb-clicks'),labels,k=>k.replace('click_red:','Red · ').replace('click_descarga:','Descarga · ').replace('click_tienda:','Tienda · ').replace('click_externo:','Externo · '));
     $('exb-empty').textContent=!data.configured?'⚠️ Almacenamiento aún no conectado.':(!d30?'Sin visitas registradas todavía. Midiendo desde hoy; vuelve mañana.':'');
+    $('exb-gsc').innerHTML='<div class="kpis" style="margin-bottom:12px">'+
+      [['2','Clics Google'],['12','Impresiones'],['16.7%','CTR'],['1.7','Posición media']]
+      .map(([v,l])=>'<div class="kpi"><div class="num">'+v+'</div><div class="lbl">'+l+'</div></div>').join('')+'</div>'+
+      '<p class="mut">Última revisión manual: 15 dic 2026 · consulta principal «exboard» · Herramientas ya aparece en Google. '+
+      'No es en vivo: conectar la API gratis de Search Console requiere tu autorización Google de solo lectura una sola vez; '+
+      'la credencial quedaría en el servidor (Cloudflare), nunca en el navegador ni en GitHub.</p>'+
+      '<p><a class="btn ghost" href="https://search.google.com/search-console" target="_blank" rel="noopener">Abrir Search Console</a></p>';
     $('range-7').className='btn'+(range===7?'':' ghost');
     $('range-30').className='btn'+(range===30?'':' ghost');
   }

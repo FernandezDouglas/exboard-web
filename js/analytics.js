@@ -2,6 +2,8 @@
 // Registra visita de página y clics en redes/descargas/tienda vía /api/track
 // (Cloudflare Pages Function + KV). Si el KV no está conectado, no pasa nada.
 (function(){
+  // No contar al admin: si este navegador entró al panel, queda marcado.
+  try{ if(localStorage.getItem('exboard-no-count')==='1' || localStorage.getItem('exboard-admin-session')) return; }catch(e){}
   var cfg = window.EXBOARD_ANALYTICS || {};
   // Cloudflare Web Analytics: pega aquí el token cuando Douglas lo cree.
   if (cfg.cloudflareToken) {
@@ -18,12 +20,17 @@
     }catch(e){}
   }
   var seen={};
+  function oncePerSession(key){
+    try{ var k='exb-counted:'+key; if(sessionStorage.getItem(k))return false; sessionStorage.setItem(k,'1'); return true; }
+    catch(e){ if(seen[key])return false; seen[key]=1; return true; }
+  }
   window.exbTrack=function(label,once){
-    if(once){if(seen[label])return;seen[label]=1;}
+    if(once && !oncePerSession('tool:'+label))return;
     send('herramienta',label);
   };
-  send('pageview',document.title);
-  if(location.pathname.indexOf('/herramientas')===0)window.exbTrack('abrir');
+  // Una visita por sesión y página: recargar no infla.
+  if(oncePerSession('page:'+location.pathname)) send('pageview',document.title);
+  if(location.pathname.indexOf('/herramientas')===0)window.exbTrack('abrir',true);
   if(location.pathname.indexOf('/herramientas')===0)document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#btnconnect'))window.exbTrack('mando',true);},true);
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]'); if(!a)return;
