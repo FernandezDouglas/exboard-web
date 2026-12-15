@@ -152,7 +152,8 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color
 [hidden]{display:none!important}
 body.locked #exb-bar,body.locked #exb-help,body.locked #exb-home,body.locked #exb-stats,body.locked #exb-orders,body.locked #exb-editor{display:none!important}
 #nc-root{display:none!important}
-body.login-open #nc-root{display:block!important;top:0!important}
+/* #nc-root (Sveltia) permanece oculto siempre: solo aporta el OAuth de GitHub,
+   disparado desde el único botón de la tarjeta ExBoarD. */
 #exb-gate{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(900px 500px at 15% 0,rgba(0,229,255,.16),transparent 60%),radial-gradient(900px 500px at 90% 0,rgba(124,77,255,.2),transparent 60%),var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif}
 #exb-gate .gate-card{width:min(430px,100%);background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:30px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.45)}
 #exb-gate .gate-logo{font-weight:900;font-size:20px}#exb-gate .gate-logo span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -179,3 +180,4 @@ body.login-open #nc-root{display:block!important;top:0!important}
 @media(max-width:760px){#exb-editor{inset:98px 0 0 0}#exb-editor .wrap{padding:22px 14px 56px}#exb-editor .form{grid-template-columns:1fr}#exb-editor .editor-actions .btn{flex:1}#exb-gate .gate-card{padding:24px 18px}}
 
 #exb-gate[hidden]{display:none!important}
+#exb-gate .btn:disabled{opacity:.65;cursor:wait}

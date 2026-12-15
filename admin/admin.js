@@ -13,10 +13,10 @@
   window.ExbAdmin={$,esc,fmt,findToken};
   // Navegación: SOLO mostrar/ocultar la capa de estadísticas.
   // Nunca tocar location.hash: Sveltia CMS lo usa para sus rutas y pisarlo rompía el editor.
-  let currentView='home', currentSection='', authed=false, validating=false, lastToken='', loginOpen=false;
+  let currentView='home', currentSection='', authed=false, validating=false, lastToken='';
   function updateChrome(){
     const hasToken=authed;
-    $('exb-gate').hidden=authed||loginOpen;
+    $('exb-gate').hidden=authed;
     $('exb-bar').hidden=!authed;
     $('exb-help').hidden=!authed;
     document.body.classList.toggle('locked',!authed);
@@ -156,13 +156,13 @@
   },1000);
   async function validateSession(){
     const tk=findToken();
-    if(!tk){authed=false;lastToken='';if(!loginOpen){$('exb-gate-msg').textContent='Inicia sesión para entrar al panel.';$('exb-gate-login').hidden=false;}updateChrome();return;}
+    if(!tk){authed=false;lastToken='';if(!$('exb-gate-login').disabled){$('exb-gate-msg').textContent='Inicia sesión para entrar al panel.';$('exb-gate-login').hidden=false;}updateChrome();return;}
     if(validating||tk===lastToken&&authed)return;
     validating=true;$('exb-gate-msg').textContent='Verificando tu sesión…';$('exb-gate-login').hidden=true;
     try{
       const r=await fetch('/api/admin/me',{headers:{Authorization:'Bearer '+tk}});
       if(!r.ok)throw new Error(r.status);
-      authed=true;lastToken=tk;loginOpen=false;document.body.classList.remove('login-open');
+      authed=true;lastToken=tk;$('exb-gate-login').disabled=false;
       const params=new URLSearchParams(location.search);
       const tab=params.get('tab');
       // El hash #/collections/... es residual de Sveltia tras el login, no una
@@ -183,7 +183,25 @@
     }
     validating=false;
   }
-  $('exb-gate-login').onclick=()=>{loginOpen=true;document.body.classList.add('login-open');$('exb-gate').hidden=true;};
+  // Un solo botón: la tarjeta ExBoarD dispara directo el OAuth de GitHub que
+  // Sveltia mantiene oculto (#nc-root nunca se muestra), sin segundo botón blanco.
+  $('exb-gate-login').onclick=()=>{
+    const btn=$('exb-gate-login');
+    btn.disabled=true;btn.textContent='Abriendo GitHub…';
+    $('exb-gate-msg').textContent='Completa el acceso en la ventana de GitHub.';
+    let tries=0;
+    const timer=setInterval(()=>{
+      const cmsBtn=[...document.querySelectorAll('#nc-root button')]
+        .find(b=>/iniciar sesión con github|sign in with github/i.test(b.textContent||''));
+      if(cmsBtn){
+        clearInterval(timer);cmsBtn.click();
+        setTimeout(()=>{if(!authed){btn.disabled=false;btn.textContent='Iniciar sesión con GitHub';}},3000);
+      }else if(++tries>=50){
+        clearInterval(timer);btn.disabled=false;btn.textContent='Iniciar sesión con GitHub';
+        $('exb-gate-msg').textContent='No se pudo abrir GitHub. Recarga la página e inténtalo de nuevo.';
+      }
+    },200);
+  };
   setInterval(()=>{if(!authed)validateSession();updateChrome();},1000);
   document.addEventListener('DOMContentLoaded',validateSession);
   validateSession();
