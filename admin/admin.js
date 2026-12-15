@@ -164,10 +164,16 @@
       if(!r.ok)throw new Error(r.status);
       authed=true;lastToken=tk;loginOpen=false;document.body.classList.remove('login-open');
       const params=new URLSearchParams(location.search);
-      const hashSection=(location.hash.match(/#\/collections\/(textos|descargas|tienda)/)||[])[1];
-      if(params.get('tab')==='pedidos')show('orders');
-      else if(params.get('tab')==='estadisticas')show('stats');
-      else if(hashSection)goSection(hashSection);
+      const tab=params.get('tab');
+      // El hash #/collections/... es residual de Sveltia tras el login, no una
+      // ruta elegida: se limpia para que el panel abra en Inicio. Los enlaces
+      // directos intencionales usan ?tab= (pedidos, estadisticas, textos,
+      // descargas, tienda) y se siguen respetando.
+      if(/^#\/collections\//.test(location.hash))
+        history.replaceState(null,'',location.pathname+location.search);
+      if(tab==='pedidos')show('orders');
+      else if(tab==='estadisticas')show('stats');
+      else if(tab==='textos'||tab==='descargas'||tab==='tienda')goSection(tab);
       else show('home');
     }catch(e){
       authed=false;lastToken='';
