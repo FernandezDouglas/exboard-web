@@ -1,4 +1,6 @@
-/* EX — widget de chat de ExBoarD. Sin claves, sin servidor, sin telemetría. */
+/* EX — widget de chat de ExBoarD. Aprendizaje controlado: las preguntas
+   desconocidas se dejan en revisión y solo se aprenden respuestas
+   aprobadas por Douglas en el panel admin. */
 (function () {
   "use strict";
   var data = window.EX_CHATBOT;
@@ -24,6 +26,37 @@
       if (score > bestScore) { bestScore = score; best = intent; }
     });
     return bestScore > 0 ? best : null;
+  }
+
+  var learned = [];
+  fetch("/api/chatbot/approved").then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { if (d && d.approved) learned = d.approved; }).catch(function () {});
+  function findLearned(text) {
+    var q = normalize(text), best = null, bestScore = 0;
+    learned.forEach(function (item) {
+      var keys = (item.keywords && item.keywords.length ? item.keywords : [item.question]);
+      keys.forEach(function (k) {
+        var nk = normalize(k); if (!nk) return;
+        var score = 0;
+        if (q === nk) score = 100;
+        else if (q.indexOf(nk) !== -1 || nk.indexOf(q) !== -1) score = 60;
+        else {
+          var qw = q.split(" "), kw = nk.split(" "), hit = 0;
+          kw.forEach(function (w) { if (w.length > 2 && qw.indexOf(w) !== -1) hit++; });
+          if (kw.length && hit / kw.length >= 0.6) score = 30 + hit;
+        }
+        if (score > bestScore) { bestScore = score; best = item; }
+      });
+    });
+    return bestScore >= 30 ? best : null;
+  }
+  function leaveForReview(text) {
+    if (/(https?:\/\/|www\.|[\w.+-]+@[\w-]+\.[\w.]+)/i.test(text)) return;
+    if (/(?:\+?\d[\s().-]*){7,}\d/.test(text)) return;
+    try {
+      fetch("/api/chatbot/question", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: text.slice(0, 240) }) }).catch(function () {});
+    } catch (e) {}
   }
 
   var root = el("div", "exchat");
@@ -106,9 +139,14 @@
     typing.querySelector("p").innerHTML = "EX está escribiendo <span class=\"exchat-dots\"><i></i><i></i><i></i></span>";
     setTimeout(function () {
       typing.remove();
+      var learnedHit = findLearned(text);
+      if (learnedHit) { addMsg(learnedHit.answer, "bot"); return; }
       var intent = findIntent(text);
       if (intent) addMsg(intent.answer, "bot", intent.links);
-      else addMsg(data.fallback, "bot", data.fallbackLinks);
+      else {
+        leaveForReview(text);
+        addMsg(data.fallback, "bot", data.fallbackLinks);
+      }
     }, 450);
   }
   function ask(text) {

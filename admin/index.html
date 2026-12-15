@@ -6,7 +6,7 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
-<link rel="stylesheet" href="/admin/admin.css?v=20261215g"/>
+<link rel="stylesheet" href="/admin/admin.css?v=20261215h"/>
 </head>
 <body class="locked">
 <nav id="exb-bar" hidden>
@@ -20,6 +20,7 @@
     <button class="navbtn" data-section="descargas" type="button">⬇️ Descargas</button>
     <button class="navbtn" data-section="tienda" type="button">🛒 Tienda</button>
     <button id="tab-orders" type="button">🧾 Pedidos</button>
+    <button id="tab-bot" type="button">🤖 Bot EX</button>
     <button id="tab-logout" type="button">🚪 Cerrar sesión</button>
   </div>
 </nav>
@@ -45,6 +46,7 @@
    <button class="big" data-go="tienda" data-search="tienda productos precio optimizacion vender whatsapp"><div class="ico">🛒</div><b>Tienda</b><span>Productos y precios</span></button>
    <button class="big" data-go="stats" data-search="estadisticas visitas clics paises calificaciones"><div class="ico">📊</div><b>Estadísticas</b><span>Visitas, clics y calificaciones</span></button>
    <button class="big" data-go="orders" data-search="pedidos recibos clientes optimizacion overclock discord verificar codigo"><div class="ico">🧾</div><b>Pedidos</b><span>Recibos manuales y verificación</span></button>
+   <button class="big" data-go="bot" data-search="bot ex aprendizaje preguntas respuestas chat asistente"><div class="ico">🤖</div><b>Bot EX</b><span>Preguntas en revisión y respuestas aprendidas</span></button>
    <a class="big" href="/" target="_blank" rel="noopener" style="text-decoration:none" data-search="ver mi web pagina sitio exboardgaming"><div class="ico">🌐</div><b>Ver mi web</b><span>exboardgaming.com en otra pestaña</span></a>
   </div>
   <h2>⚡ Enlaces rápidos</h2>
@@ -150,10 +152,26 @@
   </div>
  </div>
 </section>
+<section id="exb-bot" hidden>
+ <div class="wrap">
+  <h1>🤖 Bot EX <span>ExBoarD</span></h1>
+  <p class="sub">Aprendizaje controlado: cuando un visitante pregunta algo que EX no sabe, queda aquí en revisión. Nada se aprende sin tu aprobación.</p>
+  <p class="mut" id="exb-bot-msg"></p>
+  <div id="exb-bot-panel" hidden>
+    <div class="kpis" id="exb-bot-kpis"></div>
+    <div class="toolbar"><h2 style="margin:0">📥 Preguntas en revisión</h2><span class="sp"></span>
+      <button class="btn ghost" id="bot-refresh" type="button">↻ Actualizar</button></div>
+    <div id="exb-bot-pending"></div>
+    <h2>✅ Respuestas aprendidas</h2>
+    <div id="exb-bot-approved"></div>
+  </div>
+ </div>
+</section>
 <section id="exb-editor" hidden><div class="wrap"><h1 id="exb-editor-title"></h1><p class="sub" id="exb-editor-sub"></p><p class="mut" id="exb-editor-msg"></p><div id="exb-editor-body"></div><div class="toolbar editor-actions"><button class="btn" id="exb-editor-save" type="button">💾 Guardar / Publicar</button><button class="btn ghost" id="exb-editor-reload" type="button">↻ Recargar datos</button></div></div></section>
-<script src="/admin/admin.js?v=20261215g"></script>
+<script src="/admin/admin.js?v=20261215h"></script>
 <script src="/admin/editors.js?v=20261215g"></script>
 <script src="/admin/stats.js?v=20261215g"></script>
 <script src="/admin/orders.js?v=20261215g"></script>
+<script src="/admin/bot.js?v=20261215h"></script>
 </body>
 </html>

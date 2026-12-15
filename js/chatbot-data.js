@@ -8,7 +8,7 @@
 window.EX_CHATBOT = {
   name: "EX",
   greeting: "¡Hola! Soy EX, el asistente de ExBoarD 🎮 Pregúntame por sus redes, directos, descargas, la tienda o la optimización de PC.",
-  fallback: "Esa todavía no me la sé 😅 Pero seguro ExBoarD te responde en sus redes. También puedes probar con los botones de abajo.",
+  fallback: "Esa todavía no me la sé 😅 La dejé anotada para que ExBoarD la revise y me enseñe la respuesta. Mientras tanto, pregúntale en sus redes o prueba los botones de abajo.",
   fallbackLinks: [
     { label: "Ver redes", href: "#redes" },
     { label: "TikTok @exboard_", href: "https://www.tiktok.com/@exboard_" }

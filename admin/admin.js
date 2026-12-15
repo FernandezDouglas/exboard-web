@@ -49,7 +49,7 @@
     $('exb-bar').hidden=!authed;
     $('exb-help').hidden=!authed;
     document.body.classList.toggle('locked',!authed);
-    if(!authed){$('exb-home').hidden=true;$('exb-stats').hidden=true;$('exb-orders').hidden=true;$('exb-editor').hidden=true;$('exb-save').hidden=true;return;}
+    if(!authed){$('exb-home').hidden=true;$('exb-stats').hidden=true;$('exb-orders').hidden=true;$('exb-bot').hidden=true;$('exb-editor').hidden=true;$('exb-save').hidden=true;return;}
     const root=document.querySelector('#nc-root');
     const loginVisible=false;
     $('exb-bar').style.display=hasToken?'':'none';
@@ -76,14 +76,17 @@
     $('exb-home').hidden=view!=='home';
     $('exb-stats').hidden=view!=='stats';
     $('exb-orders').hidden=view!=='orders';
+    $('exb-bot').hidden=view!=='bot';
     $('exb-editor').hidden=view!=='editor';
     $('tab-home').classList.toggle('active',view==='home');
     $('tab-stats').classList.toggle('active',view==='stats');
     $('tab-orders').classList.toggle('active',view==='orders');
+    $('tab-bot').classList.toggle('active',view==='bot');
     document.body.style.overflow='';
     updateChrome();
     if(view==='stats'&&window.ExbStats)window.ExbStats.load();
     if(view==='orders'&&window.ExbOrders)window.ExbOrders.loadOrders();
+    if(view==='bot'&&window.ExbBot)window.ExbBot.load();
   }
   function unsavedChanges(){return !!(window.ExbEditors&&window.ExbEditors.isDirty());}
   function goSection(name){
@@ -101,11 +104,13 @@
   $('tab-home').onclick=()=>show('home');
   $('tab-stats').onclick=()=>show('stats');
   $('tab-orders').onclick=()=>show('orders');
+  $('tab-bot').onclick=()=>show('bot');
   document.querySelectorAll('#exb-bar .navbtn').forEach(b=>b.onclick=()=>goSection(b.dataset.section));
   document.querySelectorAll('#exb-cards [data-go]').forEach(c=>c.onclick=()=>{
     const g=c.dataset.go;
     if(g==='stats')show('stats');
     else if(g==='orders')show('orders');
+    else if(g==='bot')show('bot');
     else if(g==='marca')goSection('marca');
     else if(g==='textos')goSection('textos');
     else if(g==='descargas')goSection('descargas');
@@ -202,6 +207,7 @@
       if(/^#\/collections\//.test(location.hash))
         history.replaceState(null,'',location.pathname+location.search);
       if(tab==='pedidos')show('orders');
+      else if(tab==='bot')show('bot');
       else if(tab==='estadisticas')show('stats');
       else if(tab==='marca'||tab==='textos'||tab==='descargas'||tab==='tienda')goSection(tab);
       else show('home');
