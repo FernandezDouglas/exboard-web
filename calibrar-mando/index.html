@@ -12,15 +12,35 @@
 <link rel="icon" href="/favicon.ico">
 <title>Calibrar mando online gratis — Manual de uso | ExBoarD</title>
 <meta name="description" content="Guía paso a paso para calibrar tu mando online gratis: conectar por cable, revisar centro, drift, rango y circularidad, probar calibración temporal y guardar permanente con seguridad.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#070b18;color:#f4f7ff}
-.top{position:sticky;top:0;background:rgba(7,11,24,.96);border-bottom:1px solid #26345f;z-index:5}
+*{box-sizing:border-box}:root{--panel-2:#11142c;--line:rgba(0,229,255,.16);--cyan:#00e5ff;--violet:#7c4dff;--ink:#eef2ff;--muted:#9aa5c9;--grad:linear-gradient(92deg,var(--cyan),var(--violet))}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#070b18;color:#f4f7ff}
 .wrap{max-width:900px;margin:auto;padding:0 20px}
-.nav{min-height:64px;display:flex;align-items:center;gap:28px;justify-content:space-between}
-.logo{font-size:28px;font-weight:900;color:#00e5ff;text-decoration:none}
-.menu{display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-end}
-.menu a{color:#dbe7ff;text-decoration:none;font-weight:700}
-.menu a.active{color:#00e5ff;border-bottom:3px solid #7c4dff;padding-bottom:5px}
+/* Header/nav: copia exacta de la portada (.topnav, wrap 1120) */
+.topnav{font-family:"Rajdhani",system-ui,sans-serif;position:sticky;top:0;z-index:50;background:rgba(5,6,15,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topnav .wrap{max-width:1120px;display:flex;align-items:center;gap:10px;min-height:56px}
+.topnav .nav-name{font-family:"Orbitron",sans-serif;font-weight:800;font-size:1.02rem;color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap;padding:6px 0}
+.topnav nav{display:flex;gap:2px}
+.topnav nav a{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.96rem;color:var(--muted);transition:color .25s ease,background .25s ease,transform .25s ease,box-shadow .25s ease}
+.topnav nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:5px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.topnav nav a:hover,.topnav nav a:focus-visible{color:var(--ink);background:var(--panel-2);transform:translateY(-1px);box-shadow:0 4px 18px rgba(0,229,255,.18)}
+.topnav nav a:hover::after,.topnav nav a:focus-visible::after{transform:scaleX(1)}
+.topnav nav a.active{color:#04050d;background:var(--grad);box-shadow:0 4px 20px rgba(0,229,255,.35)}
+.topnav nav a.active::after{transform:scaleX(0)}
+.nav-toggle{display:none}
+@media(max-width:860px){
+ .topnav .wrap{position:relative;gap:8px;padding:0 16px;justify-content:space-between}
+ .topnav .nav-name{flex:none;margin-right:0;font-size:1.05rem}
+ .nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;padding:12px 11px;border:1px solid var(--line);border-radius:12px;background:rgba(13,16,36,.72);cursor:pointer;flex:none}
+ .nav-toggle span{display:block;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .25s ease,opacity .2s ease}
+ .nav-toggle.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+ .nav-toggle.open span:nth-child(2){opacity:0}
+ .nav-toggle.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+ .topnav nav{position:absolute;top:calc(100% + 1px);left:0;right:0;flex-direction:column;gap:4px;padding:10px 16px 14px;background:rgba(5,6,15,.97);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s ease,transform .22s ease,visibility .22s}
+ .topnav nav.open{opacity:1;visibility:visible;transform:none}
+ .topnav nav a{width:100%;min-height:48px;padding:12px 16px;font-size:1.05rem;border-radius:12px;white-space:nowrap}
+ .topnav nav a::after{display:none}
+}
 .hero{padding:48px 0 10px;background:radial-gradient(circle at 15% 0,rgba(0,229,255,.22),transparent 34%),radial-gradient(circle at 90% 10%,rgba(124,77,255,.28),transparent 36%)}
 .badge{display:inline-block;border:1px solid #00e5ff;color:#00e5ff;border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 h1{font-size:clamp(34px,5.5vw,56px);line-height:1.05;margin:18px 0 14px}
@@ -40,14 +60,16 @@ ol,ul{padding-left:22px}
 details{border:1px solid #26345f;background:#0d1530;border-radius:14px;padding:16px 18px;margin:12px 0}
 summary{font-weight:800;cursor:pointer;color:#fff;font-size:17px}
 footer{border-top:1px solid #26345f;padding:22px 0 34px;color:#8fa3cc;font-size:14px;margin-top:30px}
-@media(max-width:760px){.menu{gap:12px;font-size:14px}.btn{width:100%;text-align:center}.lead{font-size:17px}}
+@media(max-width:760px){.btn{width:100%;text-align:center}.lead{font-size:17px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap nav">
-<a class="logo" href="/">ExBoarD</a>
-<nav class="menu"><a href="/#inicio">Inicio</a><a href="/#bio">Bio</a><a href="/#redes">Redes</a><a href="/#noticias">Videos</a><a href="/herramientas/" class="active">Herramientas</a><a href="/#descargas">Descargas</a><a href="/#tienda">Tienda</a></nav>
-</div></header>
+<div class="topnav"><div class="wrap">
+<a class="nav-name" href="/#inicio">ExBoarD</a>
+<button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+<nav id="mainNav" aria-label="Menú principal">
+<a href="/#inicio">Inicio</a><a href="/#bio">Bio</a><a href="/#redes">Redes</a><a href="/#noticias">Videos</a><a href="/#descargas">Descargas</a><a href="/#tienda">Tienda</a><a href="/herramientas/" class="active">Herramientas</a>
+</nav></div></div>
 
 <main>
 <div class="hero"><div class="wrap">
@@ -112,5 +134,6 @@ footer{border-top:1px solid #26345f;padding:22px 0 34px;color:#8fa3cc;font-size:
 </div>
 </main>
 <footer><div class="wrap">ExBoarD — Herramientas gratuitas para competir en serio.</div></footer>
+<script>var t=document.getElementById("navToggle"),n=document.getElementById("mainNav");t.addEventListener("click",function(){var o=n.classList.toggle("open");t.classList.toggle("open",o);t.setAttribute("aria-expanded",o)});</script>
 </body>
 </html>
