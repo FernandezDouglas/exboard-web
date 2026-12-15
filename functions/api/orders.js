@@ -1,35 +1,15 @@
-// Pedidos / recibos manuales ExBoarD. Solo admin: exige sesión GitHub de
-// FernandezDouglas con permiso push en exboard-web. Sin pagos automáticos.
+// Pedidos / recibos manuales ExBoarD. Única implementación; auth compartida en _auth.js.
+import { requireAdmin } from './_auth.js';
 const ORDER_PRODUCTS = ['Optimización','Overclock de mandos','Otro servicio'];
 const ORDER_METHODS = ['Manual','PayPal','Binance','Discord','Otro'];
 const cleanText = (v,max) => String(v||'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,max);
-async function requireAdmin(request) {
-  const origin = request.headers.get('Origin') || '';
-  if (origin) {
-    try { if (new URL(origin).hostname !== new URL(request.url).hostname) return {error:'origen',status:403}; }
-    catch(e) { return {error:'origen',status:400}; }
-  }
-  const token = (request.headers.get('Authorization')||'').replace(/^Bearer\s+/i,'');
-  if (!token) return {error:'sin-token',status:401};
-  const headers = {Authorization:'Bearer '+token,'User-Agent':'exboard-orders',Accept:'application/vnd.github+json'};
-  const [userRes, repoRes] = await Promise.all([
-    fetch('https://api.github.com/user',{headers}),
-    fetch('https://api.github.com/repos/FernandezDouglas/exboard-web',{headers})
-  ]);
-  if (!userRes.ok || !repoRes.ok) return {error:'token-invalido',status:401};
-  const user = await userRes.json().catch(()=>({}));
-  const repo = await repoRes.json().catch(()=>({}));
-  if (user.login !== 'FernandezDouglas' || !(repo.permissions && repo.permissions.push))
-    return {error:'no-autorizado',status:403};
-  return {user:user.login};
-}
 function makeOrderCode() {
   const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const bytes=new Uint8Array(8); crypto.getRandomValues(bytes);
   const raw=[...bytes].map(b=>alphabet[b%alphabet.length]).join('');
   return 'EXB-'+raw.slice(0,4)+'-'+raw.slice(4);
 }
-async function handleOrders(request, env) {
+export async function handleOrders(request, env) {
   const auth = await requireAdmin(request);
   if (auth.error) return Response.json({error:auth.error},{status:auth.status});
   if (!env.ANALYTICS_KV) return Response.json({error:'kv-no-configurado'},{status:503});
