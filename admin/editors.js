@@ -20,13 +20,13 @@
       ['socials.twitch','Twitch','text','Enlace https completo.'],
       ['socials.kick','Kick','text','Enlace https completo.'],
       ['socials.discord','Discord','text','Invitación https completa.']]},
-    textos:{title:'📝 Textos de la página',sub:'Portada, Sobre/Bio completa, Redes, Descargas y Tienda. Cambia, guarda y en 1–2 minutos se ve en tu web.',path:'data/content.json',kind:'object',fields:[
-      ['hero_tagline','1️⃣ Frase de la portada','textarea','La frase grande bajo tu nombre al entrar a la web.'],
-      ['hero_tags','🏷️ Etiquetas bajo el título','taglist','Streamer, Gamer, Warzone Pro-Player… Agrega, elimina o reordena con ↑ ↓. Máximo 8.'],
-      ['bio_title_prefix','2️⃣ Título de Sobre (antes del nombre)','text','Ejemplo: Sobre. El nombre del gamer se cambia en Marca.'],
-      ['bio_sub','3️⃣ Texto corto de Bio','text','La línea pequeña bajo el título «Sobre».'],
-      ['bio_long','4️⃣ Bio larga completa','textarea','El párrafo principal de Sobre. No pongas datos personales.'],
-      ['bio_phrase','5️⃣ Frase / sello de la Bio','textarea','La frase final del párrafo principal.'],
+    textos:{title:'📝 Textos de la página',sub:'Organizado por secciones: Portada, Etiquetas, Sobre, Redes, Descargas y Tienda. Cambia, guarda y en 1–2 minutos se ve en tu web.',path:'data/content.json',kind:'object',sections:[['🏠 Portada',['hero_tagline']],['🏷️ Etiquetas',['hero_tags']],['👤 Sobre',['bio_title_prefix','bio_sub','bio_long','bio_phrase','bio_card1_kicker','bio_card1_title','bio_card1_text','bio_card2_kicker','bio_card2_title','bio_card2_text','bio_card3_kicker','bio_card3_title','bio_card3_text','bio_card4_kicker','bio_card4_title','bio_card4_text']],['🔗 Redes',['redes_sub']],['⬇️ Descargas',['descargas_sub']],['🛒 Tienda',['tienda_sub']]],fields:[
+      ['hero_tagline','Frase de la portada','textarea','La frase grande bajo tu nombre al entrar a la web.'],
+      ['hero_tags','Etiquetas bajo el título','taglist','Streamer, Gamer, Warzone Pro-Player… Agrega, elimina o reordena con ↑ ↓. Máximo 8.'],
+      ['bio_title_prefix','Título de Sobre (antes del nombre)','text','Ejemplo: Sobre. El nombre del gamer se cambia en Marca.'],
+      ['bio_sub','Texto corto de Bio','text','La línea pequeña bajo el título «Sobre».'],
+      ['bio_long','Bio larga completa','textarea','El párrafo principal de Sobre. No pongas datos personales.'],
+      ['bio_phrase','Frase / sello de la Bio','textarea','La frase final del párrafo principal.'],
       ['bio_card1_kicker','Tarjeta 1 de Bio · etiqueta','text','La palabra pequeña arriba de la tarjeta.'],
       ['bio_card1_title','Tarjeta 1 de Bio · título','text','Título visible de la tarjeta.'],
       ['bio_card1_text','Tarjeta 1 de Bio · texto','textarea','Texto visible de la tarjeta.'],
@@ -105,24 +105,36 @@
     if(logo&&(logo.startsWith('/')||/^https:\/\//i.test(logo))){img.src=logo;img.hidden=false;}else img.hidden=true;
     document.querySelectorAll('[data-color-code]').forEach(el=>{el.textContent=val(el.dataset.colorCode);});
   }
-  function tagListHtml(f){
+  function tagListHtml(f,bare){
     const [name,label,,hint]=f;
     const tags=Array.isArray(data[name])?data[name]:[];
-    return '<div class="card tag-editor"><h2 style="margin:0 0 6px">'+esc(label)+'</h2>'+
+    return (bare?'':'<div class="card tag-editor"><h2 style="margin:0 0 6px">'+esc(label)+'</h2>')+
       (hint?'<p class="mut" style="margin:0 0 12px">'+esc(hint)+'</p>':'')+
       tags.map((tag,i)=>'<div class="tag-row"><input type="text" maxlength="40" data-tag-list="'+esc(name)+'" data-tag-index="'+i+'" value="'+esc(tag)+'" aria-label="Etiqueta '+(i+1)+'">'+
         '<button class="btn ghost" type="button" data-tag-move="-1" data-tag-name="'+esc(name)+'" data-tag-index="'+i+'" '+(i===0?'disabled':'')+' aria-label="Subir etiqueta">↑</button>'+
         '<button class="btn ghost" type="button" data-tag-move="1" data-tag-name="'+esc(name)+'" data-tag-index="'+i+'" '+(i===tags.length-1?'disabled':'')+' aria-label="Bajar etiqueta">↓</button>'+
         '<button class="btn ghost danger" type="button" data-tag-del="'+esc(name)+'" data-tag-index="'+i+'">Eliminar</button></div>').join('')+
-      '<div class="toolbar"><button class="btn ghost" type="button" data-tag-add="'+esc(name)+'" '+(tags.length>=8?'disabled':'')+'>➕ Agregar etiqueta</button></div></div>';
+      '<div class="toolbar"><button class="btn ghost" type="button" data-tag-add="'+esc(name)+'" '+(tags.length>=8?'disabled':'')+'>➕ Agregar etiqueta</button></div>'+(bare?'':'</div>');
+  }
+  function objectSectionsHtml(sch){
+    const byName={}; sch.fields.forEach(f=>{byName[f[0]]=f;});
+    return sch.sections.map(section=>{
+      const title=section[0],names=section[1];
+      const normal=names.map(n=>byName[n]).filter(f=>f&&f[2]!=='taglist');
+      const lists=names.map(n=>byName[n]).filter(f=>f&&f[2]==='taglist');
+      return '<section class="card editor-section"><h2 class="editor-section-title">'+esc(title)+'</h2>'+
+        (normal.length?'<form class="form editor-form" data-item="0">'+normal.map(f=>fieldHtml(f,getVal(data,f[0]))).join('')+'</form>':'')+
+        lists.map(f=>tagListHtml(f,true)).join('')+'</section>';
+    }).join('');
   }
   function render(){
     const sch=SCHEMAS[current];
     $('exb-editor-title').textContent=sch.title;
     $('exb-editor-sub').textContent=sch.sub;
     if(sch.kind==='object'){
-      $('exb-editor-body').innerHTML='<div class="card"><form class="form editor-form" data-item="0">'+sch.fields.filter(f=>f[2]!=='taglist').map(f=>fieldHtml(f,getVal(data,f[0]))).join('')+'</form></div>'+
-        sch.fields.filter(f=>f[2]==='taglist').map(tagListHtml).join('')+brandPreviewHtml();
+      $('exb-editor-body').innerHTML=(sch.sections?objectSectionsHtml(sch):
+        '<div class="card"><form class="form editor-form" data-item="0">'+sch.fields.filter(f=>f[2]!=='taglist').map(f=>fieldHtml(f,getVal(data,f[0]))).join('')+'</form></div>'+
+        sch.fields.filter(f=>f[2]==='taglist').map(f=>tagListHtml(f)).join(''))+brandPreviewHtml();
     }else{
       const items=data.items||[];
       $('exb-editor-body').innerHTML=items.map((it,i)=>

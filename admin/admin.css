@@ -223,3 +223,6 @@ body.locked #exb-bar,body.locked #exb-help,body.locked #exb-home,body.locked #ex
 #exb-editor .tag-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;margin:10px 0}
 #exb-editor .tag-row .btn{padding:11px 14px}
 @media(max-width:760px){#exb-editor .tag-row{grid-template-columns:minmax(0,1fr) auto auto}#exb-editor .tag-row .danger{grid-column:1/-1}}
+
+/* Textos organizado por secciones (2026-12-15) */
+#exb-editor .editor-section-title{margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:22px}
