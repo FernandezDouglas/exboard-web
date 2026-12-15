@@ -177,3 +177,5 @@ body.login-open #nc-root{display:block!important;top:0!important}
 #exb-editor .toolbar .sp{flex:1}
 #exb-editor .editor-actions{position:sticky;bottom:14px;background:rgba(5,8,20,.92);border:1px solid var(--line);border-radius:18px;padding:12px;backdrop-filter:blur(8px)}
 @media(max-width:760px){#exb-editor{inset:98px 0 0 0}#exb-editor .wrap{padding:22px 14px 56px}#exb-editor .form{grid-template-columns:1fr}#exb-editor .editor-actions .btn{flex:1}#exb-gate .gate-card{padding:24px 18px}}
+
+#exb-gate[hidden]{display:none!important}

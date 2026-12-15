@@ -13,10 +13,10 @@
   window.ExbAdmin={$,esc,fmt,findToken};
   // Navegación: SOLO mostrar/ocultar la capa de estadísticas.
   // Nunca tocar location.hash: Sveltia CMS lo usa para sus rutas y pisarlo rompía el editor.
-  let currentView='home', currentSection='', authed=false, validating=false, lastToken='';
+  let currentView='home', currentSection='', authed=false, validating=false, lastToken='', loginOpen=false;
   function updateChrome(){
     const hasToken=authed;
-    $('exb-gate').hidden=authed;
+    $('exb-gate').hidden=authed||loginOpen;
     $('exb-bar').hidden=!authed;
     $('exb-help').hidden=!authed;
     document.body.classList.toggle('locked',!authed);
@@ -156,13 +156,13 @@
   },1000);
   async function validateSession(){
     const tk=findToken();
-    if(!tk){authed=false;lastToken='';$('exb-gate-msg').textContent='Inicia sesión para entrar al panel.';$('exb-gate-login').hidden=false;updateChrome();return;}
+    if(!tk){authed=false;lastToken='';if(!loginOpen){$('exb-gate-msg').textContent='Inicia sesión para entrar al panel.';$('exb-gate-login').hidden=false;}updateChrome();return;}
     if(validating||tk===lastToken&&authed)return;
     validating=true;$('exb-gate-msg').textContent='Verificando tu sesión…';$('exb-gate-login').hidden=true;
     try{
       const r=await fetch('/api/admin/me',{headers:{Authorization:'Bearer '+tk}});
       if(!r.ok)throw new Error(r.status);
-      authed=true;lastToken=tk;document.body.classList.remove('login-open');
+      authed=true;lastToken=tk;loginOpen=false;document.body.classList.remove('login-open');
       const params=new URLSearchParams(location.search);
       const hashSection=(location.hash.match(/#\/collections\/(textos|descargas|tienda)/)||[])[1];
       if(params.get('tab')==='pedidos')show('orders');
@@ -177,7 +177,7 @@
     }
     validating=false;
   }
-  $('exb-gate-login').onclick=()=>{document.body.classList.add('login-open');$('exb-gate').hidden=true;};
+  $('exb-gate-login').onclick=()=>{loginOpen=true;document.body.classList.add('login-open');$('exb-gate').hidden=true;};
   setInterval(()=>{if(!authed)validateSession();updateChrome();},1000);
   document.addEventListener('DOMContentLoaded',validateSession);
   validateSession();
