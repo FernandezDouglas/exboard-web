@@ -3,16 +3,45 @@
   const $=id=>document.getElementById(id);
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt=n=>Number(n||0).toLocaleString('es');
+  const SESSION_KEY='exboard-admin-session';
+  const AUTH_ORIGIN='https://sveltia-cms-auth.douglasfernandez2025.workers.dev';
+  function readSession(){
+    try{const d=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
+      if(d&&typeof d.token==='string'&&d.token)return d;}catch(e){}
+    return null;
+  }
+  function saveSession(token,refreshToken){
+    try{localStorage.setItem(SESSION_KEY,JSON.stringify({token,refreshToken:refreshToken||'',savedAt:Date.now()}));}catch(e){}
+  }
+  function clearSession(){
+    try{localStorage.removeItem(SESSION_KEY);}catch(e){}
+    try{Object.keys(localStorage).forEach(k=>{if(/sveltia|decap|netlify/i.test(k))localStorage.removeItem(k);});}catch(e){}
+  }
   function findToken(){
+    const session=readSession();
+    if(session)return session.token;
+    // Compatibilidad: sesión guardada por la versión anterior (Sveltia).
     const re=/(github_pat_[A-Za-z0-9_]+|gh[pousr]_[A-Za-z0-9]+)/;
     for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
       if(!/sveltia|decap|netlify/i.test(k))continue;
       const m=(localStorage.getItem(k)||'').match(re); if(m)return m[1];}
     return '';
   }
+  async function refreshSession(){
+    const session=readSession();
+    if(!session||!session.refreshToken)return false;
+    try{
+      const r=await fetch(AUTH_ORIGIN+'/auth',{method:'POST',
+        headers:{Accept:'application/json','Content-Type':'application/json'},
+        body:JSON.stringify({grant_type:'refresh_token',refresh_token:session.refreshToken})});
+      const d=await r.json().catch(()=>null);
+      if(!r.ok||!d||!d.access_token)return false;
+      saveSession(d.access_token,d.refresh_token||session.refreshToken);
+      return true;
+    }catch(e){return false;}
+  }
   window.ExbAdmin={$,esc,fmt,findToken};
   // Navegación: SOLO mostrar/ocultar la capa de estadísticas.
-  // Nunca tocar location.hash: Sveltia CMS lo usa para sus rutas y pisarlo rompía el editor.
   let currentView='home', currentSection='', authed=false, validating=false, lastToken='';
   function updateChrome(){
     const hasToken=authed;
@@ -122,7 +151,7 @@
   // ---- Cerrar sesión + cierre automático por inactividad (5 min, aviso 30 s) ----
   async function logout(){
     try{
-      Object.keys(localStorage).forEach(k=>{if(/sveltia|decap|netlify|github/i.test(k))localStorage.removeItem(k);});
+      Object.keys(localStorage).forEach(k=>{if(k===SESSION_KEY||/sveltia|decap|netlify|github/i.test(k))localStorage.removeItem(k);});
       Object.keys(sessionStorage).forEach(k=>{if(/sveltia|decap|netlify|github/i.test(k))sessionStorage.removeItem(k);});
     }catch(e){}
     try{
@@ -165,7 +194,7 @@
       authed=true;lastToken=tk;$('exb-gate-login').disabled=false;
       const params=new URLSearchParams(location.search);
       const tab=params.get('tab');
-      // El hash #/collections/... es residual de Sveltia tras el login, no una
+      // El hash #/collections/... es residual de la versión anterior, no una
       // ruta elegida: se limpia para que el panel abra en Inicio. Los enlaces
       // directos intencionales usan ?tab= (pedidos, estadisticas, textos,
       // descargas, tienda) y se siguen respetando.
@@ -176,31 +205,71 @@
       else if(tab==='textos'||tab==='descargas'||tab==='tienda')goSection(tab);
       else show('home');
     }catch(e){
+      // Token vencido (8 h): renovarlo una vez con el refresh token guardado.
+      if((e.message==='401'||e.message==='403')&&await refreshSession()){
+        validating=false;lastToken='';return validateSession();
+      }
       authed=false;lastToken='';
-      if(e.message==='401'||e.message==='403'){try{Object.keys(localStorage).forEach(k=>{if(/sveltia|decap|netlify/i.test(k))localStorage.removeItem(k);});}catch(_){}}
+      if(e.message==='401'||e.message==='403')clearSession();
       $('exb-gate-msg').textContent='Sesión no válida. Inicia sesión con tu GitHub.';
       $('exb-gate-login').hidden=false;updateChrome();
     }
     validating=false;
   }
-  // Un solo botón: la tarjeta ExBoarD dispara directo el OAuth de GitHub que
-  // Sveltia mantiene oculto (#nc-root nunca se muestra), sin segundo botón blanco.
+  // Login directo: el botón abre la ventana OAuth de GitHub (puente
+  // sveltia-cms-auth) sin depender de ningún botón oculto de Sveltia,
+  // que ya ni se carga en esta página. El puente devuelve el token por
+  // postMessage tras el handshake 'authorizing:github'; solo se aceptan
+  // mensajes del origen exacto del puente.
+  let loginPopup=null, loginWatch=null;
+  function resetLoginBtn(msg){
+    const btn=$('exb-gate-login');
+    btn.disabled=false;btn.textContent='Iniciar sesión con GitHub';btn.hidden=false;
+    if(msg)$('exb-gate-msg').textContent=msg;
+    if(loginWatch){clearInterval(loginWatch);loginWatch=null;}
+    loginPopup=null;
+  }
+  window.addEventListener('message',event=>{
+    if(event.origin!==AUTH_ORIGIN||typeof event.data!=='string')return;
+    if(event.data==='authorizing:github'){
+      if(event.source)event.source.postMessage('authorizing:github',AUTH_ORIGIN);
+      return;
+    }
+    if(event.data.startsWith('authorization:github:success:')){
+      try{
+        const d=JSON.parse(event.data.slice('authorization:github:success:'.length));
+        if(!d||!d.token)throw new Error('sin-token');
+        saveSession(d.token,d.refreshToken||'');
+        if(loginPopup&&!loginPopup.closed)loginPopup.close();
+        resetLoginBtn('Sesión recibida. Entrando al panel…');
+        $('exb-gate-login').hidden=true;
+        lastToken='';validateSession();
+      }catch(e){resetLoginBtn('GitHub no devolvió la sesión. Inténtalo de nuevo.');}
+      return;
+    }
+    if(event.data.startsWith('authorization:github:error:')){
+      if(loginPopup&&!loginPopup.closed)loginPopup.close();
+      resetLoginBtn('No se pudo iniciar sesión con GitHub. Inténtalo de nuevo.');
+    }
+  });
   $('exb-gate-login').onclick=()=>{
     const btn=$('exb-gate-login');
+    // window.open debe ir directo en el clic para que el navegador no lo bloquee.
+    const url=AUTH_ORIGIN+'/auth?provider=github&site_id='+encodeURIComponent(location.hostname);
+    loginPopup=window.open(url,'exboard-github-login','popup=yes,width=620,height=720,menubar=no,toolbar=no');
+    if(!loginPopup){
+      resetLoginBtn('Tu navegador bloqueó la ventana de GitHub. Permite ventanas emergentes para exboardgaming.com y pulsa de nuevo.');
+      return;
+    }
+    loginPopup.focus();
     btn.disabled=true;btn.textContent='Abriendo GitHub…';
     $('exb-gate-msg').textContent='Completa el acceso en la ventana de GitHub.';
-    let tries=0;
-    const timer=setInterval(()=>{
-      const cmsBtn=[...document.querySelectorAll('#nc-root button')]
-        .find(b=>/iniciar sesión con github|sign in with github/i.test(b.textContent||''));
-      if(cmsBtn){
-        clearInterval(timer);cmsBtn.click();
-        setTimeout(()=>{if(!authed){btn.disabled=false;btn.textContent='Iniciar sesión con GitHub';}},3000);
-      }else if(++tries>=50){
-        clearInterval(timer);btn.disabled=false;btn.textContent='Iniciar sesión con GitHub';
-        $('exb-gate-msg').textContent='No se pudo abrir GitHub. Recarga la página e inténtalo de nuevo.';
-      }
-    },200);
+    if(loginWatch)clearInterval(loginWatch);
+    loginWatch=setInterval(()=>{
+      if(authed){clearInterval(loginWatch);loginWatch=null;return;}
+      if(!loginPopup||loginPopup.closed)
+        resetLoginBtn('La ventana de GitHub se cerró sin completar el acceso. Pulsa para intentarlo de nuevo.');
+    },500);
   };
   setInterval(()=>{if(!authed)validateSession();updateChrome();},1000);
   document.addEventListener('DOMContentLoaded',validateSession);
