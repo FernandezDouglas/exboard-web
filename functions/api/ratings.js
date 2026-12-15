@@ -1,13 +1,51 @@
 // Calificaciones de Descargas: estrellas 1-5 por programa, sin cuentas.
-// Guarda agregados en el mismo KV de analíticas (ANALYTICS_KV).
-// Anti-spam básico: un voto por navegador (localStorage en el cliente) +
-// hash anónimo de IP+programa en el servidor (no se guarda la IP).
-async function hashVote(ip, slug) {
-  const data = new TextEncoder().encode('exboard-rating:' + slug + ':' + ip);
-  const buf = await crypto.subtle.digest('SHA-256', data);
+// Anti-spam: allowlist desde data/downloads.json, máximo 5 intentos/10 min
+// por conexión, Turnstile verificado en servidor cuando TURNSTILE_SECRET_KEY
+// está configurado, y un voto por hash IP+programa durante 365 días.
+async function sha(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 const slugOk = s => /^[a-z0-9-]{1,60}$/.test(s);
+const slugify = name => String(name || 'programa').toLowerCase().normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-+|-+$/g, '').slice(0, 60) || 'programa';
+
+async function allowedSlugs(request, env) {
+  try {
+    const url = new URL('/data/downloads.json', request.url);
+    const res = env.ASSETS ? await env.ASSETS.fetch(url) : await fetch(url, {cf:{cacheTtl:300}});
+    if (!res.ok) return new Set();
+    const data = await res.json();
+    return new Set((data.items || []).map(d => slugify(d.name)));
+  } catch(e) { return new Set(); }
+}
+
+async function rateLimited(env, ip) {
+  const key = 'attempts:' + await sha('exboard-rating-attempts:' + ip);
+  const now = Date.now();
+  let arr = [];
+  try { arr = JSON.parse(await env.ANALYTICS_KV.get(key) || '[]'); } catch(e) {}
+  arr = (Array.isArray(arr) ? arr : []).filter(t => now - t < 600000);
+  if (arr.length >= 5) return true;
+  arr.push(now);
+  await env.ANALYTICS_KV.put(key, JSON.stringify(arr), {expirationTtl:600});
+  return false;
+}
+
+async function turnstileOk(env, token, ip) {
+  if (!env.TURNSTILE_SECRET_KEY) return true; // se activa al guardar el secreto en Pages
+  if (!token) return false;
+  const body = new FormData();
+  body.append('secret', env.TURNSTILE_SECRET_KEY);
+  body.append('response', token);
+  body.append('remoteip', ip);
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {method:'POST', body});
+    const j = await res.json().catch(() => ({}));
+    return j.success === true;
+  } catch(e) { return false; }
+}
 
 export async function onRequestGet({request, env}) {
   if (!env.ANALYTICS_KV) return Response.json({configured:false, ratings:{}});
@@ -19,7 +57,7 @@ export async function onRequestGet({request, env}) {
     try { r = JSON.parse(await env.ANALYTICS_KV.get('ratings:'+slug) || 'null'); } catch(e){}
     ratings[slug] = r && r.count ? {average: Math.round(r.sum/r.count*10)/10, count: r.count, dist: r.dist||[0,0,0,0,0]} : {average:0, count:0, dist:[0,0,0,0,0]};
   }
-  return Response.json({configured:true, ratings});
+  return Response.json({configured:true, ratings, turnstileSiteKey: env.TURNSTILE_SITE_KEY || ''});
 }
 
 export async function onRequestPost({request, env}) {
@@ -33,8 +71,14 @@ export async function onRequestPost({request, env}) {
   const stars = Number(data.stars);
   if (!slugOk(slug) || !Number.isInteger(stars) || stars < 1 || stars > 5)
     return Response.json({error:'bad'}, {status:400});
+  if (!(await allowedSlugs(request, env)).has(slug))
+    return Response.json({error:'programa'}, {status:400});
   const ip = request.headers.get('CF-Connecting-IP') || 'sin-ip';
-  const voteKey = 'vote:' + await hashVote(ip, slug);
+  if (await rateLimited(env, ip))
+    return Response.json({error:'espera'}, {status:429});
+  if (!(await turnstileOk(env, data.turnstileToken, ip)))
+    return Response.json({error:'verificacion'}, {status:403});
+  const voteKey = 'vote:' + await sha('exboard-rating:' + slug + ':' + ip);
   if (await env.ANALYTICS_KV.get(voteKey))
     return Response.json({error:'ya-votaste'}, {status:409});
   let r = {sum:0, count:0};

@@ -7,6 +7,35 @@
   function showEmpty() { grid.style.display = "none"; if (empty) empty.style.display = ""; }
 
   function slugify(name){return String(name||"programa").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60)||"programa";}
+
+  var turnstileSiteKey="", turnstileWidget=null, turnstileReady=null, turnstileResolve=null;
+  function loadTurnstile(){
+    if(!turnstileSiteKey) return Promise.resolve("");
+    if(turnstileReady) return turnstileReady;
+    turnstileReady=new Promise(function(resolve){
+      var box=document.createElement("div"); box.style.display="none"; document.body.appendChild(box);
+      function render(){
+        try{turnstileWidget=window.turnstile.render(box,{sitekey:turnstileSiteKey,size:"invisible",
+          callback:function(t){if(turnstileResolve){turnstileResolve(t||"");turnstileResolve=null;}}, "error-callback":function(){if(turnstileResolve){turnstileResolve("");turnstileResolve=null;}}});}catch(e){resolve("");}
+      }
+      if(window.turnstile){render();return;}
+      var sc=document.createElement("script"); sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      sc.async=true; sc.onload=render; sc.onerror=function(){resolve("");}; document.head.appendChild(sc);
+    });
+    return turnstileReady;
+  }
+  function turnstileToken(){
+    if(!turnstileSiteKey) return Promise.resolve("");
+    return loadTurnstile().then(function(){
+      return new Promise(function(resolve){
+        if(!window.turnstile||turnstileWidget===null){resolve("");return;}
+        try{turnstileResolve=resolve; window.turnstile.reset(turnstileWidget);
+          window.turnstile.execute(turnstileWidget);
+          setTimeout(function(){if(turnstileResolve===resolve){turnstileResolve=null;resolve("");}},8000);
+        }catch(e){resolve("");}
+      });
+    });
+  }
   function ratingBlock(d){
     var slug=slugify(d.name);
     var wrap=document.createElement("div"); wrap.className="rating"; wrap.dataset.slug=slug;
@@ -33,16 +62,18 @@
     }
     function vote(n){
       mine=n; paint(n); info.textContent="Guardando tu voto…";
-      fetch("/api/ratings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({slug:slug,stars:n})})
+      turnstileToken().then(function(token){
+      fetch("/api/ratings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({slug:slug,stars:n,turnstileToken:token})})
         .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})
         .then(function(res){
           if(res.ok){try{localStorage.setItem("exboard_rating_"+slug,String(n));}catch(e){}
             show(res.j.average,res.j.count); label.textContent="¡Gracias por calificar!";}
           else if(res.j&&res.j.error==="ya-votaste"){try{localStorage.setItem("exboard_rating_"+slug,String(n));}catch(e){}
             info.textContent="Ya calificaste esta app desde esta conexión 👌";}
-          else{mine=0;paint(0);info.textContent="Las calificaciones se están activando, vuelve pronto.";}
+          else{mine=0;paint(0);info.textContent=(res.j&&res.j.error==="espera")?"Espera unos minutos para volver a intentarlo 👌":(res.j&&res.j.error==="verificacion")?"No se pudo verificar tu voto, inténtalo de nuevo.":"Las calificaciones se están activando, vuelve pronto.";}
         })
         .catch(function(){mine=0;paint(0);info.textContent="No se pudo guardar tu voto, inténtalo de nuevo.";});
+      });
     }
     wrap._show=show; wrap._info=info;
     return wrap;
@@ -103,6 +134,7 @@
       if (slugs) fetch("/api/ratings?slugs="+encodeURIComponent(slugs))
         .then(function(r){return r.json();})
         .then(function(j){
+          turnstileSiteKey=j.turnstileSiteKey||""; if(turnstileSiteKey) loadTurnstile();
           blocks.forEach(function(b){
             if (!j.configured) { b._info.textContent="Calificaciones activándose pronto ⭐"; return; }
             var r=(j.ratings||{})[b.dataset.slug]||{average:0,count:0};
