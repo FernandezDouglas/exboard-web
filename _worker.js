@@ -14,7 +14,7 @@ function secure(resp, pathname) {
   h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   h.set('Permissions-Policy', (pathname==='/herramientas'||pathname.startsWith('/herramientas/')) ? 'camera=(), microphone=(self), geolocation=(), payment=(), hid=(self)' : 'camera=(), microphone=(), geolocation=(), payment=(), hid=(self)');
   h.set('Content-Security-Policy', pathname.startsWith('/admin') ? CSP_ADMIN : (pathname==='/herramientas'||pathname.startsWith('/herramientas/')) ? CSP_HERRAMIENTAS : CSP_SITE);
-  if (pathname.startsWith('/api/')) h.set('Cache-Control', 'no-store');
+  if (pathname.startsWith('/api/') || pathname.startsWith('/admin')) h.set('Cache-Control', 'no-store');
   return new Response(resp.body, {status: resp.status, statusText: resp.statusText, headers: h});
 }
 export default {

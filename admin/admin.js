@@ -1,6 +1,12 @@
 // Admin ExBoarD: navegación, sesión y utilidades compartidas.
 (function(){
-  const $=id=>document.getElementById(id);
+  // Si el navegador trae un HTML viejo en caché y falta algún elemento nuevo,
+  // el login no debe romperse: los elementos ausentes se tratan como inertes.
+  const dummyEl=()=>({hidden:true,disabled:false,textContent:'',innerHTML:'',value:'',style:{},dataset:{},
+    classList:{toggle(){},add(){},remove(){},contains(){return false;}},
+    setAttribute(){},addEventListener(){},querySelector(){return null;},querySelectorAll(){return [];},
+    closest(){return null;},focus(){}});
+  const $=id=>document.getElementById(id)||dummyEl();
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt=n=>Number(n||0).toLocaleString('es');
   const SESSION_KEY='exboard-admin-session';
@@ -27,8 +33,9 @@
       const m=(localStorage.getItem(k)||'').match(re); if(m)return m[1];}
     return '';
   }
-  async function refreshSession(){
+  async function refreshSession(expectedToken){
     const session=readSession();
+    if(expectedToken&&(!session||session.token!==expectedToken))return false;
     if(!session||!session.refreshToken)return false;
     try{
       const r=await fetch(AUTH_ORIGIN+'/auth',{method:'POST',
@@ -36,13 +43,14 @@
         body:JSON.stringify({grant_type:'refresh_token',refresh_token:session.refreshToken})});
       const d=await r.json().catch(()=>null);
       if(!r.ok||!d||!d.access_token)return false;
+      if(expectedToken&&findToken()!==expectedToken)return false;
       saveSession(d.access_token,d.refresh_token||session.refreshToken);
       return true;
     }catch(e){return false;}
   }
   window.ExbAdmin={$,esc,fmt,findToken};
   // Navegación: SOLO mostrar/ocultar la capa de estadísticas.
-  let currentView='home', currentSection='', authed=false, validating=false, lastToken='';
+  let currentView='home', currentSection='', authed=false, validating=false, lastToken='', validationSeq=0;
   function updateChrome(){
     const hasToken=authed;
     $('exb-gate').hidden=authed;
@@ -192,19 +200,21 @@
   },1000);
   async function validateSession(){
     const tk=findToken();
-    if(!tk){authed=false;lastToken='';if(!$('exb-gate-login').disabled){$('exb-gate-msg').textContent='Inicia sesión para entrar al panel.';$('exb-gate-login').hidden=false;}updateChrome();return;}
-    if(validating||tk===lastToken&&authed)return;
+    if(!tk){validationSeq++;authed=false;lastToken='';validating=false;
+      if(!$('exb-gate-login').disabled){$('exb-gate-msg').textContent='Inicia sesión para entrar al panel.';$('exb-gate-login').hidden=false;}
+      updateChrome();return;}
+    if(tk===lastToken&&authed)return;
+    const seq=++validationSeq;
     validating=true;$('exb-gate-msg').textContent='Verificando tu sesión…';$('exb-gate-login').hidden=true;
     try{
       const r=await fetch('/api/admin/me',{headers:{Authorization:'Bearer '+tk}});
+      // Si mientras tanto llegó una sesión nueva por OAuth, esta respuesta
+      // vieja no debe pisarla ni borrarla.
+      if(seq!==validationSeq||findToken()!==tk)return;
       if(!r.ok)throw new Error(r.status);
       authed=true;lastToken=tk;$('exb-gate-login').disabled=false;
       const params=new URLSearchParams(location.search);
       const tab=params.get('tab');
-      // El hash #/collections/... es residual de la versión anterior, no una
-      // ruta elegida: se limpia para que el panel abra en Inicio. Los enlaces
-      // directos intencionales usan ?tab= (pedidos, estadisticas, textos,
-      // descargas, tienda, marca) y se siguen respetando.
       if(/^#\/collections\//.test(location.hash))
         history.replaceState(null,'',location.pathname+location.search);
       if(tab==='pedidos')show('orders');
@@ -213,16 +223,19 @@
       else if(tab==='marca'||tab==='textos'||tab==='noticias'||tab==='descargas'||tab==='tienda')goSection(tab);
       else show('home');
     }catch(e){
-      // Token vencido (8 h): renovarlo una vez con el refresh token guardado.
-      if((e.message==='401'||e.message==='403')&&await refreshSession()){
-        validating=false;lastToken='';return validateSession();
+      if(seq!==validationSeq||findToken()!==tk)return;
+      if((e.message==='401'||e.message==='403')&&await refreshSession(tk)){
+        if(findToken()!==tk){lastToken='';return validateSession();}
+        return;
       }
+      if(seq!==validationSeq||findToken()!==tk)return;
       authed=false;lastToken='';
       if(e.message==='401'||e.message==='403')clearSession();
       $('exb-gate-msg').textContent='Sesión no válida. Inicia sesión con tu GitHub.';
       $('exb-gate-login').hidden=false;updateChrome();
+    }finally{
+      if(seq===validationSeq)validating=false;
     }
-    validating=false;
   }
   // Login directo: el botón abre la ventana OAuth de GitHub (puente
   // sveltia-cms-auth) sin depender de ningún botón oculto de Sveltia,
@@ -247,7 +260,7 @@
       try{
         const d=JSON.parse(event.data.slice('authorization:github:success:'.length));
         if(!d||!d.token)throw new Error('sin-token');
-        saveSession(d.token,d.refreshToken||'');
+        validationSeq++;validating=false;saveSession(d.token,d.refreshToken||'');
         if(loginPopup&&!loginPopup.closed)loginPopup.close();
         resetLoginBtn('Sesión recibida. Entrando al panel…');
         $('exb-gate-login').hidden=true;
@@ -274,12 +287,17 @@
     $('exb-gate-msg').textContent='Completa el acceso en la ventana de GitHub.';
     if(loginWatch)clearInterval(loginWatch);
     loginWatch=setInterval(()=>{
-      if(authed){clearInterval(loginWatch);loginWatch=null;return;}
+      if(authed||findToken()){clearInterval(loginWatch);loginWatch=null;if(!authed)validateSession();return;}
       if(!loginPopup||loginPopup.closed)
         resetLoginBtn('La ventana de GitHub se cerró sin completar el acceso. Pulsa para intentarlo de nuevo.');
     },500);
   };
-  setInterval(()=>{if(!authed)validateSession();updateChrome();},1000);
+  // No validar cada segundo: eso competía con el regreso OAuth y podía
+  // borrar una sesión recién recibida. Solo al cargar, volver a la pestaña
+  // o si otra pestaña guarda la sesión.
+  setInterval(updateChrome,1000);
+  window.addEventListener('focus',()=>{if(!authed)validateSession();});
+  window.addEventListener('storage',e=>{if(e.key===SESSION_KEY&&!authed)validateSession();});
   document.addEventListener('DOMContentLoaded',validateSession);
   validateSession();
 })();
