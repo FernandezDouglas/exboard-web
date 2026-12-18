@@ -29,6 +29,24 @@
       "badge": "Recomendado por ExBoarD",
       "note": "Enlace de afiliado: si compras desde aquí, ExBoarD puede recibir una comisión sin costo extra para ti.",
       "confirm_title": "¿Comprar en Razer?"
+    },
+    {
+      "name": "Configuración OBS + Multistream",
+      "description": "Tu directo listo como el de ExBoarD: OBS configurado y optimizado para tu PC, multistream horizontal + vertical (TikTok + Twitch/Kick/YouTube), cámara, micrófono y audio ajustados, bitrate y encoder según tu PC e internet, alertas y canvas personalizados, y prueba de directo contigo. Pedido por Discord con ticket; se agenda y se hace contigo en llamada.",
+      "price": "$45 USD",
+      "image": "/assets/products/obs-multistream.png",
+      "order_url": "https://discord.gg/UF9n665pkH",
+      "button_label": "Pedir por Discord 🎫",
+      "badge": "Nuevo"
+    },
+    {
+      "name": "Configuración OBS básica",
+      "description": "Empieza a transmitir bien desde el primer día: escenas, cámara y micrófono configurados, bitrate y encoder según tu PC y prueba de directo contigo. Sin multistream ni alertas. Pedido por Discord con ticket.",
+      "price": "$25 USD",
+      "image": "/assets/products/obs-basica.png",
+      "order_url": "https://discord.gg/UF9n665pkH",
+      "button_label": "Pedir por Discord 🎫",
+      "badge": "Nuevo"
     }
   ]
 }
