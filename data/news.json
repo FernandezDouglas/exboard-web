@@ -5,12 +5,9 @@
   "items": [
     {
       "title": "¿Jugar en PC es ventaja o excusa?",
-      "thumb_title": "PC vs PS5",
-      "badge": "Nuevo",
       "date": "10 dic, 7:00 PM",
       "meta": "Debate abierto",
       "text": "PC contra PS5, sin vueltas. ¿Ventaja real o pura excusa? Deja tu bando en los comentarios.",
-      "gradient": "linear-gradient(120deg, #7c4dff, #00e5ff)",
       "facebook": "https://facebook.com/reel/1941313824305237/",
       "tiktok": "https://www.tiktok.com/@exboard_/video/7716602839987981582",
       "youtube": "https://youtube.com/shorts/mjrKL0cORPs",
@@ -23,12 +20,9 @@
     },
     {
       "title": "¿Cómo ver Warzone así de colorido?",
-      "thumb_title": "Warzone a todo color",
-      "badge": "Nuevo",
       "date": "10 dic, 12:30 PM",
       "meta": "Tip rápido",
       "text": "El filtro que uso para que el juego se vea así de vivo. Pruébalo y dime si te funcionó.",
-      "gradient": "linear-gradient(120deg, #00e5ff, #7c4dff)",
       "facebook": "https://facebook.com/reel/1018016544712238/",
       "tiktok": "https://www.tiktok.com/@exboard_/video/7717691682522762509",
       "youtube": "https://youtube.com/shorts/qHinSmNCPp4",
@@ -41,9 +35,7 @@
     },
     {
       "title": "¿La PPSh-41 le quitó el trono a la CSG-35?",
-      "thumb_title": "PPSh-41 vs CSG-35",
       "text": "Frente a frente en corta distancia. ¿Con cuál te quedas?",
-      "gradient": "linear-gradient(120deg, #00e5ff, #7c4dff)",
       "facebook": "https://www.facebook.com/profile.php?id=61577159882038",
       "tiktok": "https://www.tiktok.com/@exboard_",
       "youtube": "https://www.youtube.com/@ExBoarD",
@@ -52,15 +44,14 @@
         "Meta",
         "PPSh-41",
         "CSG-35"
-      ]
+      ],
+      "date": "9 dic, 7:00 PM"
     },
     {
       "title": "Axion y CSG-35 en acción",
-      "thumb_title": "Axion y CSG-35",
       "date": "9 dic, 12:30 PM",
       "meta": "685 vistas en 7 h",
       "text": "Axion en larga y CSG-35 en corta, a prueba en partida real.",
-      "gradient": "linear-gradient(120deg, #7c4dff, #00e5ff)",
       "facebook": "https://www.facebook.com/profile.php?id=61577159882038",
       "tiktok": "https://www.tiktok.com/@exboard_",
       "youtube": "https://www.youtube.com/@ExBoarD",

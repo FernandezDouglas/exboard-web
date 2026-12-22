@@ -69,25 +69,6 @@
         var article = document.createElement("article");
         article.className = "post";
         article.setAttribute("data-nets", nets.join(" "));
-        var thumb = document.createElement("div");
-        thumb.className = "post-thumb";
-        thumb.style.setProperty("--thumb", safeGradient(it.gradient, i));
-        var img = safeImage(it.image);
-        if (img) {
-          var im = document.createElement("img");
-          im.src = img; im.alt = ""; im.loading = "lazy";
-          thumb.appendChild(im);
-        }
-        if (typeof it.badge === "string" && it.badge.trim()) {
-          var badge = document.createElement("span");
-          badge.className = "badge-new"; badge.textContent = it.badge.trim();
-          thumb.appendChild(badge);
-        }
-        var tt = document.createElement("span");
-        tt.className = "thumb-title";
-        tt.textContent = (typeof it.thumb_title === "string" && it.thumb_title.trim()) ? it.thumb_title.trim() : it.title.trim();
-        thumb.appendChild(tt);
-        article.appendChild(thumb);
         var body = document.createElement("div"); body.className = "post-body";
         var meta = document.createElement("div"); meta.className = "post-meta";
         if (typeof it.date === "string" && it.date.trim()) {
