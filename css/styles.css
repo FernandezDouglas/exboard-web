@@ -796,15 +796,22 @@ main section { padding-top: 34px; padding-bottom: 34px; }
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity .22s ease, transform .22s ease, visibility 0s linear .22s;
 }
-.discord-float:hover, .discord-float:focus-visible {
-  transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 12px 36px rgba(124,77,255,.55), 0 4px 14px rgba(0,0,0,.5);
-  outline: none;
+/* Tooltip «Comunidad» SOLO con cursor real (escritorio): en teléfono el
+   :hover se queda pegado tras tocar y la etiqueta no debe verse nunca. */
+@media (hover: hover) and (pointer: fine) {
+  .discord-float:hover, .discord-float:focus-visible {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 12px 36px rgba(124,77,255,.55), 0 4px 14px rgba(0,0,0,.5);
+    outline: none;
+  }
+  .discord-float:hover::after, .discord-float:focus-visible::after {
+    opacity: 1; visibility: visible;
+    transform: translateY(-50%) translateX(0);
+    transition: opacity .22s ease, transform .22s ease;
+  }
 }
-.discord-float:hover::after, .discord-float:focus-visible::after {
-  opacity: 1; visibility: visible;
-  transform: translateY(-50%) translateX(0);
-  transition: opacity .22s ease, transform .22s ease;
+@media (hover: none), (pointer: coarse) {
+  .discord-float::after { display: none; content: none; }
 }
 @media (max-width: 640px) {
   .discord-float {
@@ -849,3 +856,8 @@ main section { padding-top: 34px; padding-bottom: 34px; }
 }
 .hero-data { margin: 14px 0 0; color: var(--muted, #aab3d6); font-size: 1rem; }
 .hero-data b { color: #fff; }
+
+/* Paridad PC/teléfono (Douglas 2026-12-22): mismo contenido en ambos,
+   solo cambia la disposición. Ninguna sección, tarjeta ni texto se oculta
+   por ancho de pantalla; el menú móvil es cascada accesible, no contenido
+   distinto. */
