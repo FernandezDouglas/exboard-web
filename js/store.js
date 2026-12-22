@@ -21,7 +21,7 @@
       if (!items.length) { showEmpty(); return; }
       if (empty) empty.style.display = "none";
       items.forEach(function (d) {
-        var card = document.createElement("article"); card.className = "download-card product-card";
+        var card = document.createElement("article"); card.className = "download-card product-card" + (/gratis/i.test(d.price||"") ? " product-free" : "");
         if (d.image) {
           var img = document.createElement("img"); img.className = "product-img";
           img.src = d.image; img.alt = d.name || "Producto"; img.loading = "lazy"; card.appendChild(img);
@@ -38,11 +38,11 @@
         }
         var btn = document.createElement("a"); btn.className = "btn btn-grad";
         btn.href = d.order_url || "https://discord.gg/UF9n665pkH";
-        btn.target = "_blank";
-        btn.rel = d.note ? "sponsored noopener noreferrer" : "noopener";
+        var internal = /^\/(?!\/)/.test(btn.href.replace(location.origin, ""));
+        if (!internal) { btn.target = "_blank"; btn.rel = d.note ? "sponsored noopener noreferrer" : "noopener"; }
         btn.textContent = d.button_label || "Pedir por Discord 🎫";
         // Salida de acción: confirm-actions.js pregunta antes de abrir Discord.
-        btn.setAttribute("data-confirm-action", "");
+        if (!internal) btn.setAttribute("data-confirm-action", "");
         if (d.name) btn.dataset.confirmName = d.name;
         if (d.price) btn.dataset.confirmPrice = d.price;
         if (d.confirm_title) btn.dataset.confirmTitle = d.confirm_title;

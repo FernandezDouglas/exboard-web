@@ -607,3 +607,34 @@ button.social-card{font:inherit;color:inherit;text-align:left;cursor:pointer;wid
 .product-note { font-size: .82rem; opacity: .75; }
 
 .brand-logo{width:34px;height:34px;object-fit:contain;flex:none}
+
+/* === Reorganización test 2026-12-22: tienda protagonista, redes compactas,
+   noticias sin mosaicos grandes, acabado CSS pulido (tarjetas/sombras/botones) === */
+.hero { padding-top: 34px; padding-bottom: 30px; }
+main section { padding-top: 34px; padding-bottom: 34px; }
+.btn { border-radius: 14px; box-shadow: 0 10px 28px rgba(0,229,255,.18); transition: transform .18s ease, box-shadow .18s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(124,77,255,.32); }
+.download-card, .post, .spec { border-radius: 20px; box-shadow: 0 18px 44px rgba(0,0,0,.42); transition: transform .18s ease, border-color .18s ease; }
+.download-card:hover, .post:hover { transform: translateY(-4px); }
+.product-card .product-img { border-radius: 14px; }
+.product-free { border: 2px solid var(--green, #39ff88) !important; }
+.product-free .product-price { color: var(--green, #39ff88); }
+.product-free .product-img { background: rgba(57,255,136,.06); object-fit: contain; padding: 18px; }
+/* Redes compactas: franja de chips */
+.social-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.social-card { padding: 12px 14px; border-radius: 16px; gap: 2px; box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+.social-card .ic { width: 34px; height: 34px; }
+.social-card .ic svg { width: 18px; height: 18px; }
+.social-card h3 { font-size: .92rem; }
+.social-card .handle { font-size: .85rem; }
+.social-card .note, .social-card .go { display: none; }
+.social-card .followers { font-size: 1rem; }
+.social-card .followers small { display: inline; margin-left: 4px; font-size: .78rem; }
+/* Noticias: sin mosaico de color grande, solo franja fina con título */
+.post-thumb { height: 54px; min-height: 54px; background: linear-gradient(120deg, rgba(124,77,255,.28), rgba(0,229,255,.22)); }
+.post-thumb::before, .post-thumb::after { opacity: .25; }
+.post-thumb .thumb-title { font-size: 1rem; }
+@media (max-width: 640px) {
+  .social-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero { padding-top: 24px; }
+}

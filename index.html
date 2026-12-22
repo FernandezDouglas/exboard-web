@@ -48,11 +48,11 @@
         </button>
         <nav id="mainNav" aria-label="Menú principal">
           <a href="#inicio">Inicio</a>
-          <a href="#bio">Bio</a>
+          <a href="#tienda">Tienda</a>
           <a href="#redes">Redes</a>
           <a href="#noticias">Videos</a>
           <a href="#descargas">Descargas</a>
-          <a href="#tienda">Tienda</a>
+          <a href="#bio">Bio</a>
           <a href="calibrar-mando/">Herramientas</a>
         </nav>
       </div>
@@ -77,8 +77,9 @@
           Nivel en partida, directos y comunidad en español.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-grad" href="#noticias">Ver últimos videos</a>
-          <a class="btn btn-ghost" href="#bio">Conocer a <span data-brand-name>ExBoarD</span></a>
+          <a class="btn btn-grad" href="#tienda">Ver la Tienda</a>
+          <a class="btn btn-ghost" href="herramientas/">Calibrar mi mando GRATIS</a>
+          <a class="btn btn-ghost" href="#noticias">Ver últimos videos</a>
           <a class="btn btn-ghost" href="#redes">Sígueme en mis redes</a>
           <div class="live-pills" id="liveIcons" role="group" aria-label="Estado de directos">
             <a class="live-pill is-offline" data-brand-social="tiktok" data-live-platform="tiktok" href="https://www.tiktok.com/@exboard_" target="_blank" rel="noopener" aria-label="TikTok offline" title="TikTok offline"><span class="live-pill-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><path id="tt-ico" d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.84-.24-1.75-.23-2.6.07-1.12.38-2.04 1.31-2.35 2.47-.21.72-.15 1.51.16 2.2.49 1.08 1.66 1.79 2.84 1.79 1.36.05 2.65-.82 3.24-2.03.32-.61.41-1.32.41-2.01.1-3.74.06-7.49.08-11.23.02-1.06.02-2.12.01-3.18z"/></defs><use href="#tt-ico" fill="#25F4EE" transform="translate(-.7 .5)"/><use href="#tt-ico" fill="#FE2C55" transform="translate(.7 -.5)"/><use href="#tt-ico" fill="#fff"/></svg></span><span class="live-state">Offline</span><span class="live-icon-dot" aria-hidden="true"></span></a>
@@ -109,20 +110,17 @@
     </header>
 
     <main class="wrap">
-      <!-- BIOGRAFÍA -->
-      <section id="bio" aria-labelledby="bio-h">
-        <div class="sec-head"><h2 id="bio-h"><span data-content="bio_title_prefix">Sobre</span> <span class="grad-text" data-brand-name>ExBoarD</span></h2></div>
-        <p class="sec-sub" data-content="bio_sub">Quién es ExBoarD, en corto.</p>
-        <div class="bio-grid">
-          <div class="bio-main">
-            <p><span data-content="bio_long">ExBoarD es un streamer y gamer venezolano. Su fuerte es Warzone competitivo como pro player: video diario, directos diarios y configuraciones de audio, gráficos y equipo al máximo nivel competitivo.</span> <span data-content="bio_phrase">Su sello: competir en serio, porque ganar es la prioridad</span></p>
-          </div>
+      <!-- TIENDA -->
+      <section id="tienda" aria-labelledby="tienda-h">
+        <div class="sec-head">
+          <h2 id="tienda-h" data-store="title">Tienda <span class="grad-text" data-brand-name>ExBoarD</span></h2>
         </div>
-        <div class="spec-grid" data-brand-aria="Facetas de {name}" aria-label="Facetas de ExBoarD">
-          <div class="spec"><span class="k" data-content="bio_card1_kicker">Competitivo</span><h3 data-content="bio_card1_title">Warzone Pro Player</h3><p data-content="bio_card1_text">Su juego fuerte: nivel de proplayer y mentalidad de torneo en Rebirth Island.</p></div>
-          <div class="spec"><span class="k" data-content="bio_card2_kicker">Gamer</span><h3 data-content="bio_card2_title">Streamer y gamer</h3><p data-content="bio_card2_text">Gameplay, directos y contenido diario en español.</p></div>
-          <div class="spec"><span class="k" data-content="bio_card3_kicker">En vivo</span><h3 data-content="bio_card3_title">Directos con la comunidad</h3><p data-content="bio_card3_text">Directo casi siempre en TikTok; a veces también en Twitch y Kick, con los que entran al lobby.</p></div>
-          <div class="spec"><span class="k" data-content="bio_card4_kicker">Comunidad</span><h3 data-content="bio_card4_title">Debates en español</h3><p data-content="bio_card4_text">Preguntas y encuestas: PC vs PS5, bandos y errores que cuestan partidas.</p></div>
+        <p class="sec-sub" data-store="subtitle">Productos y servicios de ExBoarD para la comunidad. Pide tu optimización abriendo un ticket en Discord.</p>
+        <div class="downloads-grid" id="storeGrid"></div>
+        <div class="downloads-empty" id="storeEmpty">
+          <div class="dl-icon" aria-hidden="true">🛒</div>
+          <h3 data-store="empty_title">Pronto</h3>
+          <p data-store="empty_text">Estoy preparando los primeros productos de la tienda. Vuelve pronto.</p>
         </div>
       </section>
 
@@ -208,7 +206,7 @@
 
         <div class="feed" id="feed">
           <!-- Debate PC vs PS5 -->
-          <article class="post" data-nets="facebook tiktok youtube">
+          <article class="post" data-nets="facebook instagram tiktok youtube">
             <div class="post-thumb" style="--thumb: linear-gradient(120deg, #7c4dff, #00e5ff)">
               <span class="badge-new">Nuevo</span>
               <span class="thumb-title">PC vs PS5</span>
@@ -221,12 +219,13 @@
                 <a href="https://facebook.com/reel/1941313824305237/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg>Facebook</a>
                 <a href="https://www.tiktok.com/@exboard_/video/7716602839987981582" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.6 0-3-.5-3.9-1.3v6.6c0 3.4-2.4 5.8-5.6 5.8A5.5 5.5 0 0 1 5.5 15c0-3.2 2.6-5.7 5.9-5.5v3.1c-1.5-.3-2.8.8-2.8 2.4 0 1.4 1 2.4 2.3 2.4 1.5 0 2.6-1.1 2.6-2.9V3h3.1z"/></svg>TikTok</a>
                 <a href="https://youtube.com/shorts/mjrKL0cORPs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12 10 15.2z"/></svg>YouTube</a>
+              <a href="https://www.instagram.com/exboard_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
               </div>
             </div>
           </article>
 
           <!-- Filtro de colores -->
-          <article class="post" data-nets="facebook tiktok youtube">
+          <article class="post" data-nets="facebook instagram tiktok youtube">
             <div class="post-thumb" style="--thumb: linear-gradient(120deg, #00e5ff, #7c4dff)">
               <span class="badge-new">Nuevo</span>
               <span class="thumb-title">Warzone a todo color</span>
@@ -239,6 +238,7 @@
                 <a href="https://facebook.com/reel/1018016544712238/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg>Facebook</a>
                 <a href="https://www.tiktok.com/@exboard_/video/7717691682522762509" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.6 0-3-.5-3.9-1.3v6.6c0 3.4-2.4 5.8-5.6 5.8A5.5 5.5 0 0 1 5.5 15c0-3.2 2.6-5.7 5.9-5.5v3.1c-1.5-.3-2.8.8-2.8 2.4 0 1.4 1 2.4 2.3 2.4 1.5 0 2.6-1.1 2.6-2.9V3h3.1z"/></svg>TikTok</a>
                 <a href="https://youtube.com/shorts/qHinSmNCPp4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12 10 15.2z"/></svg>YouTube</a>
+              <a href="https://www.instagram.com/exboard_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
               </div>
             </div>
           </article>
@@ -333,17 +333,20 @@
       </section>
 
 
-      <!-- TIENDA -->
-      <section id="tienda" aria-labelledby="tienda-h">
-        <div class="sec-head">
-          <h2 id="tienda-h" data-store="title">Tienda <span class="grad-text" data-brand-name>ExBoarD</span></h2>
+      <!-- BIOGRAFÍA -->
+      <section id="bio" aria-labelledby="bio-h">
+        <div class="sec-head"><h2 id="bio-h"><span data-content="bio_title_prefix">Sobre</span> <span class="grad-text" data-brand-name>ExBoarD</span></h2></div>
+        <p class="sec-sub" data-content="bio_sub">Quién es ExBoarD, en corto.</p>
+        <div class="bio-grid">
+          <div class="bio-main">
+            <p><span data-content="bio_long">ExBoarD es un streamer y gamer venezolano. Su fuerte es Warzone competitivo como pro player: video diario, directos diarios y configuraciones de audio, gráficos y equipo al máximo nivel competitivo.</span> <span data-content="bio_phrase">Su sello: competir en serio, porque ganar es la prioridad</span></p>
+          </div>
         </div>
-        <p class="sec-sub" data-store="subtitle">Productos y servicios de ExBoarD para la comunidad. Pide tu optimización abriendo un ticket en Discord.</p>
-        <div class="downloads-grid" id="storeGrid"></div>
-        <div class="downloads-empty" id="storeEmpty">
-          <div class="dl-icon" aria-hidden="true">🛒</div>
-          <h3 data-store="empty_title">Pronto</h3>
-          <p data-store="empty_text">Estoy preparando los primeros productos de la tienda. Vuelve pronto.</p>
+        <div class="spec-grid" data-brand-aria="Facetas de {name}" aria-label="Facetas de ExBoarD">
+          <div class="spec"><span class="k" data-content="bio_card1_kicker">Competitivo</span><h3 data-content="bio_card1_title">Warzone Pro Player</h3><p data-content="bio_card1_text">Su juego fuerte: nivel de proplayer y mentalidad de torneo en Rebirth Island.</p></div>
+          <div class="spec"><span class="k" data-content="bio_card2_kicker">Gamer</span><h3 data-content="bio_card2_title">Streamer y gamer</h3><p data-content="bio_card2_text">Gameplay, directos y contenido diario en español.</p></div>
+          <div class="spec"><span class="k" data-content="bio_card3_kicker">En vivo</span><h3 data-content="bio_card3_title">Directos con la comunidad</h3><p data-content="bio_card3_text">Directo casi siempre en TikTok; a veces también en Twitch y Kick, con los que entran al lobby.</p></div>
+          <div class="spec"><span class="k" data-content="bio_card4_kicker">Comunidad</span><h3 data-content="bio_card4_title">Debates en español</h3><p data-content="bio_card4_text">Preguntas y encuestas: PC vs PS5, bandos y errores que cuestan partidas.</p></div>
         </div>
       </section>
 
