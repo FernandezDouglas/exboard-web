@@ -740,3 +740,28 @@ main section { padding-top: 34px; padding-bottom: 34px; }
   .social-card .ic svg { width: 35px; height: 35px; }
   .social-card .ic .kick-k { font-size: 1.9rem; }
 }
+
+/* === Redes simétricas: Streams / Videos diarios (Douglas 2026-12-22) === */
+.social-group-title { font-family: "Orbitron", sans-serif; font-size: 1.05rem; margin: 22px 0 4px; }
+.social-group-sub { margin: 0 0 12px; }
+.social-grid-streams { grid-template-columns: repeat(3, 1fr); }
+.social-grid-videos { grid-template-columns: repeat(4, 1fr); }
+.social-card { height: 100%; }
+.social-card .card-pill {
+  align-self: center; display: inline-flex; align-items: center; gap: 7px;
+  font-family: "Orbitron", sans-serif; font-size: .62rem; font-weight: 800;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--cyan); border: 1px solid rgba(0,229,255,.4);
+  background: rgba(0,229,255,.08); padding: 5px 11px; border-radius: 999px;
+  min-height: 24px; box-sizing: border-box;
+}
+.social-card.is-offline .live-state-pill { color: #ff5a5a; border-color: rgba(255,90,90,.45); background: rgba(255,90,90,.08); }
+.social-card.is-online .live-state-pill { color: #00e676; border-color: rgba(0,230,118,.5); background: rgba(0,230,118,.1); }
+.social-card .live-icon-dot { display: none; width: 8px; height: 8px; border-radius: 50%; background: #ff2d2d; box-shadow: 0 0 10px rgba(255,45,45,.8); }
+.social-card.is-online .live-icon-dot { display: block; }
+@media (max-width: 900px) { .social-grid-videos { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .social-grid-streams { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .social-grid-videos { grid-template-columns: repeat(2, 1fr); }
+  .social-card .handle { font-size: .78rem; }
+}
