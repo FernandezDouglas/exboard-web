@@ -14,6 +14,15 @@
       "button_label": "Calibrar ahora"
     },
     {
+      "name": "Prueba de audio",
+      "description": "¿Distingues de dónde vienen los pasos? Prueba gratis con audífonos: frente, lados, detrás, arriba y abajo, mirando con tu mando. Sin instalar nada.",
+      "price": "GRATIS",
+      "image": "/assets/products/audifonos-razer.jpg",
+      "order_url": "/audio/",
+      "button_label": "Probar ahora",
+      "badge": "Nuevo"
+    },
+    {
       "name": "Optimización",
       "description": "Optimización Pro (Windows + BIOS + Periféricos)\nTodo el pack Windows + tuning seguro de BIOS (XMP/EXPO, Curve Optimizer/Undervolt, ReBAR), GPU y polling rate de control/mando\nAtención y pedido por ticket en Discord.",
       "price": "$75 USD",

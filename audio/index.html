@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prueba de audio Warzone — ¿De dónde vienen los pasos? | ExBoarD</title>
+<meta name="description" content="Prueba gratis con audífonos si distingues pasos al frente, lados, detrás, arriba y abajo. Conecta tu mando y mira con el stick derecho. Herramienta de ExBoarD.">
+<link rel="icon" href="/favicon.ico">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:#070816;color:#fff;min-height:100vh}
+a{color:#00e5ff}.wrap{max-width:1040px;margin:auto;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.4px;color:#fff;text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:10px}.brand b{color:#00e5ff}
+.back{border:1px solid #2b2d5c;border-radius:999px;padding:9px 14px;text-decoration:none;font-weight:800;background:#11122b}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.02;margin:22px 0 8px;background:linear-gradient(90deg,#00e5ff,#7c4dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#c9cbe8;line-height:1.55;max-width:780px;font-size:17px}
+.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:16px;margin-top:18px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}}
+.card{background:#11122b;border:1px solid #2b2d5c;border-radius:20px;padding:16px;box-shadow:0 0 32px #00e5ff1c}
+.scene{position:relative;overflow:hidden;border-radius:18px;border:1px solid #00e5ff55;background:linear-gradient(#0b1030 0%,#151847 52%,#090a1e 53%,#050510 100%);aspect-ratio:16/10;min-height:320px;touch-action:none;cursor:crosshair;user-select:none}
+.scene:before{content:"";position:absolute;inset:52% -20% -30%;background:repeating-linear-gradient(90deg,#00e5ff22 0 2px,transparent 2px 90px),repeating-linear-gradient(0deg,#7c4dff33 0 2px,transparent 2px 54px);transform:perspective(420px) rotateX(58deg);transform-origin:top}
+.horizon{position:absolute;left:0;right:0;top:52%;height:2px;background:linear-gradient(90deg,transparent,#00e5ff,transparent);opacity:.75}
+.buildings{position:absolute;left:-10%;right:-10%;top:18%;height:34%;background:
+ linear-gradient(#1b1e4d,#1b1e4d) 4% 100%/12% 72% no-repeat,
+ linear-gradient(#23265f,#23265f) 20% 100%/10% 100% no-repeat,
+ linear-gradient(#171a42,#171a42) 36% 100%/14% 62% no-repeat,
+ linear-gradient(#20235a,#20235a) 58% 100%/11% 92% no-repeat,
+ linear-gradient(#191c49,#191c49) 76% 100%/13% 70% no-repeat,
+ linear-gradient(#25286a,#25286a) 93% 100%/10% 100% no-repeat;opacity:.9;transition:transform .08s linear}
+.windows{position:absolute;left:-10%;right:-10%;top:25%;height:24%;background-image:radial-gradient(#00e5ffcc 1.4px,transparent 1.6px);background-size:54px 28px;opacity:.55;transition:transform .08s linear}
+.soldier{position:absolute;left:50%;bottom:4%;width:min(300px,46%);transform:translateX(-50%);filter:drop-shadow(0 14px 22px #000c);transition:transform .08s linear;z-index:3}
+.crosshair{position:absolute;left:50%;top:50%;width:54px;height:54px;transform:translate(-50%,-50%);z-index:4;pointer-events:none;filter:drop-shadow(0 0 8px #00e5ff)}
+.crosshair:before,.crosshair:after{content:"";position:absolute;background:#00e5ff;left:50%;top:50%}
+.crosshair:before{width:54px;height:2px;transform:translate(-50%,-50%)}
+.crosshair:after{width:2px;height:54px;transform:translate(-50%,-50%)}
+.crosshair i{position:absolute;inset:15px;border:2px solid #7c4dff;border-radius:50%}
+.hud{position:absolute;z-index:5;background:#050510bb;border:1px solid #2b2d5c;border-radius:12px;padding:8px 11px;font-weight:800;font-size:14px;backdrop-filter:blur(4px)}
+.hud.aim{left:12px;top:12px}.hud.pad{right:12px;top:12px;color:#9fa3cf}.hud.pad.on{color:#39ff88;border-color:#39ff8866}
+.height{position:absolute;right:14px;top:64px;bottom:54px;width:34px;z-index:5;background:#05051099;border:1px solid #2b2d5c;border-radius:999px}
+.height span{position:absolute;left:50%;transform:translate(-50%,-50%);font-size:15px}
+.height .up{top:12%}.height .mid{top:50%}.height .down{top:88%}
+.height b{position:absolute;left:50%;top:50%;width:16px;height:16px;border-radius:50%;background:#00e5ff;transform:translate(-50%,-50%);box-shadow:0 0 14px #00e5ff}
+.compass{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:5;background:#050510bb;border:1px solid #2b2d5c;border-radius:999px;padding:7px 14px;font-weight:900;white-space:nowrap}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+button{border:0;border-radius:14px;padding:15px 10px;font-weight:900;cursor:pointer;background:#1c1e42;color:#fff;font-size:16px}
+button:hover{background:#292c63}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.main{grid-column:1/-1;background:linear-gradient(90deg,#00e5ff,#7c4dff);color:#050510;font-size:18px}
+.confirm{background:#39ff88;color:#04140a}.ghost{border:1px solid #2b2d5c;background:#11122b}
+.msg{text-align:center;font-size:19px;font-weight:900;min-height:28px;margin:14px 0 4px}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:12px}
+.score div{background:#0b0c24;border:1px solid #2b2d5c;border-radius:14px;padding:12px 6px}
+.score b{display:block;font-size:24px;color:#00e5ff}.score span{color:#9fa3cf;font-size:13px;font-weight:800}
+h2{margin:4px 0 10px;font-size:22px}p,li{color:#c9cbe8;line-height:1.55}ol{padding-left:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:14px auto}
+.grid button{padding:13px 4px;font-size:20px}.grid .center{display:grid;place-items:center;background:radial-gradient(circle,#7c4dff55,#11122b 72%);border:1px solid #00e5ff66;border-radius:14px;font-size:26px}
+.heights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.heights button[aria-pressed="true"]{background:linear-gradient(90deg,#00e5ff,#7c4dff);color:#050510}
+.small{font-size:13px;color:#9fa3cf;text-align:center}.good{color:#39ff88}.bad{color:#ff5c7a}
+.share{width:100%;margin-top:12px}.store{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:15px;font-weight:900;background:linear-gradient(90deg,#00e5ff,#7c4dff);color:#050510;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/"><img src="/assets/logo-e.png" alt="">EX<b>BOARD</b></a>
+    <a class="back" href="/#tienda">← Volver a la Tienda</a>
+  </div>
+
+  <h1>¿De dónde vienen los pasos?</h1>
+  <p class="sub">🎧 Usa audífonos. Conecta tu mando, escucha los pasos y <b>mira con el stick derecho</b> hacia donde crees que vienen: frente, lados, detrás, <b>arriba o abajo</b>. Cuando estés seguro, confirma con <b>R2 / RT</b> o el botón de abajo.</p>
+
+  <div class="layout">
+    <section class="card" aria-label="Herramienta de audio">
+      <div class="scene" id="scene" aria-label="Escena del soldado. Mueve el stick derecho, el mouse o desliza el dedo para mirar.">
+        <div class="buildings" id="buildings"></div><div class="windows" id="windows"></div><div class="horizon"></div>
+        <!-- Soldado de espaldas -->
+        <svg class="soldier" id="soldier" viewBox="0 0 300 340" role="img" aria-label="Soldado mirando hacia donde apuntas">
+          <defs><linearGradient id="armor" x1="0" x2="1"><stop offset="0" stop-color="#23265f"/><stop offset=".55" stop-color="#11122b"/><stop offset="1" stop-color="#2b1b63"/></linearGradient></defs>
+          <g id="soldierBody">
+            <path d="M92 338 L108 238 L138 238 L142 338 Z" fill="#0d0e26"/>
+            <path d="M208 338 L192 238 L162 238 L158 338 Z" fill="#0d0e26"/>
+            <path d="M70 150 Q150 112 230 150 L244 252 Q150 282 56 252 Z" fill="url(#armor)" stroke="#00e5ff" stroke-width="3"/>
+            <path d="M96 164 Q150 142 204 164 L212 238 Q150 258 88 238 Z" fill="#171a42" stroke="#7c4dff" stroke-width="3"/>
+            <path d="M118 184 h64 l8 42 h-80 Z" fill="#0b0c24" stroke="#00e5ff" stroke-width="2"/>
+            <text x="150" y="214" text-anchor="middle" font-size="28" font-weight="900" fill="#00e5ff">E</text>
+            <path d="M62 158 Q22 196 30 258 L66 266 Q62 214 84 184 Z" fill="url(#armor)" stroke="#00e5ff" stroke-width="3"/>
+            <path d="M238 158 Q278 196 270 258 L234 266 Q238 214 216 184 Z" fill="url(#armor)" stroke="#00e5ff" stroke-width="3"/>
+            <g id="headGun">
+              <path d="M196 128 L286 96 L292 112 L214 148 Z" fill="#050510" stroke="#7c4dff" stroke-width="3"/>
+              <rect x="252" y="82" width="34" height="14" rx="4" fill="#050510" stroke="#00e5ff" stroke-width="2"/>
+              <circle cx="150" cy="92" r="48" fill="#171a42" stroke="#00e5ff" stroke-width="4"/>
+              <path d="M104 92 Q150 34 196 92 L196 108 Q150 82 104 108 Z" fill="#23265f" stroke="#7c4dff" stroke-width="3"/>
+              <rect x="96" y="84" width="20" height="42" rx="9" fill="#050510" stroke="#00e5ff" stroke-width="3"/>
+              <rect x="184" y="84" width="20" height="42" rx="9" fill="#050510" stroke="#00e5ff" stroke-width="3"/>
+              <path d="M104 84 Q150 48 196 84" fill="none" stroke="#00e5ff" stroke-width="6"/>
+            </g>
+          </g>
+        </svg>
+        <div class="crosshair" id="crosshair"><i></i></div>
+        <div class="hud aim" id="aimHud">Mirando: Frente · Mismo nivel</div>
+        <div class="hud pad" id="padHud">🎮 Mando: sin conectar</div>
+        <div class="height" aria-hidden="true"><span class="up">⬆</span><span class="mid">➖</span><span class="down">⬇</span><b id="heightDot"></b></div>
+        <div class="compass" id="compass">🧭 Frente</div>
+      </div>
+
+      <div class="buttons">
+        <button class="main" id="quiz">▶ Jugar: escuchar pasos</button>
+        <button id="connectPad">🎮 Conectar mando</button>
+        <button id="replay" disabled>🔁 Repetir pasos</button>
+        <button class="confirm" id="confirm" disabled>✅ Confirmar dirección</button>
+        <button class="ghost" id="resetAim">⌖ Centrar mirada</button>
+      </div>
+      <p class="msg" id="msg">Primero prueba las direcciones o toca Jugar.</p>
+      <div class="score">
+        <div><b id="hits">0</b><span>Aciertos</span></div>
+        <div><b id="total">0</b><span>Intentos</span></div>
+        <div><b id="streak">0</b><span>Racha 🔥</span></div>
+      </div>
+      <button class="share" id="share">📣 Compartir mi puntaje</button>
+    </section>
+
+    <aside>
+      <section class="card">
+        <h2>Cómo jugar</h2>
+        <ol>
+          <li>Ponte los audífonos y sube el volumen a un nivel cómodo.</li>
+          <li>Conecta el mando por cable o Bluetooth y toca <b>Conectar mando</b>; luego mueve el stick derecho o pulsa cualquier botón.</li>
+          <li>Toca <b>Jugar</b>, escucha 3 pasos y mira con el stick derecho.</li>
+          <li>Confirma con <b>R2 / RT</b>, con <b>X / A</b> o con el botón verde.</li>
+        </ol>
+        <p>Sin mando también funciona: arrastra con el mouse o el dedo sobre la escena, o usa las flechas del teclado y Enter para confirmar.</p>
+      </section>
+
+      <section class="card">
+        <h2>Prueba libre</h2>
+        <p>Elige altura y toca una dirección para escuchar cómo cambia el sonido.</p>
+        <div class="heights" id="heights">
+          <button data-h="1" aria-pressed="false">⬆ Arriba</button>
+          <button data-h="0" aria-pressed="true">➖ Mismo nivel</button>
+          <button data-h="-1" aria-pressed="false">⬇ Abajo</button>
+        </div>
+        <div class="grid" id="grid"></div>
+        <p class="small">Arriba en la cuadrícula = frente · Abajo = detrás · El centro eres tú 🎧</p>
+      </section>
+
+      <section class="card">
+        <h2>¿Qué prueba esto?</h2>
+        <p>Si tus audífonos separan frente, lados, detrás, arriba y abajo, y si un lado suena más bajo que el otro. Es una prueba de escucha en el navegador con audio 3D HRTF; <b>no cambia el audio dentro de Warzone</b>.</p>
+        <a class="store" href="/#tienda">Ver Tienda ExBoarD</a>
+        <a class="store" href="/herramientas/#btnconnect" style="background:#1c1e42;color:#fff;border:1px solid #2b2d5c">Calibrar mi mando GRATIS</a>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const dirs=[
+ {icon:'↖',name:'Frente izquierda',x:-1,z:-1,angle:-45},{icon:'↑',name:'Frente',x:0,z:-1,angle:0},
+ {icon:'↗',name:'Frente derecha',x:1,z:-1,angle:45},{icon:'←',name:'Izquierda',x:-1,z:0,angle:-90},
+ null,{icon:'→',name:'Derecha',x:1,z:0,angle:90},
+ {icon:'↙',name:'Detrás izquierda',x:-1,z:1,angle:-135},{icon:'↓',name:'Detrás',x:0,z:1,angle:180},
+ {icon:'↘',name:'Detrás derecha',x:1,z:1,angle:135}];
+const heights={1:'Arriba',0:'Mismo nivel','-1':'Abajo'};
+let ctx=null,answer=null,hits=0,total=0,streak=0,practiceHeight=0;
+let yaw=0,pitch=0,padIndex=null,lastConfirm=0;
+
+// Cuadrícula de práctica
+dirs.forEach((d,i)=>{
+  if(!d){const c=document.createElement('div');c.className='center';c.textContent='🎧';$('grid').appendChild(c);return;}
+  const b=document.createElement('button');b.textContent=d.icon;b.title=d.name;b.setAttribute('aria-label',d.name);
+  b.onclick=()=>{setAim(d.angle,practiceHeight*32);playSteps(d.x,practiceHeight,d.z);$('msg').textContent='🔊 '+d.name+' · '+heights[practiceHeight];};
+  $('grid').appendChild(b);
+});
+$('heights').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;practiceHeight=+b.dataset.h;
+  document.querySelectorAll('#heights button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+});
+
+// Audio 3D HRTF con altura
+function audio(){
+  if(!ctx){
+    ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const l=ctx.listener;
+    if(l.positionX){l.positionX.value=0;l.positionY.value=0;l.positionZ.value=0;l.forwardX.value=0;l.forwardY.value=0;l.forwardZ.value=-1;l.upX.value=0;l.upY.value=1;l.upZ.value=0;}
+    else if(l.setPosition){l.setPosition(0,0,0);l.setOrientation(0,0,-1,0,1,0);}
+  }
+  if(ctx.state==='suspended')ctx.resume();
+  return ctx;
+}
+function step(x,y,z,t){
+  const c=audio(),dur=.17,buf=c.createBuffer(1,Math.floor(c.sampleRate*dur),c.sampleRate),data=buf.getChannelData(0);
+  for(let i=0;i<data.length;i++){const p=i/data.length;
+    data[i]=(Math.random()*2-1)*Math.pow(1-p,2.1)*.85+Math.sin(2*Math.PI*72*i/c.sampleRate)*Math.pow(1-p,3)*.75;}
+  const src=c.createBufferSource();src.buffer=buf;
+  const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=y>0?1250:(y<0?620:900);
+  const pan=c.createPanner();pan.panningModel='HRTF';pan.distanceModel='inverse';pan.refDistance=1;pan.maxDistance=24;pan.rolloffFactor=.8;
+  const px=x*2.4,py=y*1.7,pz=z*2.4;
+  if(pan.positionX){pan.positionX.value=px;pan.positionY.value=py;pan.positionZ.value=pz;}else pan.setPosition(px,py,pz);
+  const g=c.createGain();g.gain.value=.95;
+  src.connect(f);f.connect(pan);pan.connect(g);g.connect(c.destination);src.start(t);
+}
+function playSteps(x,y,z){const c=audio(),t=c.currentTime+.06;[0,.44,.88].forEach((o,i)=>{const k=1-i*.1;step(x*k,y,z*k,t+o);});}
+
+// Mirada: yaw -180..180 (0=frente), pitch -55..55 (positivo=arriba)
+function normYaw(a){while(a>180)a-=360;while(a<=-180)a+=360;return a;}
+function nearestDir(a){let best=null,bd=999;dirs.forEach(d=>{if(!d)return;const dd=Math.abs(normYaw(a-d.angle));if(dd<bd){bd=dd;best=d;}});return best;}
+function aimHeight(){return pitch>18?1:(pitch<-18?-1:0);}
+function setAim(y,p){
+  yaw=normYaw(y);pitch=Math.max(-55,Math.min(55,p));
+  const d=nearestDir(yaw),h=aimHeight();
+  $('aimHud').textContent='Mirando: '+d.name+' · '+heights[h];
+  $('compass').textContent='🧭 '+d.name+' · '+heights[h];
+  const scene=$('scene'),r=scene.getBoundingClientRect();
+  const cx=r.width/2+Math.sin(yaw*Math.PI/180)*r.width*.34;
+  const cy=r.height/2-pitch/55*r.height*.34;
+  $('crosshair').style.left=cx+'px';$('crosshair').style.top=cy+'px';
+  $('heightDot').style.top=(50-pitch/55*38)+'%';
+  $('buildings').style.transform='translateX('+(-Math.sin(yaw*Math.PI/180)*46)+'px) translateY('+(pitch*.45)+'px)';
+  $('windows').style.transform='translateX('+(-Math.sin(yaw*Math.PI/180)*58)+'px) translateY('+(pitch*.55)+'px)';
+  $('soldier').style.transform='translateX(calc(-50% + '+(Math.sin(yaw*Math.PI/180)*26)+'px)) rotate('+(Math.sin(yaw*Math.PI/180)*4)+'deg)';
+  $('headGun').setAttribute('transform','rotate('+(-pitch*.45)+' 150 110) translate('+(Math.sin(yaw*Math.PI/180)*10)+' 0)');
+}
+setAim(0,0);
+$('resetAim').onclick=()=>setAim(0,0);
+
+// Mouse / táctil: arrastrar para mirar
+let dragging=false,lastX=0,lastY=0;
+const scene=$('scene');
+scene.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;scene.setPointerCapture(e.pointerId);});
+scene.addEventListener('pointermove',e=>{if(!dragging)return;setAim(yaw+(e.clientX-lastX)*.45,pitch-(e.clientY-lastY)*.45);lastX=e.clientX;lastY=e.clientY;});
+scene.addEventListener('pointerup',()=>dragging=false);
+scene.addEventListener('pointercancel',()=>dragging=false);
+addEventListener('keydown',e=>{
+  const k=e.key;
+  if(k==='ArrowLeft'){setAim(yaw-9,pitch);e.preventDefault();}
+  else if(k==='ArrowRight'){setAim(yaw+9,pitch);e.preventDefault();}
+  else if(k==='ArrowUp'){setAim(yaw,pitch+7);e.preventDefault();}
+  else if(k==='ArrowDown'){setAim(yaw,pitch-7);e.preventDefault();}
+  else if(k==='Enter'&&answer)confirmAnswer();
+});
+
+// Mando: stick derecho (ejes 2 y 3), confirmar R2/RT (7) o X/A (0)
+function padStatus(){
+  const pads=navigator.getGamepads?navigator.getGamepads():[];
+  let found=null;
+  for(const p of pads){if(p&&p.connected){found=p;break;}}
+  padIndex=found?found.index:null;
+  $('padHud').textContent=found?'🎮 Mando conectado':'🎮 Mando: sin conectar';
+  $('padHud').classList.toggle('on',!!found);
+  return found;
+}
+addEventListener('gamepadconnected',()=>{padStatus();$('msg').textContent='🎮 Mando conectado. Mira con el stick derecho.';});
+addEventListener('gamepaddisconnected',padStatus);
+$('connectPad').onclick=()=>{audio();const p=padStatus();
+  $('msg').textContent=p?'🎮 Mando conectado. Mira con el stick derecho y confirma con R2 / RT.':'🎮 Conecta el mando y pulsa cualquier botón o mueve el stick derecho.';};
+function pollPad(){
+  const pads=navigator.getGamepads?navigator.getGamepads():[];
+  const p=padIndex!==null?pads[padIndex]:null;
+  if(p&&p.connected){
+    const dead=.16;let x=p.axes[2]||0,y=p.axes[3]||0;
+    if(Math.abs(x)<dead)x=0;if(Math.abs(y)<dead)y=0;
+    if(x||y)setAim(yaw+x*3.4,pitch-y*2.6);
+    const pressed=(p.buttons[7]&&p.buttons[7].pressed)||(p.buttons[0]&&p.buttons[0].pressed);
+    const now=performance.now();
+    if(pressed&&answer&&now-lastConfirm>700){lastConfirm=now;confirmAnswer();}
+  }
+  requestAnimationFrame(pollPad);
+}
+padStatus();requestAnimationFrame(pollPad);
+
+// Juego
+function newRound(){
+  const choices=dirs.filter(Boolean);
+  const d=choices[Math.floor(Math.random()*choices.length)];
+  const h=[-1,0,1][Math.floor(Math.random()*3)];
+  answer={dir:d,height:h};
+  playSteps(d.x,h,d.z);
+  $('msg').innerHTML='👂 Escucha… mira hacia los pasos y confirma.';
+  $('confirm').disabled=false;$('replay').disabled=false;
+}
+$('quiz').onclick=()=>{audio();newRound();};
+$('replay').onclick=()=>{if(answer)playSteps(answer.dir.x,answer.height,answer.dir.z);};
+function confirmAnswer(){
+  if(!answer)return;
+  total++;
+  const dirOk=Math.abs(normYaw(yaw-answer.dir.angle))<=24;
+  const heightOk=aimHeight()===answer.height;
+  const ok=dirOk&&heightOk;
+  if(ok){hits++;streak++;}else streak=0;
+  setAim(answer.dir.angle,answer.height*32);
+  $('msg').innerHTML=ok
+    ?'✅ <span class="good">¡Esa era!</span> '+answer.dir.name+' · '+heights[answer.height]
+    :'❌ <span class="bad">Era:</span> '+answer.dir.name+' · '+heights[answer.height]+(dirOk?' (dirección bien, altura no)':heightOk?' (altura bien, dirección no)':'');
+  $('hits').textContent=hits;$('total').textContent=total;$('streak').textContent=streak;
+  answer=null;$('confirm').disabled=true;$('replay').disabled=true;
+  $('quiz').textContent='▶ Siguiente ronda';
+}
+$('confirm').onclick=confirmAnswer;
+$('share').onclick=async()=>{
+  const text='🎧 En la prueba de audio de ExBoarD acerté '+hits+' de '+total+' direcciones de pasos. ¿Tú distingues arriba, abajo, frente y detrás? '+location.href;
+  try{if(navigator.share){await navigator.share({title:'Prueba de audio ExBoarD',text,url:location.href});}
+  else{await navigator.clipboard.writeText(text);$('msg').textContent='📣 Puntaje copiado para compartir.';}}
+  catch(e){/* cancelado por el usuario */}
+};
+addEventListener('resize',()=>setAim(yaw,pitch));
+</script>
+</body>
+</html>
