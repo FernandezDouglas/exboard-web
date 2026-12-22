@@ -797,3 +797,25 @@ main section { padding-top: 34px; padding-bottom: 34px; }
   .discord-float svg { width: 24px; height: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .discord-float { transition: none; } }
+
+/* ===== Descargas: una sola descarga a ancho completo (Douglas 2026-12-22) =====
+   Hoy hay un solo programa para la comunidad en PC: su tarjeta cubre todo el
+   ancho de la sección. Si el admin agrega más descargas, la rejilla vuelve
+   sola a columnas porque esta regla solo aplica con una única tarjeta. */
+.downloads-grid:has(> .download-card:only-child) { grid-template-columns: 1fr; }
+.downloads-grid:has(> .download-card:only-child) .download-card {
+  padding: 28px;
+  gap: 12px;
+}
+.downloads-grid:has(> .download-card:only-child) .download-card .dl-icon { font-size: 2.4rem; }
+.downloads-grid:has(> .download-card:only-child) .download-card h3 { font-size: 1.5rem; }
+.downloads-grid:has(> .download-card:only-child) .download-card p { font-size: 1.05rem; line-height: 1.55; }
+.downloads-grid:has(> .download-card:only-child) .download-card .btn {
+  width: 100%;
+  min-height: 56px;
+  font-size: 1.05rem;
+}
+@media (max-width: 560px) {
+  .downloads-grid:has(> .download-card:only-child) .download-card { padding: 20px; }
+  .downloads-grid:has(> .download-card:only-child) .download-card h3 { font-size: 1.25rem; }
+}
