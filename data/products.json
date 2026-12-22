@@ -10,7 +10,7 @@
       "description": "Revisa centro, rango, drift y circularidad de tu mando online, sin instalar nada. Gratis para la comunidad, sin ticket.",
       "price": "GRATIS",
       "image": "/herramientas/assets/dualsense-controller.svg",
-      "order_url": "/herramientas/",
+      "order_url": "/herramientas/#btnconnect",
       "button_label": "Calibrar ahora"
     },
     {
