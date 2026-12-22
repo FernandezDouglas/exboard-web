@@ -765,3 +765,35 @@ main section { padding-top: 34px; padding-bottom: 34px; }
   .social-grid-videos { grid-template-columns: repeat(2, 1fr); }
   .social-card .handle { font-size: .78rem; }
 }
+
+/* ===== Botón flotante Discord (comunidad) =====
+   A la derecha, encima del chatbot EX (bottom 80px) y del volver arriba (bottom 16px),
+   sin solaparse con ninguno en escritorio ni en móvil. */
+.discord-float {
+  position: fixed; right: 16px; z-index: 998;
+  bottom: calc(156px + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; gap: 9px;
+  padding: 11px 18px 11px 14px; border-radius: 999px;
+  color: #fff; text-decoration: none;
+  font-family: Orbitron, Rajdhani, system-ui, sans-serif;
+  font-weight: 800; font-size: .92rem; letter-spacing: .06em;
+  background: linear-gradient(135deg, #5865F2, #7C4DFF 70%, rgba(0,229,255,.55));
+  border: 1px solid rgba(0,229,255,.55);
+  box-shadow: 0 10px 32px rgba(88,101,242,.45), 0 4px 14px rgba(0,0,0,.5);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.discord-float svg { width: 30px; height: 30px; flex: none; }
+.discord-float:hover, .discord-float:focus-visible {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 36px rgba(124,77,255,.55), 0 4px 14px rgba(0,0,0,.5);
+  outline: none;
+}
+@media (max-width: 640px) {
+  .discord-float {
+    right: 10px;
+    bottom: calc(142px + env(safe-area-inset-bottom, 0px));
+    padding: 8px 13px 8px 10px; gap: 7px; font-size: .8rem;
+  }
+  .discord-float svg { width: 24px; height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .discord-float { transition: none; } }
