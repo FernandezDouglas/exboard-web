@@ -954,3 +954,15 @@ main section { padding-top: 34px; padding-bottom: 34px; }
     font-size: .7rem;
   }
 }
+
+/* Contador fusionado (Douglas 2026-12-22): un solo bloque ancho completo
+   estilo tarjeta contador con total, directos y video diario, sin duplicar
+   la cifra en una fila aparte del hero. */
+.total-bar { width: 100%; box-sizing: border-box; margin-top: 18px; }
+.total-bar .total-info { display: grid; gap: 3px; min-width: 0; }
+.total-bar .total-info > span { color: var(--muted); font-weight: 600; font-size: 0.95rem; }
+.total-bar .total-info b { color: var(--ink); }
+.hero-cta { margin-top: 16px; }
+@media (max-width: 560px) {
+  .total-bar .total-info { flex: 1 1 100%; }
+}
