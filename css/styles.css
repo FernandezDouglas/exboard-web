@@ -861,3 +861,46 @@ main section { padding-top: 34px; padding-bottom: 34px; }
    solo cambia la disposición. Ninguna sección, tarjeta ni texto se oculta
    por ancho de pantalla; el menú móvil es cascada accesible, no contenido
    distinto. */
+
+/* === Redes: seguidores siempre dentro de la franja (Douglas 2026-12-22) ===
+   En móvil Streams va en 3 columnas y «7.568 seguidores» se salía de la
+   tarjeta. La franja ahora envuelve: si no cabe en una línea, «seguidores»
+   baja centrado bajo el número. Sin desborde horizontal y con la misma
+   altura de franja en todas las tarjetas para que queden simétricas. */
+.social-grid-streams { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.social-grid-videos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.social-card { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.social-card h3, .social-card .handle { max-width: 100%; overflow-wrap: anywhere; }
+.social-card .card-pill { max-width: 100%; box-sizing: border-box; text-align: center; }
+.social-card .followers {
+  display: flex; flex-wrap: wrap; align-items: baseline; align-content: center;
+  justify-content: center; column-gap: 5px; row-gap: 1px;
+  width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+  min-height: 54px; padding: 8px 8px; overflow: hidden;
+  white-space: normal; overflow-wrap: anywhere;
+}
+.social-card .followers small {
+  display: inline-block; margin-left: 0; max-width: 100%;
+  white-space: normal; overflow-wrap: anywhere; text-align: center;
+}
+@media (max-width: 900px) {
+  .social-grid-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .social-grid-streams { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .social-grid-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .social-card { padding: 14px 8px 12px; }
+  .social-card .followers {
+    min-height: 50px; padding: 7px 4px;
+    font-size: .98rem; line-height: 1.12;
+  }
+  .social-card .followers small { font-size: .74rem; line-height: 1.12; }
+  .social-grid-videos .social-card .followers { font-size: 1.05rem; }
+  .social-grid-videos .social-card .followers small { font-size: .8rem; }
+}
+@media (max-width: 380px) {
+  .social-card { padding: 12px 6px 10px; }
+  .social-card .followers { font-size: .9rem; padding: 6px 3px; }
+  .social-card .followers small { font-size: .7rem; }
+  .social-card .handle { font-size: .74rem; }
+}
