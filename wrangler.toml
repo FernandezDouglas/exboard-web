@@ -1,0 +1,10 @@
+# Configuracion del Worker de PRUEBA (rama test). No usar en produccion.
+name = "exboard-web-test"
+compatibility_date = "2026-12-08"
+
+[vars]
+GOOGLE_CLIENT_ID = "891716467454-o407hlede289nc257gk0h871du1i0e1g.apps.googleusercontent.com"
+
+[[kv_namespaces]]
+binding = "SOCIAL_KV"
+id = "1dbe6d126fd14b27b37750fe5550d292"
