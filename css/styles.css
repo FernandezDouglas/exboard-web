@@ -767,36 +767,54 @@ main section { padding-top: 34px; padding-bottom: 34px; }
 }
 
 /* ===== Botón flotante Discord (comunidad) =====
-   A la derecha, encima del chatbot EX (bottom 80px) y del volver arriba (bottom 16px),
-   sin solaparse con ninguno en escritorio ni en móvil. */
+   Solo el logo, círculo del mismo alto que el botón del bot EX (62px escritorio,
+   52px móvil) para que ambos flotantes sean simétricos. «Comunidad» aparece como
+   tooltip a la izquierda al pasar el cursor o con foco de teclado.
+   A la derecha, encima del chatbot EX y del volver arriba, sin solaparse. */
 .discord-float {
   position: fixed; right: 16px; z-index: 998;
   bottom: calc(156px + env(safe-area-inset-bottom, 0px));
-  display: flex; align-items: center; gap: 9px;
-  padding: 11px 18px 11px 14px; border-radius: 999px;
+  width: 62px; height: 62px; border-radius: 50%;
+  display: grid; place-items: center;
   color: #fff; text-decoration: none;
-  font-family: Orbitron, Rajdhani, system-ui, sans-serif;
-  font-weight: 800; font-size: .92rem; letter-spacing: .06em;
   background: linear-gradient(135deg, #5865F2, #7C4DFF 70%, rgba(0,229,255,.55));
   border: 1px solid rgba(0,229,255,.55);
   box-shadow: 0 10px 32px rgba(88,101,242,.45), 0 4px 14px rgba(0,0,0,.5);
   transition: transform .25s ease, box-shadow .25s ease;
 }
-.discord-float svg { width: 30px; height: 30px; flex: none; }
+.discord-float svg { width: 34px; height: 34px; flex: none; }
+.discord-float::after {
+  content: attr(data-tooltip);
+  position: absolute; right: calc(100% + 10px); top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 7px 13px; border-radius: 999px; white-space: nowrap;
+  font-family: Orbitron, Rajdhani, system-ui, sans-serif;
+  font-weight: 800; font-size: .85rem; letter-spacing: .06em; color: #fff;
+  background: linear-gradient(135deg, rgba(88,101,242,.95), rgba(124,77,255,.95));
+  border: 1px solid rgba(0,229,255,.55);
+  box-shadow: 0 8px 24px rgba(88,101,242,.45), 0 4px 14px rgba(0,0,0,.5);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease, visibility 0s linear .22s;
+}
 .discord-float:hover, .discord-float:focus-visible {
   transform: translateY(-2px) scale(1.04);
   box-shadow: 0 12px 36px rgba(124,77,255,.55), 0 4px 14px rgba(0,0,0,.5);
   outline: none;
 }
+.discord-float:hover::after, .discord-float:focus-visible::after {
+  opacity: 1; visibility: visible;
+  transform: translateY(-50%) translateX(0);
+  transition: opacity .22s ease, transform .22s ease;
+}
 @media (max-width: 640px) {
   .discord-float {
     right: 10px;
     bottom: calc(142px + env(safe-area-inset-bottom, 0px));
-    padding: 8px 13px 8px 10px; gap: 7px; font-size: .8rem;
+    width: 52px; height: 52px;
   }
-  .discord-float svg { width: 24px; height: 24px; }
+  .discord-float svg { width: 29px; height: 29px; }
 }
-@media (prefers-reduced-motion: reduce) { .discord-float { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .discord-float, .discord-float::after { transition: none; } }
 
 /* ===== Descargas: una sola descarga a ancho completo (Douglas 2026-12-22) =====
    Hoy hay un solo programa para la comunidad en PC: su tarjeta cubre todo el
