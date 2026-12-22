@@ -34,7 +34,7 @@
   function openModal(d) {
     modalBody.innerHTML = "";
     if (d.image) { var img = document.createElement("img"); img.className = "product-modal-img"; img.src = d.image; img.alt = d.name || "Producto"; modalBody.appendChild(img); }
-    if (d.badge) { var b = document.createElement("div"); b.className = "product-badge"; b.textContent = d.badge; modalBody.appendChild(b); }
+    if (d.badge && d.badge.trim().toLowerCase() !== (d.price || "").trim().toLowerCase()) { var b = document.createElement("div"); b.className = "product-badge"; b.textContent = d.badge; modalBody.appendChild(b); }
     var t = document.createElement("h3"); t.textContent = d.name || ""; modalBody.appendChild(t);
     if (d.description) { var p = document.createElement("p"); p.className = "product-modal-desc"; p.textContent = d.description; modalBody.appendChild(p); }
     if (d.price) { var pr = document.createElement("div"); pr.className = "product-price"; pr.textContent = d.price; modalBody.appendChild(pr); }
@@ -63,7 +63,7 @@
         var card = document.createElement("article");
         card.className = "download-card product-card product-compact" + (/gratis/i.test(d.price || "") ? " product-free" : "");
         if (d.image) { var img = document.createElement("img"); img.className = "product-img"; img.src = d.image; img.alt = d.name || "Producto"; img.loading = "lazy"; card.appendChild(img); }
-        if (d.badge) { var badge = document.createElement("div"); badge.className = "product-badge"; badge.textContent = d.badge; card.appendChild(badge); }
+        if (d.badge && d.badge.trim().toLowerCase() !== (d.price || "").trim().toLowerCase()) { var badge = document.createElement("div"); badge.className = "product-badge"; badge.textContent = d.badge; card.appendChild(badge); }
         var t = document.createElement("h3"); t.textContent = d.name || ""; card.appendChild(t);
         if (d.price) { var price = document.createElement("div"); price.className = "product-price"; price.textContent = d.price; card.appendChild(price); }
         var actions = document.createElement("div"); actions.className = "product-actions";

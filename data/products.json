@@ -11,8 +11,7 @@
       "price": "GRATIS",
       "image": "/herramientas/assets/dualsense-controller.svg",
       "order_url": "/herramientas/",
-      "button_label": "Calibrar ahora",
-      "badge": "GRATIS"
+      "button_label": "Calibrar ahora"
     },
     {
       "name": "Optimización",
