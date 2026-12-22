@@ -657,7 +657,7 @@ main section { padding-top: 34px; padding-bottom: 34px; }
 /* Noticias: fila de 4 redes en partes iguales simétricas */
 .post-links {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
   width: 100%;
   box-sizing: border-box;
@@ -676,3 +676,9 @@ main section { padding-top: 34px; padding-bottom: 34px; }
   .post-links { gap: 6px; }
   .post-links a { font-size: .78rem; min-height: 42px; }
 }
+
+/* Noticias en 4 columnas, redes 2 sobre 2 (Douglas 2026-12-22) */
+.feed { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1100px) { .feed { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px) { .feed { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .feed { grid-template-columns: 1fr; } }
