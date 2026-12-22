@@ -638,3 +638,41 @@ main section { padding-top: 34px; padding-bottom: 34px; }
   .social-grid { grid-template-columns: repeat(2, 1fr); }
   .hero { padding-top: 24px; }
 }
+
+/* === Botones simétricos en tarjetas (Douglas 2026-12-22): de lado a lado,
+   misma altura y alineados abajo para filas parejas === */
+.download-card, .post, .spec, .social-card { height: 100%; }
+.download-card .btn, .product-card .btn, .spec .btn, .bio-card .btn {
+  align-self: stretch;
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+  text-align: center;
+  min-height: 52px;
+  margin-top: auto;
+  padding: 12px 14px;
+}
+/* Descargas: el botón baja al fondo aunque haya meta/valoración */
+.download-card .download-meta, .download-card .rating { margin-bottom: 6px; }
+/* Noticias: fila de 4 redes en partes iguales simétricas */
+.post-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.post-links a {
+  justify-content: center;
+  text-align: center;
+  min-height: 44px;
+  padding: 6px 4px;
+  font-size: .82rem;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+.post-links svg { width: 13px; height: 13px; flex: none; }
+@media (max-width: 560px) {
+  .post-links { gap: 6px; }
+  .post-links a { font-size: .78rem; min-height: 42px; }
+}
