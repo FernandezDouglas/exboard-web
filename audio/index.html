@@ -56,7 +56,18 @@ h2{margin:4px 0 10px;font-size:22px}p,li{color:#c9cbe8;line-height:1.55}ol{paddi
 .grid button{padding:13px 4px;font-size:20px}.grid .center{display:grid;place-items:center;background:radial-gradient(circle,#7c4dff55,#11122b 72%);border:1px solid #00e5ff66;border-radius:14px;font-size:26px}
 .heights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.heights button[aria-pressed="true"]{background:linear-gradient(90deg,#00e5ff,#7c4dff);color:#050510}
 .small{font-size:13px;color:#9fa3cf;text-align:center}.good{color:#39ff88}.bad{color:#ff5c7a}
-.share{width:100%;margin-top:12px}.store{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:15px;font-weight:900;background:linear-gradient(90deg,#00e5ff,#7c4dff);color:#050510;margin-top:10px}
+.share{width:100%;margin-top:12px}
+.eq-bands{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+@media(max-width:560px){.eq-bands{grid-template-columns:repeat(2,1fr)}}
+.band{background:#0b0c24;border:1px solid #2b2d5c;border-radius:14px;padding:10px;text-align:center}
+.band label{display:block;font-weight:900;color:#00e5ff;font-size:14px}
+.band output{display:block;font-weight:900;margin:4px 0}
+.band input{width:100%;accent-color:#7c4dff}
+.presets,.sounds{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.presets button[aria-pressed="true"]{background:linear-gradient(90deg,#00e5ff,#7c4dff);color:#050510}
+.eq-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:560px){.eq-actions,.sounds{grid-template-columns:1fr}}
+.store{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:15px;font-weight:900;background:linear-gradient(90deg,#00e5ff,#7c4dff);color:#050510;margin-top:10px}
 </style>
 </head>
 <body>
@@ -151,6 +162,31 @@ h2{margin:4px 0 10px;font-size:22px}p,li{color:#c9cbe8;line-height:1.55}ol{paddi
       </section>
     </aside>
   </div>
+
+      <section class="card" id="ecualizador" aria-label="Ecualizador personal">
+        <h2>🎚️ Tu ecualizador personal</h2>
+        <p>Prueba tus audífonos con sonidos generados tipo Warzone, mueve las bandas escuchando en vivo y descarga tu ecualizador para aplicarlo en tu PC. Son sonidos propios generados en el navegador, no audio copiado del juego.</p>
+        <div class="sounds">
+          <button data-sound="pasos">👣 Pasos</button>
+          <button data-sound="avion">✈️ Avión pasando</button>
+          <button data-sound="disparos">🔫 Disparos de tu arma</button>
+          <button data-sound="ambiente">🌆 Ambiente Warzone</button>
+        </div>
+        <div class="presets" id="presets">
+          <button data-preset="pasos" aria-pressed="false">👣 Pasos</button>
+          <button data-preset="competitivo" aria-pressed="false">🏆 Competitivo</button>
+          <button data-preset="graves" aria-pressed="false">🔊 Graves controlados</button>
+          <button data-preset="voces" aria-pressed="false">🗣️ Voces claras</button>
+        </div>
+        <div class="eq-bands" id="eqBands"></div>
+        <div class="eq-actions">
+          <button class="main" id="downloadEq" style="grid-column:auto">⬇️ Descargar ecualizador</button>
+          <button id="copyEq">📋 Copiar configuración</button>
+          <button id="flatEq">↺ Dejar plano (0 dB)</button>
+          <button id="stopSound">⏹️ Detener sonido</button>
+        </div>
+        <p class="small" id="eqMsg">Descarga un archivo para Equalizer APO en Windows. Instálalo en tu salida de audífonos, abre Configuration Editor e incluye/pega este archivo; luego ajusta el preamp si escuchas distorsión.</p>
+      </section>
 </div>
 
 <script>
@@ -162,7 +198,7 @@ const dirs=[
  {icon:'↙',name:'Detrás izquierda',x:-1,z:1,angle:-135},{icon:'↓',name:'Detrás',x:0,z:1,angle:180},
  {icon:'↘',name:'Detrás derecha',x:1,z:1,angle:135}];
 const heights={1:'Arriba',0:'Mismo nivel','-1':'Abajo'};
-let ctx=null,answer=null,hits=0,total=0,streak=0,practiceHeight=0;
+let ctx=null,eqInput=null,eqFilters=[],activeSources=[],answer=null,hits=0,total=0,streak=0,practiceHeight=0;
 let yaw=0,pitch=0,padIndex=null,lastConfirm=0;
 
 // Cuadrícula de práctica
@@ -178,9 +214,28 @@ $('heights').addEventListener('click',e=>{
 });
 
 // Audio 3D HRTF con altura
+const EQ_BANDS=[31,62,125,250,500,1000,2000,4000,8000,16000];
+const EQ_PRESETS={
+ pasos:[-6,-4,-2,0,2,4,6,7,5,2],
+ competitivo:[-4,-3,-1,1,3,5,6,6,4,1],
+ graves:[-8,-6,-4,-1,1,2,3,3,2,0],
+ voces:[-5,-4,-2,0,2,5,6,4,2,0]};
+let eqGains=[0,0,0,0,0,0,0,0,0,0];
+function buildEq(c){
+  eqInput=c.createGain();eqInput.gain.value=.9;
+  let node=eqInput;eqFilters=[];
+  EQ_BANDS.forEach((freq,i)=>{
+    const f=c.createBiquadFilter();
+    f.type=i===0?'lowshelf':(i===EQ_BANDS.length-1?'highshelf':'peaking');
+    f.frequency.value=freq;f.Q.value=1.1;f.gain.value=eqGains[i];
+    node.connect(f);node=f;eqFilters.push(f);
+  });
+  const master=c.createGain();master.gain.value=.95;node.connect(master);master.connect(c.destination);
+}
 function audio(){
   if(!ctx){
     ctx=new(window.AudioContext||window.webkitAudioContext)();
+    buildEq(ctx);
     const l=ctx.listener;
     if(l.positionX){l.positionX.value=0;l.positionY.value=0;l.positionZ.value=0;l.forwardX.value=0;l.forwardY.value=0;l.forwardZ.value=-1;l.upX.value=0;l.upY.value=1;l.upZ.value=0;}
     else if(l.setPosition){l.setPosition(0,0,0);l.setOrientation(0,0,-1,0,1,0);}
@@ -198,7 +253,7 @@ function step(x,y,z,t){
   const px=x*2.4,py=y*1.7,pz=z*2.4;
   if(pan.positionX){pan.positionX.value=px;pan.positionY.value=py;pan.positionZ.value=pz;}else pan.setPosition(px,py,pz);
   const g=c.createGain();g.gain.value=.95;
-  src.connect(f);f.connect(pan);pan.connect(g);g.connect(c.destination);src.start(t);
+  src.connect(f);f.connect(pan);pan.connect(g);g.connect(eqInput);trackSource(src);src.start(t);
 }
 function playSteps(x,y,z){const c=audio(),t=c.currentTime+.06;[0,.44,.88].forEach((o,i)=>{const k=1-i*.1;step(x*k,y,z*k,t+o);});}
 
@@ -303,6 +358,99 @@ $('share').onclick=async()=>{
   else{await navigator.clipboard.writeText(text);$('msg').textContent='📣 Puntaje copiado para compartir.';}}
   catch(e){/* cancelado por el usuario */}
 };
+
+// --- Ecualizador personal ---
+function trackSource(src){activeSources.push(src);src.onended=()=>{activeSources=activeSources.filter(x=>x!==src);};}
+function stopSounds(){activeSources.slice().forEach(src=>{try{src.stop();}catch(e){}});activeSources=[];}
+function setEqGains(gains,label){
+  eqGains=gains.slice();
+  if(ctx)eqFilters.forEach((f,i)=>f.gain.setTargetAtTime(eqGains[i],ctx.currentTime,.03));
+  document.querySelectorAll('#eqBands input').forEach((input,i)=>{input.value=eqGains[i];input.nextElementSibling.textContent=(eqGains[i]>0?'+':'')+eqGains[i]+' dB';});
+  if(label)$('eqMsg').textContent=label;
+}
+EQ_BANDS.forEach((freq,i)=>{
+  const wrap=document.createElement('div');wrap.className='band';
+  const name=freq>=1000?(freq/1000)+' kHz':freq+' Hz';
+  wrap.innerHTML='<label for="band'+i+'">'+name+'</label><input id="band'+i+'" type="range" min="-12" max="12" step="1" value="0" aria-label="Banda '+name+'"><output>0 dB</output>';
+  $('eqBands').appendChild(wrap);
+  wrap.querySelector('input').addEventListener('input',e=>{
+    audio();eqGains[i]=+e.target.value;
+    eqFilters[i].gain.setTargetAtTime(eqGains[i],ctx.currentTime,.03);
+    e.target.nextElementSibling.textContent=(eqGains[i]>0?'+':'')+eqGains[i]+' dB';
+    document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  });
+});
+$('presets').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;audio();
+  document.querySelectorAll('#presets button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  setEqGains(EQ_PRESETS[b.dataset.preset],'Preset aplicado: '+b.textContent.trim()+'. Escucha un sonido y ajusta a tu gusto.');
+});
+$('flatEq').onclick=()=>{audio();document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed','false'));setEqGains([0,0,0,0,0,0,0,0,0,0],'Ecualizador plano: todas las bandas en 0 dB.');};
+$('stopSound').onclick=stopSounds;
+
+function noiseBuffer(c,dur){const buf=c.createBuffer(1,Math.floor(c.sampleRate*dur),c.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return buf;}
+function playTestSound(kind){
+  const c=audio();stopSounds();const t=c.currentTime+.05;
+  if(kind==='pasos'){[0,.45,.9,1.35,1.8].forEach((o,i)=>step(i%2?.35:-.35,0,-1,t+o));$('eqMsg').textContent='👣 Pasos al frente: busca que se escuchen claros sin que los graves tapen.';return;}
+  if(kind==='avion'){
+    const src=c.createBufferSource();src.buffer=noiseBuffer(c,4);
+    const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=.8;
+    f.frequency.setValueAtTime(240,t);f.frequency.exponentialRampToValueAtTime(900,t+2);f.frequency.exponentialRampToValueAtTime(220,t+4);
+    const pan=c.createStereoPanner?c.createStereoPanner():null;
+    const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+1.6);g.gain.linearRampToValueAtTime(0,t+4);
+    src.connect(f);if(pan){pan.pan.setValueAtTime(-1,t);pan.pan.linearRampToValueAtTime(1,t+4);f.connect(pan);pan.connect(g);}else f.connect(g);
+    g.connect(eqInput);trackSource(src);src.start(t);src.stop(t+4.05);
+    $('eqMsg').textContent='✈️ Avión pasando de izquierda a derecha: revisa que no sature en graves.';return;
+  }
+  if(kind==='disparos'){
+    for(let n=0;n<6;n++){
+      const start=t+n*.32,src=c.createBufferSource();src.buffer=noiseBuffer(c,.22);
+      const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(5200,start);f.frequency.exponentialRampToValueAtTime(500,start+.2);
+      const g=c.createGain();g.gain.setValueAtTime(.9,start);g.gain.exponentialRampToValueAtTime(.001,start+.22);
+      const osc=c.createOscillator();osc.type='sine';osc.frequency.setValueAtTime(130,start);osc.frequency.exponentialRampToValueAtTime(48,start+.18);
+      const og=c.createGain();og.gain.setValueAtTime(.7,start);og.gain.exponentialRampToValueAtTime(.001,start+.2);
+      src.connect(f);f.connect(g);g.connect(eqInput);osc.connect(og);og.connect(eqInput);
+      trackSource(src);trackSource(osc);src.start(start);osc.start(start);src.stop(start+.25);osc.stop(start+.25);
+    }
+    $('eqMsg').textContent='🔫 Disparos de tu arma: que peguen sin tapar los pasos ni doler en agudos.';return;
+  }
+  // ambiente: viento + retumbo lejano + disparos distantes
+  const wind=c.createBufferSource();wind.buffer=noiseBuffer(c,5);wind.loop=true;
+  const wf=c.createBiquadFilter();wf.type='lowpass';wf.frequency.value=420;
+  const wg=c.createGain();wg.gain.setValueAtTime(0,t);wg.gain.linearRampToValueAtTime(.22,t+.8);wg.gain.linearRampToValueAtTime(0,t+5);
+  wind.connect(wf);wf.connect(wg);wg.connect(eqInput);trackSource(wind);wind.start(t);wind.stop(t+5.05);
+  [.7,1.9,3.1].forEach(o=>step(o>2?.8:-.8,0,1,t+o));
+  $('eqMsg').textContent='🌆 Ambiente tipo Warzone: viento, pasos detrás y retumbo lejano para equilibrar todo.';
+}
+document.querySelectorAll('[data-sound]').forEach(b=>b.onclick=()=>playTestSound(b.dataset.sound));
+
+function eqConfigText(){
+  const maxGain=Math.max(0,...eqGains);
+  const preamp=maxGain>0?-Math.ceil(maxGain):0;
+  const lines=[
+   '# Ecualizador personal ExBoarD',
+   '# Generado en test.exboardgaming.com/audio/',
+   '# Equalizer APO: guarda este archivo en C:\\Program Files\\EqualizerAPO\\config\\ e inclúyelo desde Configuration Editor.',
+   '# Si escuchas distorsión, baja el Preamp unos dB.',
+   'Preamp: '+preamp+' dB'];
+  EQ_BANDS.forEach((freq,i)=>{
+    const type=i===0?'LSC':(i===EQ_BANDS.length-1?'HSC':'PK');
+    lines.push('Filter '+(i+1)+': ON '+type+' Fc '+freq+' Hz Gain '+(eqGains[i]>0?'+':'')+eqGains[i]+' dB'+(type==='PK'?' Q 1.10':''));
+  });
+  lines.push('# Bandas: '+EQ_BANDS.map((f,i)=>f+'Hz='+(eqGains[i]>0?'+':'')+eqGains[i]+'dB').join(' · '));
+  return lines.join('\n')+'\n';
+}
+$('downloadEq').onclick=()=>{
+  const blob=new Blob([eqConfigText()],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='exboard-ecualizador.txt';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  $('eqMsg').textContent='⬇️ Ecualizador descargado. En tu PC: Equalizer APO en tu salida de audífonos, Configuration Editor, incluye exboard-ecualizador.txt y prueba en Warzone.';
+};
+$('copyEq').onclick=async()=>{
+  try{await navigator.clipboard.writeText(eqConfigText());$('eqMsg').textContent='📋 Configuración copiada. Pégala en Equalizer APO o guárdala como texto.';}
+  catch(e){$('eqMsg').textContent='No se pudo copiar automáticamente; usa Descargar ecualizador.';}
+};
+
 addEventListener('resize',()=>setAim(yaw,pitch));
 </script>
 </body>
