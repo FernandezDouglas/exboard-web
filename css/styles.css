@@ -819,3 +819,15 @@ main section { padding-top: 34px; padding-bottom: 34px; }
   .downloads-grid:has(> .download-card:only-child) .download-card { padding: 20px; }
   .downloads-grid:has(> .download-card:only-child) .download-card h3 { font-size: 1.25rem; }
 }
+
+/* Hero aprobado 2026-12-22: subtítulo y fila de datos */
+.hero-sub {
+  margin: 6px 0 0;
+  font-family: Orbitron, Rajdhani, system-ui, sans-serif;
+  font-weight: 800; letter-spacing: .04em;
+  font-size: clamp(1.15rem, 3.4vw, 1.7rem);
+  background: linear-gradient(90deg, #00E5FF, #7C4DFF);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-data { margin: 14px 0 0; color: var(--muted, #aab3d6); font-size: 1rem; }
+.hero-data b { color: #fff; }
