@@ -71,5 +71,76 @@
   .exchat-chip { flex: 0 0 auto; font-size: .85rem; padding: 5px 9px; }
   .exchat-form { padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); }
   .exchat-input, .exchat-send { padding: 9px 11px; }
-  body.exchat-open .exchat-btn, body.exchat-open .to-top { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+  body.exchat-open .exchat-btn, body.exchat-open .to-top, body.exchat-open .discord-float { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+}
+
+/* === Bot EX responsive móvil (Douglas 2026-12-22) ===
+   La ventana se adapta al teléfono: 92vw, altura según contenido con tope
+   del viewport (sin el espacio vacío de antes), mensajes con scroll interno,
+   botones rápidos que se acomodan sin cortarse e input/Enviar siempre visibles. */
+@media (max-width: 640px) {
+  .exchat-panel {
+    right: 0; bottom: 58px;
+    width: min(92vw, 380px);
+    height: auto;
+    max-height: min(560px, calc(100dvh - 132px));
+    border-radius: 16px;
+  }
+  .exchat-header { flex: none; padding: 8px 10px; gap: 8px; }
+  .exchat-avatar { width: 34px; height: 34px; }
+  .exchat-header-text strong { font-size: .92rem; }
+  .exchat-header-text span { font-size: .76rem; }
+  .exchat-log {
+    flex: 0 1 auto; min-height: 96px; max-height: 42dvh;
+    overflow-y: auto; overscroll-behavior: contain;
+    padding: 10px; gap: 8px; -webkit-overflow-scrolling: touch;
+  }
+  .exchat-msg { max-width: 94%; font-size: .92rem; line-height: 1.32; padding: 8px 10px; }
+  .exchat-msg-face { width: 26px; height: 26px; }
+  .exchat-links { gap: 5px; }
+  .exchat-link { font-size: .84rem; padding: 4px 9px; }
+  .exchat-quick {
+    flex: none; flex-wrap: wrap; overflow: visible;
+    gap: 5px; padding: 2px 10px 8px;
+  }
+  .exchat-chip {
+    flex: 0 1 auto; max-width: 100%;
+    font-size: .82rem; line-height: 1.15; padding: 5px 9px;
+    white-space: normal; text-align: center;
+  }
+  .exchat-form {
+    flex: none; gap: 7px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+  .exchat-input { flex: 1 1 auto; min-width: 0; padding: 9px 10px; font-size: 16px; }
+  .exchat-send { flex: 0 0 auto; padding: 9px 13px; }
+}
+@media (max-width: 640px) and (max-height: 560px) {
+  .exchat-panel { max-height: calc(100dvh - 104px); }
+  .exchat-log { min-height: 64px; max-height: 34dvh; }
+}
+@media (max-width: 360px) {
+  .exchat-panel { width: 94vw; }
+  .exchat-msg { font-size: .88rem; }
+  .exchat-chip { font-size: .78rem; padding: 4px 8px; }
+}
+
+/* === Bot EX móvil: ventana alta, casi pantalla completa (Douglas 2026-12-22) ===
+   Aclaración: en teléfono no cuadradito; abrir a lo largo aprovechando el alto,
+   con mensajes en scroll interno y botones rápidos + input abajo siempre visibles. */
+@media (max-width: 640px) {
+  .exchat-panel {
+    width: min(94vw, 400px);
+    height: calc(100dvh - 108px);
+    max-height: calc(100dvh - 108px);
+  }
+  .exchat-log {
+    flex: 1 1 auto; min-height: 0; max-height: none;
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  .exchat-quick, .exchat-form, .exchat-header { flex: none; }
+}
+@media (max-width: 640px) and (max-height: 560px) {
+  .exchat-panel { height: calc(100dvh - 88px); max-height: calc(100dvh - 88px); }
+  .exchat-log { min-height: 0; max-height: none; }
 }

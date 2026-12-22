@@ -1,7 +1,7 @@
 // Confirmación antes de salir a otra app por una acción (pedir/comprar/contactar).
 // Criterio: confirma correo, teléfono y botones marcados
-// data-confirm-action (Tienda, pedido por Discord). NO confirma navegación
-// interna ni redes, videos, directos o el enlace normal de Discord.
+// data-confirm-action (Tienda, pedido por Discord y botón flotante de
+// comunidad Discord). NO confirma navegación interna ni redes, videos o directos.
 // La analítica solo se registra al pulsar Confirmar (ver analytics.js).
 (function () {
   "use strict";
@@ -39,7 +39,7 @@
 
     var icon = document.createElement("div");
     icon.className = "dl-modal-icon";
-    icon.textContent = dest === "Discord" ? "🎫" : "🛒";
+    icon.textContent = a.dataset.confirmIcon || (dest === "Discord" ? "🎫" : "🛒");
     box.appendChild(icon);
 
     var h = document.createElement("h3");
@@ -57,9 +57,9 @@
 
     var note = document.createElement("p");
     note.className = "dl-modal-note";
-    note.textContent = dest === "Discord"
+    note.textContent = a.dataset.confirmNote || (dest === "Discord"
       ? "Saldrás de exboardgaming.com y entrarás a Discord. Ahí abre tu ticket en la sección de tickets para pedir tu optimización."
-      : "Saldrás de exboardgaming.com y se abrirá " + dest + ".";
+      : "Saldrás de exboardgaming.com y se abrirá " + dest + ".");
     box.appendChild(note);
 
     var row = document.createElement("div");

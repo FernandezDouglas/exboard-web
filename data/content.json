@@ -1,9 +1,9 @@
 {
-  "hero_tagline": "Streamer y Gamer, Proplayer competitivo de Warzone. Nivel en partida, directos y comunidad en español.",
+  "hero_tagline": "",
   "hero_tags": [
     "Streamer",
     "Gamer",
-    "Warzone Pro-Player",
+    "Warzone",
     "Creador de contenido"
   ],
   "bio_title_prefix": "Sobre",
@@ -18,11 +18,11 @@
   "bio_card2_text": "Gameplay, directos y contenido diario en español.",
   "bio_card3_kicker": "En vivo",
   "bio_card3_title": "Directos con la comunidad",
-  "bio_card3_text": "Directo casi siempre en TikTok; a veces también en Twitch y Kick, con los que entran al lobby.",
+  "bio_card3_text": "Directos en TikTok, Twitch y Kick, 6–9 PM hora Colombia, con la comunidad en el lobby.",
   "bio_card4_kicker": "Comunidad",
   "bio_card4_title": "Debates en español",
   "bio_card4_text": "Preguntas y encuestas: PC vs PS5, bandos y errores que cuestan partidas.",
-  "redes_sub": "Videos en Facebook, Instagram, TikTok y YouTube; directos casi siempre en TikTok, a veces en Twitch y Kick. Sígueme en tu favorita… o en todas.",
+  "redes_sub": "Directos en TikTok, Twitch y Kick. Videos diarios en Facebook, Instagram, TikTok y YouTube.",
   "descargas_sub": "Programas y archivos hechos por ExBoarD, gratis para la comunidad.",
   "tienda_sub": "Productos de ExBoarD para la comunidad. Pide el tuyo por mensaje."
 }

@@ -1,10 +1,18 @@
 {
   "enabled": true,
   "title": "Tienda De ExBoarD",
-  "subtitle": "Productos y servicios de ExBoarD para la comunidad. Pide tu optimización abriendo un ticket en Discord.",
+  "subtitle": "",
   "empty_title": "Pronto",
   "empty_text": "Estoy preparando los primeros productos de la tienda. Vuelve pronto.",
   "items": [
+    {
+      "name": "Calibración de mando",
+      "description": "Revisa centro, rango, drift y circularidad de tu mando online, sin instalar nada. Gratis para la comunidad, sin ticket.",
+      "price": "GRATIS",
+      "image": "/herramientas/assets/dualsense-controller.svg",
+      "order_url": "/herramientas/#btnconnect",
+      "button_label": "Calibrar ahora"
+    },
     {
       "name": "Optimización",
       "description": "Optimización Pro (Windows + BIOS + Periféricos)\nTodo el pack Windows + tuning seguro de BIOS (XMP/EXPO, Curve Optimizer/Undervolt, ReBAR), GPU y polling rate de control/mando\nAtención y pedido por ticket en Discord.",

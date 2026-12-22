@@ -1,0 +1,72 @@
+{
+  "title": "Noticias gaming y tecnología",
+  "subtitle": "Noticias importantes de Warzone, PC y tecnología gamer, con debate de la comunidad.",
+  "posts": [
+    {
+      "slug": "gpu-china-moore-threads-lushan-vs-nvidia",
+      "date": "2026-12-22",
+      "date_label": "22 de diciembre de 2026",
+      "category": "Tecnología",
+      "title": "GPU china Moore Threads Lushan: ¿puede competir con NVIDIA?",
+      "summary": "La nueva gráfica china promete un salto enorme frente a su generación anterior y suena a 64 GB de VRAM, pero todavía faltan pruebas independientes, precio y fecha.",
+      "image": "/assets/hero-bg.webp",
+      "alt": "Fondo gamer neón de ExBoarD",
+      "question": "¿Comprarían una GPU china si rinde igual y cuesta menos, o ni locos?",
+      "body": [
+        "China quiere entrar en serio a la pelea de las tarjetas gráficas. Moore Threads prepara Lushan, su nueva GPU de escritorio para competir en un mercado dominado por NVIDIA y AMD.",
+        "La promesa es grande: la compañía habla de unas 15 veces más rendimiento en juegos y 50 veces más en ray tracing frente a su generación anterior. También se rumoran 64 GB de VRAM, el doble de memoria que una RTX 5090.",
+        "Ojo con el humo: esas cifras todavía no están verificadas en pruebas independientes, y la memoria por sí sola no garantiza más FPS. Tampoco hay precio ni fecha de lanzamiento cerrados.",
+        "Si cumple y llega a buen precio, la competencia puede bajar los precios para todos. Si no cumple, quedará como otra promesa en una diapositiva."
+      ]
+    },
+    {
+      "slug": "se-acabo-mw4-gratis-warzone-sigue-gratis",
+      "date": "2026-12-22",
+      "date_label": "22 de diciembre de 2026",
+      "category": "Warzone",
+      "title": "Se acabó MW4 gratis: ¿lo compran o gana Warzone gratis?",
+      "summary": "La prueba gratuita de MW4 terminó el 21 de diciembre y ahora toca pagar. Warzone, en cambio, sigue gratis siempre.",
+      "image": "/assets/blog/mw4-gratis.jpg",
+      "alt": "Portada Se acabó MW4 gratis de ExBoarD",
+      "question": "¿Pagaron MW4 o se quedan en Warzone gratis?",
+      "body": [
+        "Se acabó MW4 gratis. La prueba gratuita terminó el lunes 21 de diciembre y ahora, para seguir jugando ese contenido, toca pagar el juego completo.",
+        "Pero ojo: Warzone sigue gratis. El battle royale no depende de comprar MW4, así que nadie se queda sin jugar por no pagar.",
+        "La pregunta es si la prueba convenció. Hay quien probó, le gustó y pagó; y hay quien ni gratis se quedó."
+      ]
+    },
+    {
+      "slug": "temporada-2-warzone-verdansk-ranked-vondel",
+      "date": "2026-12-21",
+      "date_label": "21 de diciembre de 2026",
+      "category": "Warzone",
+      "title": "Temporada 2 de Warzone viene cargada: Verdansk, Ranked y Vondel",
+      "summary": "Verdansk regresa, Ranked está confirmado en multijugador y Warzone, y Vondel vuelve en Resurgimiento. Fecha oficial todavía no hay.",
+      "image": "/assets/blog/temporada-2.jpg",
+      "alt": "Portada Temporada 2 viene cargada de ExBoarD",
+      "question": "¿La Temporada 2 salva Warzone o es más humo?",
+      "body": [
+        "La Temporada 2 viene cargada. Verdansk regresa junto a la nueva temporada, mientras Hajin se mantiene como mapa principal de Battle Royale durante el resto de la Temporada 1.",
+        "Ranked Play está confirmado tanto en el multijugador de MW4 como en Warzone. Además, Vondel regresa como mapa de Resurgimiento y las partidas privadas de Warzone vuelven con más opciones de personalización.",
+        "También se abren el Combat Record y las tablas de clasificación en la Temporada 2, con estadísticas registradas desde la Temporada 1.",
+        "Eso sí: fecha oficial todavía no hay. Hasta que Activision la confirme, cualquier día que circule es estimación."
+      ]
+    },
+    {
+      "slug": "calibrador-de-mandos-online-gratis",
+      "date": "2026-12-22",
+      "date_label": "22 de diciembre de 2026",
+      "category": "Herramientas",
+      "title": "Calibrador de mandos online gratis: revisa drift, centro y circularidad",
+      "summary": "Revisa el centro, el rango y la circularidad de tu mando desde la web, gratis y sin instalar nada.",
+      "image": "/assets/blog/calibrador.jpg",
+      "alt": "Portada del calibrador de mandos de ExBoarD",
+      "question": "¿Ya calibraron su mando o nunca lo han revisado?",
+      "body": [
+        "¿Tu mando tiene drift o sientes que el stick ya no responde como antes? En la web de ExBoarD tienes un calibrador de mandos online y gratis, sin instalar nada.",
+        "Desde el navegador puedes revisar el centro de los sticks, el rango de movimiento y la circularidad, para saber si el problema es configuración o desgaste del mando.",
+        "Está pensado para jugadores que quieren competir en serio: un mando bien revisado evita perder partidas por un stick loco."
+      ]
+    }
+  ]
+}

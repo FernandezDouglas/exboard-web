@@ -607,3 +607,396 @@ button.social-card{font:inherit;color:inherit;text-align:left;cursor:pointer;wid
 .product-note { font-size: .82rem; opacity: .75; }
 
 .brand-logo{width:34px;height:34px;object-fit:contain;flex:none}
+
+/* === Reorganización test 2026-12-22: tienda protagonista, redes compactas,
+   noticias sin mosaicos grandes, acabado CSS pulido (tarjetas/sombras/botones) === */
+.hero { padding-top: 34px; padding-bottom: 30px; }
+main section { padding-top: 34px; padding-bottom: 34px; }
+.btn { border-radius: 14px; box-shadow: 0 10px 28px rgba(0,229,255,.18); transition: transform .18s ease, box-shadow .18s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(124,77,255,.32); }
+.download-card, .post, .spec { border-radius: 20px; box-shadow: 0 18px 44px rgba(0,0,0,.42); transition: transform .18s ease, border-color .18s ease; }
+.download-card:hover, .post:hover { transform: translateY(-4px); }
+.product-card .product-img { border-radius: 14px; }
+.product-free { border: 2px solid var(--green, #39ff88) !important; }
+.product-free .product-price { color: var(--green, #39ff88); }
+.product-free .product-img { background: rgba(57,255,136,.06); object-fit: contain; padding: 18px; }
+/* Redes compactas: franja de chips */
+.social-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.social-card { padding: 12px 14px; border-radius: 16px; gap: 2px; box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+.social-card .ic { width: 34px; height: 34px; }
+.social-card .ic svg { width: 18px; height: 18px; }
+.social-card h3 { font-size: .92rem; }
+.social-card .handle { font-size: .85rem; }
+.social-card .note, .social-card .go { display: none; }
+.social-card .followers { font-size: 1rem; }
+.social-card .followers small { display: inline; margin-left: 4px; font-size: .78rem; }
+/* Noticias: sin mosaico de color grande, solo franja fina con título */
+.post-thumb { height: 54px; min-height: 54px; background: linear-gradient(120deg, rgba(124,77,255,.28), rgba(0,229,255,.22)); }
+.post-thumb::before, .post-thumb::after { opacity: .25; }
+.post-thumb .thumb-title { font-size: 1rem; }
+@media (max-width: 640px) {
+  .social-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero { padding-top: 24px; }
+}
+
+/* === Botones simétricos en tarjetas (Douglas 2026-12-22): de lado a lado,
+   misma altura y alineados abajo para filas parejas === */
+.download-card, .post, .spec, .social-card { height: 100%; }
+.download-card .btn, .product-card .btn, .spec .btn, .bio-card .btn {
+  align-self: stretch;
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+  text-align: center;
+  min-height: 52px;
+  margin-top: auto;
+  padding: 12px 14px;
+}
+/* Descargas: el botón baja al fondo aunque haya meta/valoración */
+.download-card .download-meta, .download-card .rating { margin-bottom: 6px; }
+/* Noticias: fila de 4 redes en partes iguales simétricas */
+.post-links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.post-links a {
+  justify-content: center;
+  text-align: center;
+  min-height: 44px;
+  padding: 6px 4px;
+  font-size: .82rem;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+.post-links svg { width: 13px; height: 13px; flex: none; }
+@media (max-width: 560px) {
+  .post-links { gap: 6px; }
+  .post-links a { font-size: .78rem; min-height: 42px; }
+}
+
+/* Noticias en 4 columnas, redes 2 sobre 2 (Douglas 2026-12-22) */
+.feed { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1100px) { .feed { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px) { .feed { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .feed { grid-template-columns: 1fr; } }
+
+/* Tienda resumida: 4 por fila, imagen pequena, modal (Douglas 2026-12-22) */
+#storeGrid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.product-compact { padding: 14px; gap: 6px; }
+.product-compact .product-img { aspect-ratio: 4/3; object-fit: contain; max-height: 130px; margin: 0 auto; }
+.product-compact h3 { font-size: 1rem; }
+.product-compact .product-price { font-size: 1.05rem; }
+.product-actions { margin-top: auto; display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.product-actions .btn { width: 100%; box-sizing: border-box; justify-content: center; text-align: center; min-height: 46px; margin-top: 0; padding: 10px 12px; }
+.product-modal { position: fixed; inset: 0; z-index: 999; background: rgba(2,3,10,.78); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.product-modal[hidden] { display: none; }
+.product-modal-box { position: relative; width: min(560px, 100%); max-height: 92vh; overflow: auto; background: var(--panel, #0d1024); border: 1px solid var(--line, rgba(255,255,255,.14)); border-radius: 22px; box-shadow: 0 30px 80px rgba(0,0,0,.6); padding: 24px; }
+.product-modal-x { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line, rgba(255,255,255,.2)); background: rgba(13,16,36,.8); color: #fff; font-size: 1.4rem; cursor: pointer; }
+.product-modal-body { display: flex; flex-direction: column; gap: 12px; }
+.product-modal-img { width: 100%; max-height: 320px; object-fit: contain; border-radius: 16px; }
+.product-modal-desc { white-space: pre-line; color: var(--muted, #aab3d6); margin: 0; }
+.product-modal-body .btn { width: 100%; box-sizing: border-box; justify-content: center; text-align: center; min-height: 52px; }
+@media (max-width: 1100px) { #storeGrid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) {
+  #storeGrid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .product-compact { padding: 10px; }
+  .product-compact .product-img { max-height: 96px; }
+  .product-modal { padding: 8px; }
+  .product-modal-box { width: 100%; max-height: 96vh; padding: 18px 14px; }
+}
+
+/* === Redes: logo grande centrado + seguidores (Douglas 2026-12-22) === */
+.social-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.social-card { align-items: center; text-align: center; padding: 18px 14px 14px; gap: 4px; }
+.social-card .ic {
+  width: 74px; height: 74px; border-radius: 20px;
+  margin: 0 auto 8px;
+  background: linear-gradient(145deg, rgba(0,229,255,.14), rgba(124,77,255,.18));
+  border: 1px solid rgba(0,229,255,.35);
+  box-shadow: 0 10px 26px rgba(0,0,0,.35), 0 0 18px rgba(0,229,255,.12);
+}
+.social-card .ic svg { width: 42px; height: 42px; }
+.social-card .ic .kick-k { font-size: 2.3rem; }
+.social-card h3 { font-size: 1rem; text-align: center; }
+.social-card .handle { font-size: .86rem; text-align: center; }
+.social-card .live-badge { align-self: center; }
+.social-card .followers {
+  align-self: stretch; width: 100%; box-sizing: border-box;
+  margin-top: auto; padding: 9px 10px;
+  border-radius: 12px;
+  background: rgba(0,229,255,.08);
+  border: 1px solid rgba(124,77,255,.35);
+  font-size: 1.12rem; text-align: center; line-height: 1.15;
+}
+.social-card .followers small { display: inline; margin-left: 5px; font-size: .8rem; }
+.social-card .followers-community { color: var(--cyan); font-size: 1rem; }
+@media (max-width: 640px) {
+  .social-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .social-card { padding: 14px 10px 12px; }
+  .social-card .ic { width: 62px; height: 62px; border-radius: 17px; }
+  .social-card .ic svg { width: 35px; height: 35px; }
+  .social-card .ic .kick-k { font-size: 1.9rem; }
+}
+
+/* === Redes simétricas: Streams / Videos diarios (Douglas 2026-12-22) === */
+.social-group-title { font-family: "Orbitron", sans-serif; font-size: 1.05rem; margin: 22px 0 4px; }
+.social-group-sub { margin: 0 0 12px; }
+.social-grid-streams { grid-template-columns: repeat(3, 1fr); }
+.social-grid-videos { grid-template-columns: repeat(4, 1fr); }
+.social-card { height: 100%; }
+.social-card .card-pill {
+  align-self: center; display: inline-flex; align-items: center; gap: 7px;
+  font-family: "Orbitron", sans-serif; font-size: .62rem; font-weight: 800;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--cyan); border: 1px solid rgba(0,229,255,.4);
+  background: rgba(0,229,255,.08); padding: 5px 11px; border-radius: 999px;
+  min-height: 24px; box-sizing: border-box;
+}
+.social-card.is-offline .live-state-pill { color: #ff5a5a; border-color: rgba(255,90,90,.45); background: rgba(255,90,90,.08); }
+.social-card.is-online .live-state-pill { color: #00e676; border-color: rgba(0,230,118,.5); background: rgba(0,230,118,.1); }
+.social-card .live-icon-dot { display: none; width: 8px; height: 8px; border-radius: 50%; background: #ff2d2d; box-shadow: 0 0 10px rgba(255,45,45,.8); }
+.social-card.is-online .live-icon-dot { display: block; }
+@media (max-width: 900px) { .social-grid-videos { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .social-grid-streams { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .social-grid-videos { grid-template-columns: repeat(2, 1fr); }
+  .social-card .handle { font-size: .78rem; }
+}
+
+/* ===== Botón flotante Discord (comunidad) =====
+   Solo el logo, círculo del mismo alto que el botón del bot EX (62px escritorio,
+   52px móvil) para que ambos flotantes sean simétricos. «Comunidad» aparece como
+   tooltip a la izquierda al pasar el cursor o con foco de teclado.
+   A la derecha, encima del chatbot EX y del volver arriba, sin solaparse. */
+.discord-float {
+  position: fixed; right: 16px; z-index: 998;
+  bottom: calc(156px + env(safe-area-inset-bottom, 0px));
+  width: 62px; height: 62px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: #fff; text-decoration: none;
+  background: linear-gradient(135deg, #5865F2, #7C4DFF 70%, rgba(0,229,255,.55));
+  border: 1px solid rgba(0,229,255,.55);
+  box-shadow: 0 10px 32px rgba(88,101,242,.45), 0 4px 14px rgba(0,0,0,.5);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.discord-float svg { width: 34px; height: 34px; flex: none; }
+.discord-float::after {
+  content: attr(data-tooltip);
+  position: absolute; right: calc(100% + 10px); top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 7px 13px; border-radius: 999px; white-space: nowrap;
+  font-family: Orbitron, Rajdhani, system-ui, sans-serif;
+  font-weight: 800; font-size: .85rem; letter-spacing: .06em; color: #fff;
+  background: linear-gradient(135deg, rgba(88,101,242,.95), rgba(124,77,255,.95));
+  border: 1px solid rgba(0,229,255,.55);
+  box-shadow: 0 8px 24px rgba(88,101,242,.45), 0 4px 14px rgba(0,0,0,.5);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease, visibility 0s linear .22s;
+}
+/* Tooltip «Comunidad» SOLO con cursor real (escritorio): en teléfono el
+   :hover se queda pegado tras tocar y la etiqueta no debe verse nunca. */
+@media (hover: hover) and (pointer: fine) {
+  .discord-float:hover, .discord-float:focus-visible {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 12px 36px rgba(124,77,255,.55), 0 4px 14px rgba(0,0,0,.5);
+    outline: none;
+  }
+  .discord-float:hover::after, .discord-float:focus-visible::after {
+    opacity: 1; visibility: visible;
+    transform: translateY(-50%) translateX(0);
+    transition: opacity .22s ease, transform .22s ease;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .discord-float::after { display: none; content: none; }
+}
+@media (max-width: 640px) {
+  .discord-float {
+    right: 10px;
+    bottom: calc(142px + env(safe-area-inset-bottom, 0px));
+    width: 52px; height: 52px;
+  }
+  .discord-float svg { width: 29px; height: 29px; }
+}
+@media (prefers-reduced-motion: reduce) { .discord-float, .discord-float::after { transition: none; } }
+
+/* ===== Descargas: una sola descarga a ancho completo (Douglas 2026-12-22) =====
+   Hoy hay un solo programa para la comunidad en PC: su tarjeta cubre todo el
+   ancho de la sección. Si el admin agrega más descargas, la rejilla vuelve
+   sola a columnas porque esta regla solo aplica con una única tarjeta. */
+.downloads-grid:has(> .download-card:only-child) { grid-template-columns: 1fr; }
+.downloads-grid:has(> .download-card:only-child) .download-card {
+  padding: 28px;
+  gap: 12px;
+}
+.downloads-grid:has(> .download-card:only-child) .download-card .dl-icon { font-size: 2.4rem; }
+.downloads-grid:has(> .download-card:only-child) .download-card h3 { font-size: 1.5rem; }
+.downloads-grid:has(> .download-card:only-child) .download-card p { font-size: 1.05rem; line-height: 1.55; }
+.downloads-grid:has(> .download-card:only-child) .download-card .btn {
+  width: 100%;
+  min-height: 56px;
+  font-size: 1.05rem;
+}
+@media (max-width: 560px) {
+  .downloads-grid:has(> .download-card:only-child) .download-card { padding: 20px; }
+  .downloads-grid:has(> .download-card:only-child) .download-card h3 { font-size: 1.25rem; }
+}
+
+/* Hero aprobado 2026-12-22: subtítulo y fila de datos */
+.hero-sub {
+  margin: 6px 0 0;
+  font-family: Orbitron, Rajdhani, system-ui, sans-serif;
+  font-weight: 800; letter-spacing: .04em;
+  font-size: clamp(1.15rem, 3.4vw, 1.7rem);
+  background: linear-gradient(90deg, #00E5FF, #7C4DFF);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-data { margin: 14px 0 0; color: var(--muted, #aab3d6); font-size: 1rem; }
+.hero-data b { color: #fff; }
+
+/* Paridad PC/teléfono (Douglas 2026-12-22): mismo contenido en ambos,
+   solo cambia la disposición. Ninguna sección, tarjeta ni texto se oculta
+   por ancho de pantalla; el menú móvil es cascada accesible, no contenido
+   distinto. */
+
+/* === Redes: seguidores siempre dentro de la franja (Douglas 2026-12-22) ===
+   En móvil Streams va en 3 columnas y «7.568 seguidores» se salía de la
+   tarjeta. La franja ahora envuelve: si no cabe en una línea, «seguidores»
+   baja centrado bajo el número. Sin desborde horizontal y con la misma
+   altura de franja en todas las tarjetas para que queden simétricas. */
+.social-grid-streams { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.social-grid-videos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.social-card { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.social-card h3, .social-card .handle { max-width: 100%; overflow-wrap: anywhere; }
+.social-card .card-pill { max-width: 100%; box-sizing: border-box; text-align: center; }
+.social-card .followers {
+  display: flex; flex-wrap: wrap; align-items: baseline; align-content: center;
+  justify-content: center; column-gap: 5px; row-gap: 1px;
+  width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+  min-height: 54px; padding: 8px 8px; overflow: hidden;
+  white-space: normal; overflow-wrap: anywhere;
+}
+.social-card .followers small {
+  display: inline-block; margin-left: 0; max-width: 100%;
+  white-space: normal; overflow-wrap: anywhere; text-align: center;
+}
+@media (max-width: 900px) {
+  .social-grid-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .social-grid-streams { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .social-grid-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .social-card { padding: 14px 8px 12px; }
+  .social-card .followers {
+    min-height: 50px; padding: 7px 4px;
+    font-size: .98rem; line-height: 1.12;
+  }
+  .social-card .followers small { font-size: .74rem; line-height: 1.12; }
+  .social-grid-videos .social-card .followers { font-size: 1.05rem; }
+  .social-grid-videos .social-card .followers small { font-size: .8rem; }
+}
+@media (max-width: 380px) {
+  .social-card { padding: 12px 6px 10px; }
+  .social-card .followers { font-size: .9rem; padding: 6px 3px; }
+  .social-card .followers small { font-size: .7rem; }
+  .social-card .handle { font-size: .74rem; }
+}
+
+/* === Redes: seguidores debajo, igual en todas (Douglas 2026-12-22) ===
+   Armonía: en TODAS las tarjetas (Streams y Videos diarios, móvil y
+   escritorio) la franja muestra el número arriba centrado y
+   «seguidores»/«suscriptores» debajo centrado, con la misma altura,
+   el mismo tamaño de fuente y de lado a lado, sin desborde. Antes
+   TikTok bajaba a dos líneas y Twitch/Kick quedaban en una. */
+.social-card .followers,
+.social-grid-streams .social-card .followers,
+.social-grid-videos .social-card .followers {
+  display: flex; flex-direction: column; flex-wrap: nowrap;
+  align-items: center; justify-content: center;
+  column-gap: 0; row-gap: 1px;
+  width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+  height: 58px; min-height: 58px; padding: 7px 6px;
+  font-size: 1.12rem; line-height: 1.12; text-align: center;
+  white-space: nowrap; overflow: hidden;
+}
+.social-card .followers small,
+.social-grid-streams .social-card .followers small,
+.social-grid-videos .social-card .followers small {
+  display: block; margin-left: 0; max-width: 100%;
+  font-size: .8rem; line-height: 1.12; text-align: center;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .social-card .followers,
+  .social-grid-streams .social-card .followers,
+  .social-grid-videos .social-card .followers {
+    height: 54px; min-height: 54px; padding: 6px 3px;
+    font-size: .98rem;
+  }
+  .social-card .followers small,
+  .social-grid-streams .social-card .followers small,
+  .social-grid-videos .social-card .followers small {
+    font-size: .74rem;
+  }
+}
+@media (max-width: 380px) {
+  .social-card .followers,
+  .social-grid-streams .social-card .followers,
+  .social-grid-videos .social-card .followers {
+    height: 52px; min-height: 52px; font-size: .9rem;
+  }
+  .social-card .followers small,
+  .social-grid-streams .social-card .followers small,
+  .social-grid-videos .social-card .followers small {
+    font-size: .7rem;
+  }
+}
+
+/* Contador fusionado (Douglas 2026-12-22): un solo bloque ancho completo
+   estilo tarjeta contador con total, directos y video diario, sin duplicar
+   la cifra en una fila aparte del hero. */
+.total-bar { width: 100%; box-sizing: border-box; margin-top: 18px; }
+.total-bar .total-info { display: grid; gap: 3px; min-width: 0; }
+.total-bar .total-info > span { color: var(--muted); font-weight: 600; font-size: 0.95rem; }
+.total-bar .total-info b { color: var(--ink); }
+.hero-cta { margin-top: 16px; }
+@media (max-width: 560px) {
+  .total-bar .total-info { flex: 1 1 100%; }
+}
+
+/* Hero con Douglas (aprobado 2026-12-22): recorte transparente al lado del
+   título en escritorio y proporcionado en móvil, sin tapar subtítulo,
+   bloque de seguidores/directos ni botones (esos quedan debajo a ancho
+   completo). */
+.hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(18px, 4vw, 48px);
+}
+.hero-copy { min-width: 0; }
+.hero-douglas {
+  display: block;
+  width: auto;
+  height: clamp(300px, 34vw, 420px);
+  max-width: 320px;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 18px 34px rgba(0, 229, 255, .22)) drop-shadow(0 8px 22px rgba(124, 77, 255, .28));
+  pointer-events: none;
+  user-select: none;
+}
+@media (max-width: 860px) {
+  .hero-top { gap: 12px; align-items: end; }
+  .hero-douglas { height: clamp(190px, 52vw, 240px); max-width: 38vw; }
+  .hero-copy .wordmark { font-size: clamp(2.35rem, 11.5vw, 3.4rem); }
+  .hero-copy .hero-sub { font-size: clamp(.98rem, 4.2vw, 1.2rem); }
+  .hero-copy .live-row { font-size: .62rem; letter-spacing: .16em; }
+}
+@media (max-width: 380px) {
+  .hero-douglas { height: 180px; max-width: 36vw; }
+  .hero-copy .wordmark { font-size: clamp(2.05rem, 11vw, 2.6rem); }
+}

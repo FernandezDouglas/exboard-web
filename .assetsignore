@@ -1,0 +1,4 @@
+_worker.js
+functions/
+wrangler.toml
+wrangler.jsonc

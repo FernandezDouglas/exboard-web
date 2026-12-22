@@ -1,6 +1,6 @@
 // Contador de seguidores: lee counts.json (actualizado cada hora por
 // GitHub Actions, ver scripts/update_counts.py) y actualiza el total,
-// las tarjetas por red y las cifras del hero.
+// las tarjetas por red de la sección Redes.
 // Si counts.json no carga, quedan las cifras escritas en index.html.
 (function () {
   "use strict";
@@ -42,10 +42,7 @@
     if (!ok) return;
     var total = parseInt(c.total, 10);
     totalEl.textContent = fmt(isNaN(total) ? sum : total);
-    // Cifras del hero: 1ª = TikTok, 2ª = YouTube.
-    var stats = document.querySelectorAll(".stats .stat b");
-    if (stats[0]) stats[0].textContent = fmt(c.tiktok);
-    if (stats[1]) stats[1].textContent = fmt(c.youtube);
+    // Hero: solo el total; el detalle por red vive en la sección Redes.
     if (lastEl && c.updated) {
       var d = new Date(c.updated);
       if (!isNaN(d)) lastEl.textContent = fmtTime(d);
