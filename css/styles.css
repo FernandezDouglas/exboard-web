@@ -904,3 +904,53 @@ main section { padding-top: 34px; padding-bottom: 34px; }
   .social-card .followers small { font-size: .7rem; }
   .social-card .handle { font-size: .74rem; }
 }
+
+/* === Redes: seguidores debajo, igual en todas (Douglas 2026-12-22) ===
+   Armonía: en TODAS las tarjetas (Streams y Videos diarios, móvil y
+   escritorio) la franja muestra el número arriba centrado y
+   «seguidores»/«suscriptores» debajo centrado, con la misma altura,
+   el mismo tamaño de fuente y de lado a lado, sin desborde. Antes
+   TikTok bajaba a dos líneas y Twitch/Kick quedaban en una. */
+.social-card .followers,
+.social-grid-streams .social-card .followers,
+.social-grid-videos .social-card .followers {
+  display: flex; flex-direction: column; flex-wrap: nowrap;
+  align-items: center; justify-content: center;
+  column-gap: 0; row-gap: 1px;
+  width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+  height: 58px; min-height: 58px; padding: 7px 6px;
+  font-size: 1.12rem; line-height: 1.12; text-align: center;
+  white-space: nowrap; overflow: hidden;
+}
+.social-card .followers small,
+.social-grid-streams .social-card .followers small,
+.social-grid-videos .social-card .followers small {
+  display: block; margin-left: 0; max-width: 100%;
+  font-size: .8rem; line-height: 1.12; text-align: center;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .social-card .followers,
+  .social-grid-streams .social-card .followers,
+  .social-grid-videos .social-card .followers {
+    height: 54px; min-height: 54px; padding: 6px 3px;
+    font-size: .98rem;
+  }
+  .social-card .followers small,
+  .social-grid-streams .social-card .followers small,
+  .social-grid-videos .social-card .followers small {
+    font-size: .74rem;
+  }
+}
+@media (max-width: 380px) {
+  .social-card .followers,
+  .social-grid-streams .social-card .followers,
+  .social-grid-videos .social-card .followers {
+    height: 52px; min-height: 52px; font-size: .9rem;
+  }
+  .social-card .followers small,
+  .social-grid-streams .social-card .followers small,
+  .social-grid-videos .social-card .followers small {
+    font-size: .7rem;
+  }
+}
