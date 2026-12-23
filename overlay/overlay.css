@@ -47,9 +47,9 @@ h1 .ch{background-image:linear-gradient(180deg,#ffffff 4%,#4fc3f7 38%,#0091ea 66
 @keyframes letter{0%{opacity:0;transform:translateX(-.6em) translateY(.22em) scale(.35) rotate(-9deg)}65%{opacity:1;transform:translateX(.04em) translateY(-.05em) scale(1.12)}100%{opacity:1;transform:none}}
 .play .domain{animation:domainHit .62s ease 5.58s both}
 @keyframes domainHit{0%,100%{transform:scale(1)}38%{transform:scale(1.05);filter:brightness(1.85) drop-shadow(0 0 28px rgba(0,229,255,.9))}}
-.click-ring{position:absolute;left:54%;top:8%;width:22px;height:22px;border:6px solid #00e5ff;border-radius:50%;opacity:0;pointer-events:none}
+.click-ring{position:absolute;left:54%;top:6px;margin:-11px 0 0 -11px;width:22px;height:22px;border:6px solid #00e5ff;border-radius:50%;opacity:0;pointer-events:none}
 .play .click-ring{animation:ringOut .72s ease-out 5.6s both}
-@keyframes ringOut{from{opacity:1;transform:scale(.35)}to{opacity:0;transform:scale(5.2)}}
+@keyframes ringOut{0%{opacity:0;transform:scale(.35)}18%{opacity:1}100%{opacity:0;transform:scale(5.2)}}
 
 /* Redes: solo logos originales, una en una */
 .socials{display:flex;align-items:center;gap:min(3.5vh,13px);margin-top:1.2vh}
@@ -62,9 +62,8 @@ h1 .ch{background-image:linear-gradient(180deg,#ffffff 4%,#4fc3f7 38%,#0091ea 66
 /* Cursor desde arriba -> clic dominio */
 .cursor{display:block;position:absolute;left:54%;top:-6px;width:min(11vh,40px);height:min(11vh,40px);z-index:6;opacity:0;filter:drop-shadow(0 7px 7px rgba(0,0,0,.55));will-change:transform,opacity}
 .cursor:before{content:"";position:absolute;inset:0;background:#fff;clip-path:polygon(0 0,0 80%,25% 60%,43% 100%,59% 91%,43% 53%,80% 51%)}
-.cursor-ring{position:absolute;left:-18px;top:-18px;width:46px;height:46px;border:6px solid #00e5ff;border-radius:50%;opacity:0}
+.cursor-ring{display:none}
 .play .cursor{animation:cursorJourney 1.25s cubic-bezier(.22,.9,.28,1) 4.5s both,cursorLeave .45s ease 6.35s both}
-.play .cursor-ring{animation:ringOut .68s ease-out 5.6s both}
 @keyframes cursorJourney{
 0%{opacity:0;transform:translate(34vw,-82vh) rotate(18deg) scale(1.16)}
 16%{opacity:1}
