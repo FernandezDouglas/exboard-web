@@ -6,10 +6,10 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent
 
 /* Pinceladas neón */
 .brushes{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(34vh,300px);z-index:0;pointer-events:none;overflow:visible}
-.brush{fill:none;stroke-linecap:round;stroke-dasharray:2400;stroke-dashoffset:2400;opacity:0;filter:drop-shadow(0 0 10px rgba(0,229,255,.8))}
-.b1{stroke:url(#g);stroke:#00e5ff;stroke-width:13}
-.b2{stroke:#7c4dff;stroke-width:18}
-.b3{stroke:#00e5ff;stroke-width:7}
+.brush{fill:none;stroke-linecap:round;stroke-dasharray:2400;stroke-dashoffset:2400;opacity:0;filter:drop-shadow(0 0 6px rgba(0,0,0,.9)) drop-shadow(0 0 12px rgba(0,145,234,.9))}
+.b1{stroke:#0091ea;stroke-width:13}
+.b2{stroke:#4527a0;stroke-width:18}
+.b3{stroke:#00b0ff;stroke-width:7}
 .play .brush{animation:brushDraw 2.8s cubic-bezier(.22,.8,.3,1) .55s both,brushPulse 1.4s ease-in-out 3.4s infinite alternate}
 .play .b2{animation-delay:.75s,3.55s}.play .b3{animation-delay:.95s,3.7s}
 @keyframes brushDraw{0%{opacity:0;stroke-dashoffset:2400}18%{opacity:.85}100%{opacity:.5;stroke-dashoffset:0}}
@@ -17,7 +17,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent
 
 /* Logo completo en círculo: cae derecha, rebota centro, termina izquierda */
 .logo-wrap{position:absolute;left:3vw;bottom:4.5vh;width:min(48vh,150px);aspect-ratio:1;z-index:3;opacity:0;will-change:transform,opacity}
-.logo-ring{position:absolute;inset:0;border-radius:50%;border:6px solid #00e5ff;background:radial-gradient(circle at 35% 30%,rgba(0,229,255,.22),rgba(124,77,255,.10) 58%,rgba(0,0,0,.08));box-shadow:0 0 34px rgba(0,229,255,.8),0 0 72px rgba(124,77,255,.55),inset 0 0 30px rgba(124,77,255,.55)}
+.logo-ring{position:absolute;inset:0;border-radius:50%;border:6px solid #00b0ff;background:radial-gradient(circle at 35% 30%,rgba(0,145,234,.38),rgba(69,39,160,.42) 58%,rgba(3,3,18,.72));box-shadow:0 0 34px rgba(0,229,255,.8),0 0 72px rgba(124,77,255,.55),inset 0 0 30px rgba(124,77,255,.55)}
 .logo-wrap img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 0 14px rgba(124,77,255,.95))}
 .play .logo-wrap{animation:logoJourney 1.75s cubic-bezier(.22,.9,.3,1) both}
 .play .logo-ring{animation:ringPulse 1s ease-in-out 1.8s infinite alternate}
@@ -34,12 +34,12 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent
 
 /* Texto karaoke */
 .copy{position:absolute;left:calc(5vw + min(48vh,150px));bottom:4.5vh;z-index:2;white-space:nowrap}
-h1,.domain{margin:0;line-height:1.02;font-weight:950;letter-spacing:-.025em;filter:drop-shadow(0 4px 0 rgba(0,0,0,.32)) drop-shadow(0 0 20px rgba(0,229,255,.38))}
+h1,.domain{margin:0;line-height:1.02;font-weight:950;letter-spacing:-.025em;filter:drop-shadow(3px 0 0 #04040f) drop-shadow(-3px 0 0 #04040f) drop-shadow(0 3px 0 #04040f) drop-shadow(0 -3px 0 #04040f) drop-shadow(2px 2px 0 #04040f) drop-shadow(-2px 2px 0 #04040f) drop-shadow(0 7px 3px rgba(0,0,0,.85)) drop-shadow(0 0 18px rgba(0,145,234,.55))}
 h1{font-size:min(18vh,62px)}
 .domain{position:relative;display:inline-block;margin-top:.6vh;font-size:min(13vh,44px)}
 .ch{display:inline-block;opacity:0;color:transparent;-webkit-background-clip:text;background-clip:text}
-h1 .ch{background-image:linear-gradient(180deg,#fff 8%,#a9efff 42%,#00e5ff 68%,#7c4dff)}
-.domain .ch{background-image:linear-gradient(90deg,#00e5ff,#8fe3ff 45%,#b18cff)}
+h1 .ch{background-image:linear-gradient(180deg,#ffffff 4%,#4fc3f7 38%,#0091ea 66%,#4527a0)}
+.domain .ch{background-image:linear-gradient(90deg,#00b0ff,#2962ff 48%,#651fff)}
 .play h1 .ch{animation:letter .36s cubic-bezier(.34,1.65,.64,1) both;animation-delay:calc(1.42s + var(--i)*52ms)}
 .play .domain .ch{animation:letter .32s cubic-bezier(.34,1.65,.64,1) both;animation-delay:calc(2.28s + var(--i)*40ms)}
 @keyframes letter{0%{opacity:0;transform:translateX(-.6em) translateY(.22em) scale(.35) rotate(-9deg)}65%{opacity:1;transform:translateX(.04em) translateY(-.05em) scale(1.12)}100%{opacity:1;transform:none}}
@@ -51,7 +51,7 @@ h1 .ch{background-image:linear-gradient(180deg,#fff 8%,#a9efff 42%,#00e5ff 68%,#
 
 /* Redes: solo logos originales, una en una */
 .socials{display:flex;align-items:center;gap:min(4vh,16px);margin-top:1.6vh}
-.soc{width:min(10vh,36px);height:min(10vh,36px);display:grid;place-items:center;opacity:0;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+.soc{width:min(10vh,36px);height:min(10vh,36px);display:grid;place-items:center;opacity:0;filter:drop-shadow(2px 0 0 rgba(0,0,0,.9)) drop-shadow(-2px 0 0 rgba(0,0,0,.9)) drop-shadow(0 2px 0 rgba(0,0,0,.9)) drop-shadow(0 -2px 0 rgba(0,0,0,.9)) drop-shadow(0 5px 4px rgba(0,0,0,.8))}
 .soc svg{width:100%;height:100%}
 .play .soc{animation:socPop .44s cubic-bezier(.34,1.85,.64,1) both,socFloat 1.05s ease-in-out infinite alternate;animation-delay:calc(3.25s + var(--i)*145ms),calc(3.95s + var(--i)*145ms)}
 @keyframes socPop{0%{opacity:0;transform:scale(.15) translateY(28px) rotate(-16deg)}70%{opacity:1;transform:scale(1.18) translateY(-4px) rotate(3deg)}100%{opacity:1;transform:scale(1)}}
