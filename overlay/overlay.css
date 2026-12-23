@@ -52,3 +52,23 @@ html,body{background:transparent !important}
 @keyframes pillPop2{0%,20%{opacity:0;transform:scale(.3) translateY(14px)}24%{opacity:1;transform:scale(1.18) translateY(0)}28%,86%{opacity:1;transform:scale(1)}87%,100%{opacity:0;transform:scale(.3)}}
 @keyframes pillPop3{0%,25%{opacity:0;transform:scale(.3) translateY(14px)}29%{opacity:1;transform:scale(1.18) translateY(0)}33%,86%{opacity:1;transform:scale(1)}87%,100%{opacity:0;transform:scale(.3)}}
 @keyframes pillPop4{0%,30%{opacity:0;transform:scale(.3) translateY(14px)}34%{opacity:1;transform:scale(1.18) translateY(0)}38%,86%{opacity:1;transform:scale(1)}87%,100%{opacity:0;transform:scale(.3)}}
+
+/* Mensaje Tienda + 6 redes sin montarse: compacto y con aire */
+.logo-wrap{width:min(13vw,220px)}
+.content{overflow:hidden}
+.slide h1{font-size:clamp(34px,4.1vw,78px)}
+.slide p{font-size:clamp(15px,1.55vw,29px)}
+.socials{gap:.5vw}
+.pill{padding:.38em .65em;border-width:2.5px;font-size:clamp(12px,1.02vw,19px)}
+.pill b{width:1.5em;height:1.5em;font-size:.82em}
+.violet{border-color:#9b6bff}.violet b{background:#9b6bff}
+.green{border-color:#39ff8c}.green b{background:#39ff8c}
+.pill:nth-child(5){animation:pillPop5 7.2s cubic-bezier(.34,1.56,.64,1) infinite}
+.pill:nth-child(6){animation:pillPop6 7.2s cubic-bezier(.34,1.56,.64,1) infinite}
+@keyframes pillPop5{0%,35%{opacity:0;transform:scale(.3) translateY(14px)}39%{opacity:1;transform:scale(1.18) translateY(0)}43%,86%{opacity:1;transform:scale(1)}87%,100%{opacity:0;transform:scale(.3)}}
+@keyframes pillPop6{0%,40%{opacity:0;transform:scale(.3) translateY(14px)}44%{opacity:1;transform:scale(1.18) translateY(0)}48%,86%{opacity:1;transform:scale(1)}87%,100%{opacity:0;transform:scale(.3)}}
+.cursor{left:auto;right:8.5vw;top:24%}
+.dots{display:none}
+@media(max-width:1400px){.pill .handle{display:none}.pill{font-size:15px}}
+@media(max-width:1250px){.cta{display:none}.cursor{right:5vw}}
+@media(max-width:1100px){.pill:nth-child(4){display:inline-flex}}
