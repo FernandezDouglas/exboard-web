@@ -166,3 +166,9 @@ html,body,.banner,.logo-wrap,.pill,.cta strong{background:transparent !important
 @keyframes pillPop6{0%,33%{opacity:0;transform:scale(.3) translateY(14px)}37%{opacity:1;transform:scale(1.18) translateY(-3px)}41%{opacity:1;transform:scale(1) translateY(0)}50%{opacity:1;transform:scale(1) translateY(-4px)}56%,60%{opacity:1;transform:scale(1) translateY(2px)}61%,100%{opacity:0;transform:scale(.3)}}
 @media(max-width:1250px){.cta{display:flex;flex-basis:230px}.cta strong{font-size:30px}.cta .cta-link{font-size:19px}}
 @media(max-width:1100px){.logo-wrap{width:118px}.pill{font-size:13px;padding:.25em .2em}.socials{gap:.35vw}.slide h1{font-size:42px}.slide p{font-size:16px}.top strong{font-size:30px}}
+
+/* Solo logos de redes, sin nombre ni @: iconos grandes, más aire, sin solapes */
+.socials{gap:1.1vw;align-items:center}
+.pill{padding:.2em}
+.pill .icon{width:clamp(34px,2.6vw,50px);height:clamp(34px,2.6vw,50px)}
+@media(max-width:1100px){.pill .icon{width:36px;height:36px}.socials{gap:14px}}
