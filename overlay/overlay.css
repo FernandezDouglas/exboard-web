@@ -37,3 +37,17 @@
   87%{transform:translateX(-112%);opacity:0}
   100%{transform:translateX(-112%);opacity:0}
 }
+
+/* Fondo de página totalmente transparente: solo banner flotante */
+html,body{background:transparent !important}
+.banner{width:calc(100vw - 56px);height:calc(100vh - 48px);margin:24px 28px;border-radius:52px}
+/* Redes una en una con pop/escala, sincronizadas con el ciclo de 7.2s */
+.pill{opacity:0;transform:scale(.3);transform-origin:center;will-change:transform,opacity}
+.pill:nth-child(1){animation:pillPop1 7.2s cubic-bezier(.34,1.56,.64,1) infinite}
+.pill:nth-child(2){animation:pillPop2 7.2s cubic-bezier(.34,1.56,.64,1) infinite}
+.pill:nth-child(3){animation:pillPop3 7.2s cubic-bezier(.34,1.56,.64,1) infinite}
+.pill:nth-child(4){animation:pillPop4 7.2s cubic-bezier(.34,1.56,.64,1) infinite}
+@keyframes pillPop1{0%,15%{opacity:0;transform:scale(.3) translateY(14px)}19%{opacity:1;transform:scale(1.18) translateY(0)}23%,86%{opacity:1;transform:scale(1)}87%,100%{opacity:0;transform:scale(.3)}}
+@keyframes pillPop2{0%,20%{opacity:0;transform:scale(.3) translateY(14px)}24%{opacity:1;transform:scale(1.18) translateY(0)}28%,86%{opacity:1;transform:scale(1)}87%,100%{opacity:0;transform:scale(.3)}}
+@keyframes pillPop3{0%,25%{opacity:0;transform:scale(.3) translateY(14px)}29%{opacity:1;transform:scale(1.18) translateY(0)}33%,86%{opacity:1;transform:scale(1)}87%,100%{opacity:0;transform:scale(.3)}}
+@keyframes pillPop4{0%,30%{opacity:0;transform:scale(.3) translateY(14px)}34%{opacity:1;transform:scale(1.18) translateY(0)}38%,86%{opacity:1;transform:scale(1)}87%,100%{opacity:0;transform:scale(.3)}}
