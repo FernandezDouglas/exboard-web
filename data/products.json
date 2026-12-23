@@ -48,6 +48,17 @@
       "confirm_title": "¿Comprar en Razer?"
     },
     {
+      "name": "Tipsy Audio IEM gaming",
+      "description": "IEM gaming de Tipsy Audio para escuchar pasos y dirección en Warzone. Modelos desde $109.99 USD; TG4 gaming $299.99 USD. Cupón exboard: 10% off. Probando pronto: todavía no es recomendación cerrada hasta probarlos en directo.",
+      "price": "Desde $109.99 USD",
+      "image": "/assets/products/tipsy-tg4.webp",
+      "order_url": "https://tipsyaudio.com/?ref=exboard",
+      "button_label": "Ver en Tipsy",
+      "badge": "Probando pronto",
+      "note": "Enlace de afiliado: si compras con el cupón exboard recibes 10% off y ExBoarD puede recibir una comisión sin costo extra para ti.",
+      "confirm_title": "¿Ver Tipsy Audio?"
+    },
+    {
       "name": "Configuración OBS + Multistream",
       "description": "Tu directo listo como el de ExBoarD: OBS configurado y optimizado para tu PC, multistream horizontal + vertical (TikTok + Twitch/Kick/YouTube), cámara, micrófono y audio ajustados, bitrate y encoder según tu PC e internet, alertas y canvas personalizados, y prueba de directo contigo. Pedido por Discord con ticket; se agenda y se hace contigo en llamada.",
       "price": "$45 USD",
