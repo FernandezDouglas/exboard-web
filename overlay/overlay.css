@@ -123,3 +123,46 @@ html,body,.banner,.logo-wrap,.pill,.cta strong{background:transparent !important
 @keyframes pillPop4{0%,25%{opacity:0;transform:scale(.3) translateY(14px)}29%{opacity:1;transform:scale(1.18)}33%,60%{opacity:1;transform:scale(1)}61%,100%{opacity:0;transform:scale(.3)}}
 @keyframes pillPop5{0%,29%{opacity:0;transform:scale(.3) translateY(14px)}33%{opacity:1;transform:scale(1.18)}37%,60%{opacity:1;transform:scale(1)}61%,100%{opacity:0;transform:scale(.3)}}
 @keyframes pillPop6{0%,33%{opacity:0;transform:scale(.3) translateY(14px)}37%{opacity:1;transform:scale(1.18)}41%,60%{opacity:1;transform:scale(1)}61%,100%{opacity:0;transform:scale(.3)}}
+
+
+/* Corrección: secuencia link -> cursor -> clic/onda -> ¡ENTRA AQUÍ! sin tapar redes.
+   Columna CTA reservada a la derecha; redes quedan solo dentro de .content. */
+.banner{gap:1.6vw}
+.content{flex:1 1 auto;min-width:0;overflow:visible}
+.socials{max-width:100%;flex-wrap:nowrap}
+.cta{flex:0 0 clamp(230px,19vw,350px);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:170px;overflow:visible}
+.cta strong{opacity:0;animation:entraCycle var(--overlay-ciclo) cubic-bezier(.34,1.56,.64,1) infinite}
+.cta .cta-link{margin:0;opacity:0;animation:linkCycle var(--overlay-ciclo) ease infinite}
+.cta .cursor{left:58%;right:auto;top:56%;width:48px;height:48px;opacity:0;animation:cursorCycle var(--overlay-ciclo) cubic-bezier(.45,.05,.25,1) infinite}
+.cta .cursor i{animation:none;opacity:0;animation:waveCycle var(--overlay-ciclo) ease-out infinite}
+@keyframes linkCycle{0%,14%{opacity:0;transform:translateY(16px) scale(.92)}19%,54%{opacity:1;transform:translateY(0) scale(1)}58%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes cursorCycle{
+ 0%,16%{opacity:0;transform:translate(-210px,-105px) rotate(-8deg)}
+ 20%{opacity:1}
+ 32%{opacity:1;transform:translate(0,0) rotate(0)}
+ 35%{opacity:1;transform:translate(0,3px) scale(.86)}
+ 38%,52%{opacity:1;transform:translate(6px,-4px) scale(1)}
+ 57%,100%{opacity:0;transform:translate(30px,-18px)}}
+@keyframes waveCycle{0%,34%{opacity:0;transform:scale(.35)}36%{opacity:1;transform:scale(.55)}44%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes entraCycle{
+ 0%,36%{opacity:0;transform:translateY(18px) scale(.55)}
+ 41%{opacity:1;transform:translateY(0) scale(1.12)}
+ 45%{opacity:1;transform:translateY(-3px) scale(1)}
+ 49%{opacity:1;transform:translateY(2px) scale(1.04)}
+ 54%{opacity:1;transform:translateY(0) scale(1)}
+ 58%,100%{opacity:0;transform:translateY(-12px) scale(.8)}}
+/* Nada fijo: movimiento suave en logo, letras, redes y pinceladas */
+.logo-wrap{animation:logoFloat 3.6s ease-in-out infinite alternate}
+.top{animation:lettersFloat 4.2s ease-in-out infinite alternate}
+.slide h1{animation:lettersFloat 3.8s ease-in-out infinite alternate}
+.slide p{animation:lettersFloat 4.6s ease-in-out .4s infinite alternate}
+@keyframes logoFloat{from{transform:translateY(-5px) rotate(-1.2deg)}to{transform:translateY(6px) rotate(1.2deg)}}
+@keyframes lettersFloat{from{transform:translateY(-2px)}to{transform:translateY(3px)}}
+@keyframes pillPop1{0%,13%{opacity:0;transform:scale(.3) translateY(14px)}17%{opacity:1;transform:scale(1.18) translateY(-3px)}21%{opacity:1;transform:scale(1) translateY(0)}30%{opacity:1;transform:scale(1) translateY(-4px)}40%{opacity:1;transform:scale(1) translateY(2px)}50%,60%{opacity:1;transform:scale(1) translateY(-2px)}61%,100%{opacity:0;transform:scale(.3)}}
+@keyframes pillPop2{0%,17%{opacity:0;transform:scale(.3) translateY(14px)}21%{opacity:1;transform:scale(1.18) translateY(-3px)}25%{opacity:1;transform:scale(1) translateY(0)}34%{opacity:1;transform:scale(1) translateY(-4px)}44%{opacity:1;transform:scale(1) translateY(2px)}54%,60%{opacity:1;transform:scale(1) translateY(-2px)}61%,100%{opacity:0;transform:scale(.3)}}
+@keyframes pillPop3{0%,21%{opacity:0;transform:scale(.3) translateY(14px)}25%{opacity:1;transform:scale(1.18) translateY(-3px)}29%{opacity:1;transform:scale(1) translateY(0)}38%{opacity:1;transform:scale(1) translateY(-4px)}48%{opacity:1;transform:scale(1) translateY(2px)}56%,60%{opacity:1;transform:scale(1) translateY(-2px)}61%,100%{opacity:0;transform:scale(.3)}}
+@keyframes pillPop4{0%,25%{opacity:0;transform:scale(.3) translateY(14px)}29%{opacity:1;transform:scale(1.18) translateY(-3px)}33%{opacity:1;transform:scale(1) translateY(0)}42%{opacity:1;transform:scale(1) translateY(-4px)}52%{opacity:1;transform:scale(1) translateY(2px)}58%,60%{opacity:1;transform:scale(1) translateY(-2px)}61%,100%{opacity:0;transform:scale(.3)}}
+@keyframes pillPop5{0%,29%{opacity:0;transform:scale(.3) translateY(14px)}33%{opacity:1;transform:scale(1.18) translateY(-3px)}37%{opacity:1;transform:scale(1) translateY(0)}46%{opacity:1;transform:scale(1) translateY(-4px)}54%,60%{opacity:1;transform:scale(1) translateY(2px)}61%,100%{opacity:0;transform:scale(.3)}}
+@keyframes pillPop6{0%,33%{opacity:0;transform:scale(.3) translateY(14px)}37%{opacity:1;transform:scale(1.18) translateY(-3px)}41%{opacity:1;transform:scale(1) translateY(0)}50%{opacity:1;transform:scale(1) translateY(-4px)}56%,60%{opacity:1;transform:scale(1) translateY(2px)}61%,100%{opacity:0;transform:scale(.3)}}
+@media(max-width:1250px){.cta{display:flex;flex-basis:230px}.cta strong{font-size:30px}.cta .cta-link{font-size:19px}}
+@media(max-width:1100px){.logo-wrap{width:118px}.pill{font-size:13px;padding:.25em .2em}.socials{gap:.35vw}.slide h1{font-size:42px}.slide p{font-size:16px}.top strong{font-size:30px}}
