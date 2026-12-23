@@ -1,7 +1,7 @@
 (() => {
   const sparks = document.querySelector('.sparks');
   // Rebotes del logo + clic: [tiempo, x vw, y %]
-  const bursts = [[.6,68,78],[1.08,47,24],[1.48,20,62],[5.3,49,60]];
+  const bursts = [[.6,45,88],[1.08,27,88],[1.48,14,88],[5.3,24,84]];
   bursts.forEach(([time,left,top]) => {
     for (let i=0;i<18;i++) {
       const s=document.createElement('i'); s.className='spark';
