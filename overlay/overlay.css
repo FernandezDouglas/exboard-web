@@ -72,3 +72,17 @@ html,body{background:transparent !important}
 @media(max-width:1400px){.pill .handle{display:none}.pill{font-size:15px}}
 @media(max-width:1250px){.cta{display:none}.cursor{right:5vw}}
 @media(max-width:1100px){.pill:nth-child(4){display:inline-flex}}
+
+/* Pinceladas neón cian-violeta en movimiento, detrás del contenido */
+.banner{overflow:hidden}
+.banner:after{content:"";position:absolute;inset:-12% -6%;z-index:0;pointer-events:none;opacity:.6;filter:blur(1px);
+background:
+ linear-gradient(100deg,transparent 0 18%,rgba(0,229,255,.55) 30%,transparent 46%) 0 12%/72% 15px no-repeat,
+ linear-gradient(100deg,transparent 0 24%,rgba(124,77,255,.6) 42%,transparent 62%) 100% 30%/78% 20px no-repeat,
+ linear-gradient(100deg,transparent 0 12%,rgba(0,229,255,.38) 28%,transparent 44%) 12% 78%/64% 12px no-repeat,
+ linear-gradient(100deg,transparent 0 30%,rgba(155,107,255,.45) 48%,transparent 66%) 88% 90%/70% 16px no-repeat,
+ radial-gradient(420px 120px at 18% 20%,rgba(0,229,255,.20),transparent 70%),
+ radial-gradient(520px 140px at 86% 84%,rgba(124,77,255,.24),transparent 70%);
+animation:brushMove 5.4s ease-in-out infinite alternate}
+.logo-wrap,.cta{position:relative;z-index:1}
+@keyframes brushMove{from{transform:translateX(-34px) skewX(-4deg)}to{transform:translateX(34px) skewX(-4deg)}}
