@@ -86,3 +86,7 @@ background:
 animation:brushMove 5.4s ease-in-out infinite alternate}
 .logo-wrap,.cta{position:relative;z-index:1}
 @keyframes brushMove{from{transform:translateX(-34px) skewX(-4deg)}to{transform:translateX(34px) skewX(-4deg)}}
+
+/* Iconos originales de cada red (glifos de marca) */
+.pill .icon{display:inline-grid;place-items:center;width:1.45em;height:1.45em;flex:0 0 auto}
+.pill .icon svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 5px rgba(255,255,255,.25))}
