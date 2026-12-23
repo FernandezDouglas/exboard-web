@@ -1,0 +1,21 @@
+# Configuracion del Worker de PRODUCCION (rama main).
+name = "exboard-web"
+main = "_worker.js"
+compatibility_date = "2026-12-08"
+keep_vars = true
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+GOOGLE_CLIENT_ID = "891716467454-o407hlede289nc257gk0h871du1i0e1g.apps.googleusercontent.com"
+
+[[kv_namespaces]]
+binding = "SOCIAL_KV"
+id = "096afe6c66984b75a8a40596958f98e8"
+
+[[kv_namespaces]]
+binding = "ANALYTICS_KV"
+id = "29ee80fbae6a4560861aaa6c612dba47"
