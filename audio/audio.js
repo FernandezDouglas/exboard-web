@@ -117,21 +117,27 @@ function padStatus(){
   let found=null;
   for(const p of pads){if(p&&p.connected){found=p;break;}}
   padIndex=found?found.index:null;
-  $('padHud').textContent=found?'🎮 Mando conectado':'🎮 Mando: sin conectar';
+  const name=found?String(found.id||'').replace(/\s*\(.*?$/,'').slice(0,42):'';
+  $('padHud').textContent=found?'🎮 Mando conectado: '+name:'🎮 Mando: sin conectar';
   $('padHud').classList.toggle('on',!!found);
+  if(!found)$('padTest').textContent='🎮 Mando: conéctalo y pulsa cualquier botón para que el navegador lo detecte.';
   return found;
 }
-addEventListener('gamepadconnected',()=>{padStatus();$('msg').textContent='🎮 Mando conectado. Mira con el stick derecho.';});
+addEventListener('gamepadconnected',e=>{padStatus();$('msg').textContent='🎮 Mando conectado: '+String(e.gamepad.id||'').slice(0,42)+'. Mueve el stick derecho y mira los ejes.';});
 addEventListener('gamepaddisconnected',padStatus);
-$('connectPad').onclick=()=>{audio();const p=padStatus();
-  $('msg').textContent=p?'🎮 Mando conectado. Mira con el stick derecho y confirma con R2 / RT.':'🎮 Conecta el mando y pulsa cualquier botón o mueve el stick derecho.';};
+$('connectPad').onclick=async()=>{await ensureAudio();markSoundOn();const p=padStatus();
+  $('msg').textContent=p?'🎮 Mando conectado. Mueve el stick derecho: los ejes deben cambiar en pantalla. Confirma con R2 / RT.':'🎮 Aún no lo veo: conecta el mando y pulsa cualquier botón del mando, luego toca Conectar mando otra vez.';};
 function pollPad(){
   const pads=navigator.getGamepads?navigator.getGamepads():[];
-  const p=padIndex!==null?pads[padIndex]:null;
+  let p=padIndex!==null?pads[padIndex]:null;
+  if(!p||!p.connected){const f=padStatus();p=f;}
   if(p&&p.connected){
     const dead=.16;let x=p.axes[2]||0,y=p.axes[3]||0;
     if(Math.abs(x)<dead)x=0;if(Math.abs(y)<dead)y=0;
     if(x||y)setAim(yaw+x*3.4,pitch-y*2.6);
+    const nowMs=performance.now();
+    if(nowMs-(pollPad.lastShow||0)>120){pollPad.lastShow=nowMs;
+      $('padTest').textContent='🎮 Stick derecho → X '+x.toFixed(2)+' · Y '+y.toFixed(2)+(x||y?' ✅ se mueve':' (muévelo para probar)');}
     const pressed=(p.buttons[7]&&p.buttons[7].pressed)||(p.buttons[0]&&p.buttons[0].pressed);
     const now=performance.now();
     if(pressed&&answer&&now-lastConfirm>700){lastConfirm=now;confirmAnswer();}
