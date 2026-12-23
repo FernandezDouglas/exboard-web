@@ -1,0 +1,27 @@
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.banner{position:relative;width:100vw;height:100vh;min-height:180px;display:flex;align-items:center;gap:2vw;padding:2.2vh 2.4vw;color:#fff;background:linear-gradient(100deg,rgba(5,8,28,.96),rgba(10,12,42,.94) 55%,rgba(24,10,54,.96));border:4px solid transparent;border-radius:48px;background-clip:padding-box;box-shadow:inset 0 0 0 3px rgba(0,229,255,.85),inset 0 0 42px rgba(124,77,255,.45),0 0 28px rgba(0,229,255,.35)}
+.banner:before{content:"";position:absolute;inset:0;border-radius:44px;background:repeating-linear-gradient(115deg,transparent 0 18px,rgba(0,229,255,.045) 18px 20px);pointer-events:none}
+.logo-wrap{flex:0 0 auto;width:min(15vw,240px);aspect-ratio:1;border:4px solid #00e5ff;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(0,229,255,.18),rgba(7,9,26,.9) 68%);box-shadow:0 0 26px rgba(0,229,255,.55)}
+.logo-wrap img{width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 0 12px rgba(124,77,255,.8))}
+.content{flex:1;min-width:0;position:relative;z-index:1}
+.top{display:flex;gap:1.4vw;align-items:baseline}.top strong{font-size:clamp(28px,3.2vw,58px);letter-spacing:.02em}.top span{color:#a9d7ff;font-weight:800;letter-spacing:.16em;font-size:clamp(13px,1.35vw,26px)}
+.slides{position:relative;height:clamp(92px,13vh,150px)}
+.slide{position:absolute;inset:0;opacity:0;transform:translateY(18px) scale(.985);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
+.slide.active{opacity:1;transform:none}
+.slide h1{margin:.08em 0 .05em;font-size:clamp(42px,5.2vw,96px);line-height:1.02;font-weight:900;white-space:nowrap;background:linear-gradient(90deg,#00e5ff,#4da3ff 48%,#9b6bff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.slide h1 em{font-style:normal;color:#39ff8c;-webkit-text-fill-color:#39ff8c}
+.slide p{margin:0;color:#d8ecff;font-size:clamp(17px,1.8vw,34px);font-weight:700;white-space:nowrap}
+.socials{display:flex;gap:.7vw;flex-wrap:nowrap;margin-top:1vh}
+.pill{display:inline-flex;align-items:center;gap:.45em;padding:.42em .8em;border:3px solid;border-radius:999px;background:rgba(13,16,40,.92);font-weight:800;font-size:clamp(13px,1.35vw,26px);white-space:nowrap}
+.pill b{display:grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;color:#07091a}
+.cyan{border-color:#00e5ff}.cyan b{background:#00e5ff}.red{border-color:#ff3c50}.red b{background:#ff3c50}.pink{border-color:#ff5ac8}.pink b{background:#ff5ac8}.blue{border-color:#508cff}.blue b{background:#508cff}
+.cta{flex:0 0 auto;text-align:center;z-index:1}.cta strong{display:block;padding:.55em .8em;border-radius:24px;background:linear-gradient(90deg,#00e5ff,#7c4dff);color:#050818;font-size:clamp(22px,2.3vw,44px);box-shadow:0 0 24px rgba(0,229,255,.45);animation:pulse 1.6s ease-in-out infinite}.cta span{display:block;margin-top:.55em;font-weight:900;color:#d8ecff;font-size:clamp(14px,1.35vw,26px)}
+.cursor{position:absolute;z-index:3;width:54px;height:54px;left:58%;top:48%;animation:clickMove 4s ease-in-out infinite;filter:drop-shadow(0 5px 5px rgba(0,0,0,.55))}
+.cursor:before{content:"";position:absolute;inset:0;background:#fff;clip-path:polygon(0 0,0 78%,24% 58%,42% 100%,58% 90%,42% 52%,78% 50%);border:2px solid #0a0a1e}
+.cursor i{position:absolute;left:-28px;top:-28px;width:58px;height:58px;border:4px solid rgba(0,229,255,.9);border-radius:50%;animation:ring 1.6s ease-out infinite}
+.dots{position:absolute;right:2.4vw;bottom:1.4vh;display:flex;gap:8px;z-index:2}.dots span{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.28)}.dots span.on{background:#39ff8c;box-shadow:0 0 12px #39ff8c}
+@keyframes pulse{50%{transform:scale(1.045)}}
+@keyframes ring{0%{transform:scale(.45);opacity:1}100%{transform:scale(1.35);opacity:0}}
+@keyframes clickMove{0%,100%{transform:translate(0,0)}45%{transform:translate(-34px,12px) scale(.94)}55%{transform:translate(-34px,12px) scale(1)}}
+@media(max-width:1100px){.cta{display:none}.top span{display:none}.pill:nth-child(4){display:none}.slide h1{font-size:clamp(36px,6vw,68px)}}
+@media(max-width:700px){.logo-wrap{width:24vw}.socials{display:none}.slide p{white-space:normal}.top strong{font-size:30px}}
