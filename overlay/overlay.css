@@ -105,9 +105,9 @@ body.msg-1.play .tipsy-img{animation:tipsyPop .55s cubic-bezier(.34,1.7,.64,1) 2
 @media(max-width:820px){.tipsy-img{left:calc(6vw + min(22vw,92px) + 218px);width:min(18vw,64px)}}
 
 /* Secuencia por paginas: 1 Tienda, 2 Tipsy, 3 Redes */
-body.msg-2 .socials{display:flex}
-body.msg-2 .domain{display:none}
-body.msg-2 .soc{width:min(13vh,46px);height:min(13vh,46px)}
+body.msg-3 .socials{display:flex}
+body.msg-3 .domain{display:none}
+body.msg-3 .soc{width:min(13vh,46px);height:min(13vh,46px)}
 body.blank .stage{opacity:0}
 .stage{transition:opacity .35s ease}
 /* Camara: overlay mas pequeno, letras grandes casi como el logo */
@@ -115,5 +115,8 @@ body.blank .stage{opacity:0}
 .camera-mode .copy{left:calc(5% + min(20vh,68px))}
 .camera-mode h1{font-size:min(12vh,40px)}
 .camera-mode .domain{font-size:min(9.5vh,31px)}
-.camera-mode.msg-2 .soc{width:min(11vh,40px);height:min(11vh,40px)}
+.camera-mode.msg-3 .soc{width:min(11vh,40px);height:min(11vh,40px)}
 .camera-mode .tipsy-img{left:calc(7% + min(20vh,68px) + 238px);width:min(20vh,72px)}
+
+/* Calibrador: titulo largo un poco menor en camara para no salirse */
+.camera-mode.msg-2 h1{font-size:min(10.5vh,35px)}
