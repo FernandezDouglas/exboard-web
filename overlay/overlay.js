@@ -13,18 +13,21 @@
     }
   });
   if(new URLSearchParams(location.search).has('camara'))document.body.classList.add('camera-mode');
-  // Secuencia paginas una por una: 1 Tienda, 2 Tipsy, 3 Redes.
-  // Cada pagina 7s visible + 4s pausa vacia para no saturar.
+  // Secuencia paginas una por una: 1 Tienda, 2 Tipsy, 3 Calibrador, 4 Redes.
+  // Cada pagina 7s visible + 45s pausa vacia para no saturar. Test rapido: ?rapido=1 (4s) o ?pausa=segundos.
   const pages=[
     ['Tienda ExBoarD','exboardgaming.com'],
     ['Tipsy Audio','cupón: exboard'],
+    ['Calibra tu mando GRATIS','exboardgaming.com'],
     ['Sígueme aquí','']
   ];
-  const PAGE_MS=7000, PAUSE_MS=4000;
+  const PAGE_MS=7000;
+  const _q=new URLSearchParams(location.search);
+  const PAUSE_MS=_q.has('rapido')?4000:(_q.has('pausa')?Math.max(0,parseFloat(_q.get('pausa'))*1000||45000):45000);
   let idx=0;
   const fill=(el,text,cls)=>{el.textContent='';[...text].forEach((c,i)=>{const s=document.createElement('span');s.className='ch '+cls;s.style.setProperty('--i',i);s.textContent=c===' '?'\u00a0':c;el.appendChild(s)})};
   const show=()=>{
-    document.body.classList.remove('msg-0','msg-1','msg-2','blank','play');
+    document.body.classList.remove('msg-0','msg-1','msg-2','msg-3','blank','play');
     document.body.classList.add('msg-'+idx);
     const [t,d]=pages[idx];
     fill(document.getElementById('title'),t,'t');
