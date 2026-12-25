@@ -75,7 +75,8 @@ async function loadDoc(env, slug){
   if(!doc.ratings.votes) doc.ratings.votes = {};
   return doc;
 }
-const saveDoc = (env, slug, doc) => env.SOCIAL_KV.put('social:post:'+slug, JSON.stringify(doc));
+const socialCache = new Map();
+const saveDoc = async (env, slug, doc) => { socialCache.delete(slug); return env.SOCIAL_KV.put('social:post:'+slug, JSON.stringify(doc)); };
 function publicComment(c){
   const reactions = {};
   for(const [k,v] of Object.entries(c.reactions||{})) reactions[k] = Array.isArray(v) ? v.length : 0;
@@ -105,17 +106,23 @@ export async function handleSocial(request, env){
     if(!slugOk(slug)) return json({error:'bad'}, 400);
     if(!kv) return json({configured:false, kvConfigured:false, oauthConfigured:oauth,
       rating:{average:0,count:0}, comments:[]});
+    const cached = socialCache.get(slug);
+    if (cached && Date.now()-cached.at<30000) return json(cached.payload);
     const doc = await loadDoc(env, slug);
     const comments = doc.comments.filter(c=>!c.hidden)
       .sort((a,b)=>a.at-b.at).slice(-200).map(publicComment);
-    return json({configured: oauth, kvConfigured:true, oauthConfigured:oauth,
-      rating: ratingOut(doc), comments});
+    const payload = {configured: oauth, kvConfigured:true, oauthConfigured:oauth,
+      rating: ratingOut(doc), comments};
+    if (socialCache.size>100) socialCache.clear();
+    socialCache.set(slug,{at:Date.now(),payload});
+    return json(payload);
   }
 
   if(request.method !== 'POST' && request.method !== 'DELETE')
     return json({error:'metodo'}, 405);
+  if (Number(request.headers.get('Content-Length')||0)>4096) return json({error:'grande'},413);
   let data = {};
-  try{ data = await request.json(); }catch(e){}
+  try{ const raw=await request.text(); if(raw.length>4096) return json({error:'grande'},413); data=JSON.parse(raw); }catch(e){}
   const slug = String(data.slug||'');
   if(!slugOk(slug)) return json({error:'bad'}, 400);
   if(!(await allowedSlugs(request, env)).has(slug)) return json({error:'noticia'}, 400);

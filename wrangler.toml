@@ -4,6 +4,9 @@ main = "_worker.js"
 compatibility_date = "2026-12-08"
 keep_vars = true
 
+[triggers]
+crons = ["0 */2 * * *"]
+
 [assets]
 directory = "."
 binding = "ASSETS"
