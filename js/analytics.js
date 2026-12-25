@@ -12,9 +12,11 @@
     s.setAttribute('data-cf-beacon', JSON.stringify({token:cfg.cloudflareToken}));
     document.head.appendChild(s);
   }
+  var sid='';
+  try{ sid=sessionStorage.getItem('exb-sid')||''; if(!sid){ sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2); sessionStorage.setItem('exb-sid',sid); } }catch(e){ sid=String(Date.now())+'-'+Math.random().toString(16).slice(2); }
   function send(type,label){
     try{
-      var body=JSON.stringify({type:type,label:label||'',path:location.pathname,ref:document.referrer?new URL(document.referrer).hostname:''});
+      var body=JSON.stringify({type:type,label:label||'',path:location.pathname,sid:sid,ref:document.referrer?new URL(document.referrer).hostname:''});
       if(navigator.sendBeacon){navigator.sendBeacon('/api/track',new Blob([body],{type:'application/json'}));}
       else{fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){});}
     }catch(e){}

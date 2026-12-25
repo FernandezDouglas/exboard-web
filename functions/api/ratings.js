@@ -21,15 +21,13 @@ async function allowedSlugs(request, env) {
   } catch(e) { return new Set(); }
 }
 
-async function rateLimited(env, ip) {
-  const key = 'attempts:' + await sha('exboard-rating-attempts:' + ip);
+const ratingHits = new Map(); const ratingsCache = new Map();
+function rateLimited(env, ip) {
   const now = Date.now();
-  let arr = [];
-  try { arr = JSON.parse(await env.ANALYTICS_KV.get(key) || '[]'); } catch(e) {}
-  arr = (Array.isArray(arr) ? arr : []).filter(t => now - t < 600000);
-  if (arr.length >= 5) return true;
-  arr.push(now);
-  await env.ANALYTICS_KV.put(key, JSON.stringify(arr), {expirationTtl:600});
+  const arr = (ratingHits.get(ip)||[]).filter(t => now-t < 600000);
+  if (arr.length >= 5) { ratingHits.set(ip,arr); return true; }
+  arr.push(now); ratingHits.set(ip,arr);
+  if (ratingHits.size>5000) ratingHits.clear();
   return false;
 }
 
@@ -51,22 +49,30 @@ export async function onRequestGet({request, env}) {
   if (!env.ANALYTICS_KV) return Response.json({configured:false, ratings:{}});
   const url = new URL(request.url);
   const slugs = (url.searchParams.get('slugs')||'').split(',').filter(slugOk).slice(0,20);
+  const cacheKey = slugs.join(',');
+  const cached = ratingsCache.get(cacheKey);
+  if (cached && Date.now()-cached.at<300000) return Response.json(cached.payload);
   const ratings = {};
   for (const slug of slugs) {
     let r = null;
     try { r = JSON.parse(await env.ANALYTICS_KV.get('ratings:'+slug) || 'null'); } catch(e){}
     ratings[slug] = r && r.count ? {average: Math.round(r.sum/r.count*10)/10, count: r.count, dist: r.dist||[0,0,0,0,0]} : {average:0, count:0, dist:[0,0,0,0,0]};
   }
-  return Response.json({configured:true, ratings, turnstileSiteKey: env.TURNSTILE_SITE_KEY || ''});
+  const payload={configured:true, ratings, turnstileSiteKey: env.TURNSTILE_SITE_KEY || ''};
+  if (ratingsCache.size>100) ratingsCache.clear();
+  ratingsCache.set(cacheKey,{at:Date.now(),payload});
+  return Response.json(payload);
 }
 
 export async function onRequestPost({request, env}) {
   if (!env.ANALYTICS_KV) return Response.json({configured:false}, {status:503});
   const origin = request.headers.get('Origin') || '';
-  if (origin && new URL(origin).hostname !== new URL(request.url).hostname)
-    return Response.json({error:'origen'}, {status:403});
+  let sameOrigin = request.headers.get('Sec-Fetch-Site')==='same-origin';
+  if (origin) { try{ sameOrigin = new URL(origin).hostname === new URL(request.url).hostname; }catch(e){ sameOrigin=false; } }
+  if (!sameOrigin) return Response.json({error:'origen'}, {status:403});
+  if (Number(request.headers.get('Content-Length')||0)>2048) return Response.json({error:'grande'},{status:413});
   let data = {};
-  try { data = await request.json(); } catch(e) { return Response.json({error:'bad'}, {status:400}); }
+  try { const raw=await request.text(); if(raw.length>2048) return Response.json({error:'grande'},{status:413}); data=JSON.parse(raw); } catch(e) { return Response.json({error:'bad'}, {status:400}); }
   const slug = String(data.slug||'');
   const stars = Number(data.stars);
   if (!slugOk(slug) || !Number.isInteger(stars) || stars < 1 || stars > 5)
@@ -74,7 +80,7 @@ export async function onRequestPost({request, env}) {
   if (!(await allowedSlugs(request, env)).has(slug))
     return Response.json({error:'programa'}, {status:400});
   const ip = request.headers.get('CF-Connecting-IP') || 'sin-ip';
-  if (await rateLimited(env, ip))
+  if (rateLimited(env, ip))
     return Response.json({error:'espera'}, {status:429});
   if (!(await turnstileOk(env, data.turnstileToken, ip)))
     return Response.json({error:'verificacion'}, {status:403});
@@ -85,6 +91,6 @@ export async function onRequestPost({request, env}) {
   try { r = JSON.parse(await env.ANALYTICS_KV.get('ratings:'+slug) || '{"sum":0,"count":0}'); } catch(e){}
   r.sum += stars; r.count += 1; r.dist = r.dist || [0,0,0,0,0]; r.dist[stars-1] = (r.dist[stars-1]||0) + 1;
   await env.ANALYTICS_KV.put('ratings:'+slug, JSON.stringify(r));
-  await env.ANALYTICS_KV.put(voteKey, String(stars), {expirationTtl: 60*60*24*365});
+  await env.ANALYTICS_KV.put(voteKey, String(stars), {expirationTtl: 60*60*24*365}); ratingsCache.clear();
   return Response.json({configured:true, average: Math.round(r.sum/r.count*10)/10, count: r.count});
 }
