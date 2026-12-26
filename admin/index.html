@@ -46,7 +46,7 @@
    <button class="big" data-go="noticias" data-search="noticias ultimos videos tarjetas enlaces miniaturas"><div class="ico">📰</div><b>Noticias</b><span>Últimos videos y tarjetas</span></button>
    <button class="big" data-go="descargas" data-search="descargas programas app opti pollrate exe"><div class="ico">⬇️</div><b>Descargas</b><span>Tus programas gratis</span></button>
    <button class="big" data-go="tienda" data-search="tienda productos precio optimizacion vender whatsapp"><div class="ico">🛒</div><b>Tienda</b><span>Productos y precios</span></button>
-   <button class="big" data-go="stats" data-search="estadisticas visitas clics paises calificaciones"><div class="ico">📊</div><b>Estadísticas</b><span>Visitas, clics y calificaciones</span></button>
+   <button class="big" data-go="stats" data-search="estadisticas visitas clics tienda redes descargas"><div class="ico">📊</div><b>Estadísticas</b><span>Visitas y clics útiles</span></button>
    <button class="big" data-go="orders" data-search="pedidos recibos clientes optimizacion overclock discord verificar codigo"><div class="ico">🧾</div><b>Pedidos</b><span>Recibos manuales y verificación</span></button>
    <button class="big" data-go="bot" data-search="bot ex aprendizaje preguntas respuestas chat asistente"><div class="ico">🤖</div><b>Bot EX</b><span>Preguntas en revisión y respuestas aprendidas</span></button>
    <a class="big" href="/" target="_blank" rel="noopener" style="text-decoration:none" data-search="ver mi web pagina sitio exboardgaming"><div class="ico">🌐</div><b>Ver mi web</b><span>exboardgaming.com en otra pestaña</span></a>
@@ -73,7 +73,7 @@
 <section id="exb-stats" hidden>
   <div class="wrap">
     <h1>📊 Estadísticas <span>ExBoarD</span></h1>
-    <p class="sub">Visitas únicas por sesión y página: recargar no infla y este navegador admin no se cuenta (conteo nuevo desde hoy; días anteriores contaban recargas). Sin cookies ni datos personales.</p>
+    <p class="sub">Visitas por sesión y clics útiles. Recargar no infla. Sin datos personales.</p>
     <div class="card" id="exb-login" hidden><p>Inicia sesión con tu GitHub para ver las estadísticas.</p></div>
     <p class="mut" id="exb-msg"></p>
     <div id="exb-panel" hidden>
@@ -89,14 +89,9 @@
       <div class="cols">
         <div class="card"><h2>📄 Páginas más vistas</h2><div id="exb-pages"></div></div>
         <div class="card"><h2>🔗 Clics por red</h2><div id="exb-networks"></div></div>
-        <div class="card"><h2>🌎 Países</h2><div id="exb-countries"></div></div>
-        <div class="card"><h2>🧭 De dónde llegan</h2><div id="exb-refs"></div></div>
-        <div class="card"><h2>🕐 Horas pico</h2><div id="exb-hours"></div></div>
-        <div class="card"><h2>⭐ Calificaciones de apps</h2><div id="exb-ratings"></div></div>
-        <div class="card"><h2>🎮 Herramientas</h2><div id="exb-tools-kpis"></div><div id="exb-tools"></div><p class="mut">Usos anónimos, sin datos del mando ni de la persona. Calibración completada = guardada permanente.</p></div>
+        <div class="card"><h2>🛒 Tienda / Discord</h2><div id="exb-store"></div></div>
+        <div class="card"><h2>⬇️ Descargas</h2><div id="exb-downloads"></div></div>
       </div>
-      <div class="card"><h2>🔎 Google Search Console <span class="mut">(gratis)</span></h2><div id="exb-gsc"></div></div>
-      <div class="card"><h2>🖱️ Todos los clics</h2><div id="exb-clicks"></div></div>
     </div>
   </div>
 </section>
@@ -174,7 +169,7 @@
 <section id="exb-editor" hidden><div class="wrap"><h1 id="exb-editor-title"></h1><p class="sub" id="exb-editor-sub"></p><p class="mut" id="exb-editor-msg"></p><div id="exb-editor-body"></div><div class="toolbar editor-actions"><button class="btn" id="exb-editor-save" type="button">💾 Guardar / Publicar</button><button class="btn ghost" id="exb-editor-reload" type="button">↻ Recargar datos</button></div></div></section>
 <script src="/admin/admin.js?v=20261215-loginfix1"></script>
 <script src="/admin/editors.js?v=20261215-loginfix1"></script>
-<script src="/admin/stats.js?v=20261215-loginfix1"></script>
+<script src="/admin/stats.js?v=20261225-stats-min"></script>
 <script src="/admin/orders.js?v=20261215-loginfix1"></script>
 <script src="/admin/bot.js?v=20261215-loginfix1"></script>
 </body>

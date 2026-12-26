@@ -5,7 +5,6 @@
   function sumDays(days,fn){return days.reduce((a,d)=>a+((d.stats&&fn(d.stats))||0),0);}
   function merge(days,key){const o={};days.forEach(d=>{if(!d.stats)return;
     Object.entries(d.stats[key]||{}).forEach(([k,v])=>o[k]=(o[k]||0)+v);});return o;}
-  const countryName=c=>{try{return new Intl.DisplayNames(['es'],{type:'region'}).of(c)||c;}catch(e){return c==='??'?'Desconocido':c;}};
   const netName=h=>({'tiktok.com':'TikTok','www.tiktok.com':'TikTok','instagram.com':'Instagram','www.instagram.com':'Instagram','facebook.com':'Facebook','www.facebook.com':'Facebook','youtube.com':'YouTube','www.youtube.com':'YouTube','twitch.tv':'Twitch','kick.com':'Kick','discord.gg':'Discord'}[h]||h);
   function bars(el,obj,mapFn,gold){
     const rows=Object.entries(obj||{}).sort((a,b)=>b[1]-a[1]).slice(0,12);
@@ -33,23 +32,6 @@
     const p=Math.round((cur-prev)/prev*100);
     return '<div class="delta '+(p>0?'up':p<0?'down':'flat')+'">'+(p>0?'▲ +':p<0?'▼ ':'')+p+'% vs periodo anterior</div>';
   }
-  async function renderRatings(){
-    const el=$('exb-ratings');
-    try{
-      const dl=await (await fetch('/data/downloads.json')).json();
-      const items=dl.items||[];
-      const slug=n=>String(n||'programa').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'programa';
-      const slugs=items.map(i=>slug(i.name));
-      const r=await (await fetch('/api/ratings?slugs='+encodeURIComponent(slugs.join(',')))).json();
-      if(!items.length){el.innerHTML='<p class="empty">Sin programas en Descargas todavía.</p>';return;}
-      el.innerHTML=items.map((i,idx)=>{const v=(r.ratings||{})[slugs[idx]]||{average:0,count:0};
-        const full=Math.round(v.average);
-        return '<div class="app"><div><b>'+esc(i.icon||'🎮')+' '+esc(i.name)+'</b><div class="mut">'+esc(i.version||'')+'</div></div>'+
-        '<div style="text-align:right"><span class="stars">'+'★'.repeat(full)+'☆'.repeat(5-full)+'</span>'+
-        '<div class="mut">'+(v.count?('<b style="color:var(--txt)">'+v.average.toFixed(1)+'</b> · '+fmt(v.count)+' voto'+(v.count===1?'':'s')):'Sin votos aún — sé el primero')+'</div></div></div>';}).join('');
-      return items.map((i,idx)=>(r.ratings||{})[slugs[idx]]||{average:0,count:0});
-    }catch(e){el.innerHTML='<p class="empty">No se pudieron cargar las calificaciones.</p>';return [];}
-  }
   async function render(){
     if(!data)return;
     const all=data.days, days=all.slice(-range), prev=all.slice(-range*2,-range);
@@ -59,17 +41,13 @@
     const downloads=sumDays(days,s=>(s.total||{}).click_descarga||0);
     const store=sumDays(days,s=>(s.total||{}).click_tienda||0);
     const conv=pv(days)?(downloads/pv(days)*100):0;
-    const ratings=await renderRatings();
-    const votes=ratings.reduce((a,r)=>a+r.count,0);
-    const avg=votes?ratings.reduce((a,r)=>a+r.average*r.count,0)/votes:0;
     const kpis=[
       ['👀 Visitas únicas hoy',fmt(today),delta(today,pv(all.slice(-2,-1)))],
       ['📅 Visitas únicas 7 días',fmt(d7),delta(d7,pv(all.slice(-14,-7)))],
       ['🗓️ Visitas únicas 30 días',fmt(d30),''],
       ['🔗 Clics en redes',fmt(clicks),'<div class="delta flat">últimos '+range+' días</div>'],
       ['⬇️ Descargas',fmt(downloads),'<div class="delta flat">'+conv.toFixed(1)+'% de las visitas</div>'],
-      ['🛒 Tienda / WhatsApp',fmt(store),'<div class="delta flat">últimos '+range+' días</div>'],
-      ['⭐ Calificación apps',votes?avg.toFixed(1)+' ★':'—','<div class="delta flat">'+fmt(votes)+' votos en total</div>']
+      ['🛒 Tienda / Discord',fmt(store),'<div class="delta flat">últimos '+range+' días</div>']
     ];
     $('exb-kpis').innerHTML=kpis.map(([l,v,d])=>'<div class="kpi"><div class="num">'+v+'</div><div class="lbl">'+l+'</div>'+d+'</div>').join('');
     $('exb-chart-title').textContent='Visitas únicas por día ('+range+' días)';
@@ -78,31 +56,10 @@
     const labels=merge(days,'labels'), nets={};
     Object.entries(labels).forEach(([k,v])=>{if(k.startsWith('click_red:')){const n=netName(k.slice(10));nets[n]=(nets[n]||0)+v;}});
     bars($('exb-networks'),nets);
-    bars($('exb-countries'),merge(days,'countries'),countryName);
-    bars($('exb-refs'),merge(days,'referrers'),k=>k==='directo'||!k?'Directo':k);
-    const hours=merge(days,'hours'), hourObj={};
-    Object.entries(hours).sort().forEach(([h,v])=>hourObj[h+':00']=v);
-    bars($('exb-hours'),hourObj,null,true);
-    if(!Object.keys(hours).length)$('exb-hours').innerHTML='<p class="empty">Las horas pico se empiezan a medir desde hoy. Vuelve mañana.</p>';
-    const toolNames={abrir:'🚪 Abrir Herramientas',mando:'🎮 Prueba de mando',polling:'⚡ Polling rate',drift:'🕹️ Drift',circularidad:'⭕ Circularidad',calibracion_inicio:'🛠️ Calibraciones iniciadas',calibracion_completada:'✅ Calibraciones completadas'};
-    const toolsRange=merge(days,'tools'), toolsObj={};
-    Object.keys(toolNames).forEach(k=>{if(toolsRange[k])toolsObj[toolNames[k]]=toolsRange[k];});
-    bars($('exb-tools'),toolsObj);
-    if(!Object.keys(toolsObj).length)$('exb-tools').innerHTML='<p class="empty">Sin usos registrados todavía. Se empieza a medir desde hoy.</p>';
-    const toolSum=(arr,k)=>sumDays(arr,s=>(s.tools||{})[k]||0);
-    $('exb-tools-kpis').innerHTML='<div class="kpis" style="margin-bottom:12px">'+
-      [['Hoy','abrir',all.slice(-1)],['7 días','abrir',all.slice(-7)],['30 días','abrir',all],
-       ['Calibraciones hoy','calibracion_inicio',all.slice(-1)],['Completadas 30 días','calibracion_completada',all]]
-      .map(([l,k,arr])=>'<div class="kpi"><div class="num">'+fmt(toolSum(arr,k))+'</div><div class="lbl">'+l+(k==='abrir'?' · aperturas':'')+'</div></div>').join('')+'</div>';
-    bars($('exb-clicks'),labels,k=>k.replace('click_red:','Red · ').replace('click_descarga:','Descarga · ').replace('click_tienda:','Tienda · ').replace('click_externo:','Externo · '));
-    $('exb-empty').textContent=!data.configured?'⚠️ Almacenamiento aún no conectado.':(!d30?'Sin visitas registradas todavía. Midiendo desde hoy; vuelve mañana.':'');
-    $('exb-gsc').innerHTML='<div class="kpis" style="margin-bottom:12px">'+
-      [['2','Clics Google'],['12','Impresiones'],['16.7%','CTR'],['1.7','Posición media']]
-      .map(([v,l])=>'<div class="kpi"><div class="num">'+v+'</div><div class="lbl">'+l+'</div></div>').join('')+'</div>'+
-      '<p class="mut">Última revisión manual: 15 dic 2026 · consulta principal «exboard» · Herramientas ya aparece en Google. '+
-      'No es en vivo: conectar la API gratis de Search Console requiere tu autorización Google de solo lectura una sola vez; '+
-      'la credencial quedaría en el servidor (Cloudflare), nunca en el navegador ni en GitHub.</p>'+
-      '<p><a class="btn ghost" href="https://search.google.com/search-console" target="_blank" rel="noopener">Abrir Search Console</a></p>';
+    const byPrefix=prefix=>{const o={};Object.entries(labels).forEach(([k,v])=>{if(k.startsWith(prefix))o[k.slice(prefix.length)]=(o[k.slice(prefix.length)]||0)+v;});return o;};
+    bars($('exb-store'),byPrefix('click_tienda:'));
+    bars($('exb-downloads'),byPrefix('click_descarga:'));
+    $('exb-empty').textContent=!data.configured?'⚠️ Almacenamiento aún no conectado.':(!d30?'Sin visitas registradas todavía.':'');
     $('range-7').className='btn'+(range===7?'':' ghost');
     $('range-30').className='btn'+(range===30?'':' ghost');
   }
