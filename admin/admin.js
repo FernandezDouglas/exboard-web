@@ -273,13 +273,15 @@
       resetLoginBtn('No se pudo iniciar sesión con GitHub. Inténtalo de nuevo.');
     }
   });
+  const altLogin=$('exb-gate-login-alt');
+  if(altLogin&&altLogin.setAttribute)altLogin.setAttribute('href',AUTH_ORIGIN+'/auth?provider=github&site_id='+encodeURIComponent(location.hostname));
   $('exb-gate-login').onclick=()=>{
     const btn=$('exb-gate-login');
     // window.open debe ir directo en el clic para que el navegador no lo bloquee.
     const url=AUTH_ORIGIN+'/auth?provider=github&site_id='+encodeURIComponent(location.hostname);
     loginPopup=window.open(url,'exboard-github-login','popup=yes,width=620,height=720,menubar=no,toolbar=no');
     if(!loginPopup){
-      resetLoginBtn('Tu navegador bloqueó la ventana de GitHub. Permite ventanas emergentes para exboardgaming.com y pulsa de nuevo.');
+      resetLoginBtn('Tu navegador bloqueó la ventana de GitHub. Permite ventanas emergentes para este sitio y pulsa de nuevo.');
       return;
     }
     loginPopup.focus();
