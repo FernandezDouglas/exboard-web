@@ -8,8 +8,8 @@
     {
       "name": "ExBoarD-PollirateControl",
       "description": "¿Sabes a cuántos Hz responde realmente tu control? 🎮 Opti PollRate mide polling rate y datos nuevos en tiempo real, con semáforo de estabilidad, iconos ? que explican intervalo, jitter y ráfagas, historial, comparación antes/después, overlay y actualizaciones verificadas. Ideal para comprobar tu configuración antes de jugar competitivo. Herramienta gratuita creada por ExBoarD para la comunidad 🔥",
-      "version": "v3.2.2",
-      "size": "20.5 MB",
+      "version": "v3.2.3",
+      "size": "21.5 MB",
       "file": "/downloads/ExBoarD-PolliRate-Mandos.exe",
       "icon": "🎮"
     }
