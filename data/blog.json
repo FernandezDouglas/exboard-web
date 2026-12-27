@@ -3,6 +3,24 @@
   "subtitle": "Noticias importantes de Warzone, PC y tecnología gamer, con debate de la comunidad.",
   "posts": [
     {
+      "slug": "el-silbon-leyenda-llanera-viral-tiktok",
+      "date": "2026-12-27",
+      "date_label": "27 de diciembre de 2026",
+      "category": "Tendencia",
+      "title": "El Silbón se volvió viral en TikTok: si suena lejos, está cerca",
+      "summary": "La leyenda llanera de Venezuela y Colombia está por todo TikTok: audios del silbido, narradores por capítulos y videos con IA tipo cámara de seguridad. Y su regla es audio espacial… pero al revés.",
+      "image": "/assets/blog/el-silbon.jpg",
+      "alt": "Ilustración de El Silbón en la sabana llanera de noche, con su silbido en ondas de luz neón cian y violeta",
+      "question": "Si escuchas ese silbido en plena partida, ¿te quedas a buscarlo o sales corriendo?",
+      "body": [
+        "El Silbón está por todo TikTok. Audios del silbido listos para asustar a alguien a oscuras, narradores que cuentan la leyenda por capítulos y videos hechos con inteligencia artificial que imitan cámaras de seguridad, con una figura gigante caminando entre los árboles. La leyenda llanera se volvió tendencia, y tiene todo para funcionar en video corto: un sonido inolvidable, una regla fácil de repetir y una imagen que da miedo.",
+        "Es una de las leyendas más conocidas de los llanos de Venezuela y Colombia. La versión más contada ubica su origen en Guanarito, estado Portuguesa: un joven malcriado mató a su padre y fue maldecido a vagar para siempre cargando un saco con sus huesos. Lo describen altísimo y muy flaco, con sombrero de ala ancha y el saco al hombro, caminando la sabana de noche.",
+        "Pero lo que lo hace único es el silbido. Recorre las notas do, re, mi, fa, sol, la, si, y engaña con la distancia: si suena cerca, El Silbón está lejos; si suena lejos, está cerca. Muy cerca. En el llano, un silbido suave y lejano en la madrugada no tranquiliza a nadie: significa que ya lo tienes encima.",
+        "Y aquí es donde cualquier gamer entiende el terror. En Warzone vivimos del audio: pasos, disparos, puertas, el enemigo que se acerca por la espalda. Con un buen headset y el audio espacial bien configurado aprendes a ubicar quién está cerca, quién está lejos y de qué lado viene. El Silbón sería el rival imposible: el que rompe tu oído entrenado, porque lo escuchas lejos cuando ya está a tu lado. Como el campero perfecto… pero con saco de huesos.",
+        "Por eso la tendencia pega tanto entre gamers y streamers: es la leyenda del audio engañoso. Nosotros pasamos horas ajustando ecualización y volumen para no perder ni un paso, y este espanto lleva generaciones ganando partidas solo con un silbido."
+      ]
+    },
+    {
       "slug": "gpu-china-moore-threads-lushan-vs-nvidia",
       "date": "2026-12-22",
       "date_label": "22 de diciembre de 2026",
