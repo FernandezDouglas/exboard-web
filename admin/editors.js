@@ -1,45 +1,9 @@
-// Editores propios Marca/Textos/Descargas/Tienda: mismo sistema visual que Pedidos.
+// Editores propios Noticias/Descargas/Tienda: mismo sistema visual que Pedidos.
 // Guardan los JSON reales del repo con la sesión OAuth de GitHub ya validada.
 (function(){
   const {$,esc,findToken}=window.ExbAdmin;
   const REPO='FernandezDouglas/exboard-web';
   const SCHEMAS={
-    marca:{title:'🎨 Marca',sub:'Nombre del gamer, título, logo, colores y redes. Cambia, guarda y en 1–2 minutos se ve en tu web.',path:'data/brand.json',kind:'object',fields:[
-      ['name','1️⃣ Nombre del gamer','text','Ejemplo: ExBoarD. Se cambia en menú, portada, Bio, Tienda y pie.'],
-      ['title','2️⃣ Título de la pestaña','text','El título que se ve en la pestaña del navegador.'],
-      ['logo','3️⃣ Logo','upload','Sube PNG/JPG/WebP (máx. 25 MB) o pega una ruta/enlace https.','assets'],
-      ['theme','4️⃣ Plantilla de colores','select','Elige una plantilla; abajo puedes ajustar los dos colores.','',[
-        ['neon','Neón eléctrico (actual)'],['rojo','Rojo guerra'],['verde','Verde tóxico'],
-        ['dorado','Dorado pro'],['rosa','Rosa neón'],['hielo','Azul hielo'],['personalizado','Personalizado']]],
-      ['primary','5️⃣ Color principal','color','Botones, bordes y brillos.'],
-      ['secondary','6️⃣ Color secundario','color','Segundo color del degradado.'],
-      ['socials.facebook','Facebook','text','Enlace https completo.'],
-      ['socials.instagram','Instagram','text','Enlace https completo.'],
-      ['socials.tiktok','TikTok','text','Enlace https completo.'],
-      ['socials.youtube','YouTube','text','Enlace https completo.'],
-      ['socials.twitch','Twitch','text','Enlace https completo.'],
-      ['socials.kick','Kick','text','Enlace https completo.'],
-      ['socials.discord','Discord','text','Invitación https completa.']]},
-    textos:{title:'📝 Textos de la página',sub:'Organizado por secciones: Portada, Etiquetas, Sobre y Redes. Cambia, guarda y en 1–2 minutos se ve en tu web.',path:'data/content.json',kind:'object',sections:[['🏠 Portada',['hero_tagline']],['🏷️ Etiquetas',['hero_tags']],['👤 Sobre',['bio_title_prefix','bio_sub','bio_long','bio_phrase','bio_card1_kicker','bio_card1_title','bio_card1_text','bio_card2_kicker','bio_card2_title','bio_card2_text','bio_card3_kicker','bio_card3_title','bio_card3_text','bio_card4_kicker','bio_card4_title','bio_card4_text']],['🔗 Redes',['redes_sub']]],fields:[
-      ['hero_tagline','Frase de la portada','textarea','La frase grande bajo tu nombre al entrar a la web.'],
-      ['hero_tags','Etiquetas bajo el título','taglist','Streamer, Gamer, Warzone Pro-Player… Agrega, elimina o reordena con ↑ ↓. Máximo 8.'],
-      ['bio_title_prefix','Título de Sobre (antes del nombre)','text','Ejemplo: Sobre. El nombre del gamer se cambia en Marca.'],
-      ['bio_sub','Texto corto de Bio','text','La línea pequeña bajo el título «Sobre».'],
-      ['bio_long','Bio larga completa','textarea','El párrafo principal de Sobre. No pongas datos personales.'],
-      ['bio_phrase','Frase / sello de la Bio','textarea','La frase final del párrafo principal.'],
-      ['bio_card1_kicker','Tarjeta 1 de Bio · etiqueta','text','La palabra pequeña arriba de la tarjeta.'],
-      ['bio_card1_title','Tarjeta 1 de Bio · título','text','Título visible de la tarjeta.'],
-      ['bio_card1_text','Tarjeta 1 de Bio · texto','textarea','Texto visible de la tarjeta.'],
-      ['bio_card2_kicker','Tarjeta 2 de Bio · etiqueta','text','La palabra pequeña arriba de la tarjeta.'],
-      ['bio_card2_title','Tarjeta 2 de Bio · título','text','Título visible de la tarjeta.'],
-      ['bio_card2_text','Tarjeta 2 de Bio · texto','textarea','Texto visible de la tarjeta.'],
-      ['bio_card3_kicker','Tarjeta 3 de Bio · etiqueta','text','La palabra pequeña arriba de la tarjeta.'],
-      ['bio_card3_title','Tarjeta 3 de Bio · título','text','Título visible de la tarjeta.'],
-      ['bio_card3_text','Tarjeta 3 de Bio · texto','textarea','Texto visible de la tarjeta.'],
-      ['bio_card4_kicker','Tarjeta 4 de Bio · etiqueta','text','La palabra pequeña arriba de la tarjeta.'],
-      ['bio_card4_title','Tarjeta 4 de Bio · título','text','Título visible de la tarjeta.'],
-      ['bio_card4_text','Tarjeta 4 de Bio · texto','textarea','Texto visible de la tarjeta.'],
-      ['redes_sub','Texto corto de Redes','textarea','La línea bajo «Mis redes».']]},
     noticias:{title:'📰 Noticias y últimos videos',sub:'Título de la sección y tarjetas de video. Agrega, elimina o reordena con ↑ ↓; guarda y en 1–2 minutos se ve en tu web.',path:'data/news.json',kind:'news',singular:'Video',headerFields:[
       ['title','Título de la sección','text','Ejemplo: Noticias y últimos videos'],
       ['updated','Texto de actualización','text','Ejemplo: Actualizado el 15 de diciembre de 2026'],
@@ -78,7 +42,6 @@
   const headers=()=>({Authorization:'Bearer '+findToken(),Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'});
   const b64utf8=s=>{const b=new TextEncoder().encode(s);let bin='';b.forEach(c=>bin+=String.fromCharCode(c));return btoa(bin);};
   const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
-  const THEMES={neon:['#00e5ff','#7c4dff'],rojo:['#ff2a3c','#ff7a18'],verde:['#39ff6a','#00c2a8'],dorado:['#ffd23f','#ff8a00'],rosa:['#ff4fd8','#7c4dff'],hielo:['#7dd7ff','#2f6bff']};
   const getVal=(obj,path)=>path.split('.').reduce((o,k)=>o&&typeof o==='object'?o[k]:undefined,obj);
   function setVal(obj,path,val){const ks=path.split('.');let o=obj;ks.slice(0,-1).forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={};o=o[k];});if(val)o[ks[ks.length-1]]=val;else delete o[ks[ks.length-1]];}
   let toastTimer=null;
@@ -105,22 +68,8 @@
     const upload=type==='upload' ? '<input type="file" data-upload="'+name+'" data-folder="'+f[4]+'">' : '';
     return '<label>'+esc(label)+input+upload+(hint?'<small>'+esc(hint)+'</small>':'')+'</label>';
   }
-  function brandPreviewHtml(){
-    if(current!=='marca')return '';
-    return '<div class="card brand-preview"><img id="brand-preview-logo" alt="Logo"><div><b id="brand-preview-name"></b><span id="brand-preview-title"></span></div><button class="btn" type="button">Botón de ejemplo</button></div>';
-  }
-  function updateBrandPreview(){
-    if(current!=='marca')return;
-    const val=n=>{const el=document.querySelector('[data-field="'+n+'"]');return el?el.value.trim():'';};
-    const primary=val('primary')||'#00e5ff',secondary=val('secondary')||'#7c4dff';
-    const box=document.querySelector('.brand-preview');if(!box)return;
-    box.style.setProperty('--cyan',primary);box.style.setProperty('--violet',secondary);
-    $('brand-preview-name').textContent=val('name')||'Nombre del gamer';
-    $('brand-preview-title').textContent=val('title')||'Título de la pestaña';
-    const logo=val('logo');const img=$('brand-preview-logo');
-    if(logo&&(logo.startsWith('/')||/^https:\/\//i.test(logo))){img.src=logo;img.hidden=false;}else img.hidden=true;
-    document.querySelectorAll('[data-color-code]').forEach(el=>{el.textContent=val(el.dataset.colorCode);});
-  }
+  function brandPreviewHtml(){return '';}
+  function updateBrandPreview(){}
   function tagListHtml(f,bare){
     const [name,label,,hint]=f;
     const tags=Array.isArray(data[name])?data[name]:[];
@@ -171,13 +120,6 @@
       document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{collect();const i=+b.dataset.i,j=i+ +b.dataset.move;if(j<0||j>=data.items.length)return;[data.items[i],data.items[j]]=[data.items[j],data.items[i]];dirty=true;render();});
     }
     document.querySelectorAll('#exb-editor-body [data-field]').forEach(el=>el.addEventListener('input',()=>{
-      if(current==='marca'&&el.dataset.field==='theme'&&THEMES[el.value]){
-        const [a,b]=THEMES[el.value];
-        const p=document.querySelector('[data-field="primary"]'),q=document.querySelector('[data-field="secondary"]');
-        if(p)p.value=a;if(q)q.value=b;
-      }else if(current==='marca'&&(el.dataset.field==='primary'||el.dataset.field==='secondary')){
-        const t=document.querySelector('[data-field="theme"]');if(t)t.value='personalizado';
-      }
       dirty=true;msg('⚠️ Cambios sin guardar. Pulsa Guardar / Publicar para aplicarlos.','dirty');updateBrandPreview();
     }));
     document.querySelectorAll('#exb-editor-body [data-tag-list]').forEach(el=>el.addEventListener('input',()=>{
@@ -260,17 +202,6 @@
       if((data.items||[]).some(it=>it.image&&!/^(https:\/\/|\/(?!\/))/.test(it.image))){msg('❌ No se guardó: la miniatura debe ser ruta /assets/... o enlace https.','error');return;}
     }
     if((current==='descargas'||current==='tienda')&&!data.title){msg('❌ No se guardó: la sección necesita título.','error');return;}
-    if(current==='textos'){
-      const tags=Array.isArray(data.hero_tags)?data.hero_tags:[];
-      if(tags.length>8||tags.some(tag=>!tag||tag.length>40)){msg('❌ No se guardó: usa máximo 8 etiquetas de hasta 40 caracteres.','error');return;}
-    }
-    if(current==='marca'){
-      const badUrl=v=>v&&!/^https:\/\//i.test(v);
-      if(!data.name||!data.title){msg('❌ No se guardó: Marca necesita nombre y título.','error');return;}
-      if(!/^#[0-9a-f]{6}$/i.test(data.primary||'')||!/^#[0-9a-f]{6}$/i.test(data.secondary||'')){msg('❌ No se guardó: elige colores válidos.','error');return;}
-      if(data.logo&&!/^(https:\/\/|\/(?!\/))/.test(data.logo)){msg('❌ No se guardó: el logo debe ser una ruta /assets/... o enlace https.','error');return;}
-      if(Object.values(data.socials||{}).some(badUrl)){msg('❌ No se guardó: los enlaces de redes deben empezar con https://','error');return;}
-    }
     const btn=$('exb-editor-save'); btn.disabled=true; msg('⏳ Guardando en GitHub…','saving'); btn.textContent='⏳ Guardando…';
     try{
       const body={message:'Admin: actualizar '+current,content:b64utf8(JSON.stringify(data,null,2)+'\n'),sha,branch:'main'};
