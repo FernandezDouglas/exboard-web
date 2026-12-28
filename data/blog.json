@@ -3,6 +3,25 @@
   "subtitle": "Noticias importantes de Warzone, PC y tecnología gamer, con debate de la comunidad.",
   "posts": [
     {
+      "slug": "ataque-precision-estados-unidos-cuba-drones-la-habana",
+      "date": "2026-12-28",
+      "date_label": "28 de diciembre de 2026",
+      "category": "Actualidad",
+      "title": "EE. UU. anuncia un ataque de precisión contra Cuba: Trump habla de drones en La Habana",
+      "summary": "Trump anunció en la madrugada del lunes un ataque de precisión en Cuba contra, según la versión oficial de EE. UU., un programa ofensivo de drones y misiles. Noticia en desarrollo: aún no hay corroboración independiente completa ni balance de víctimas confirmado.",
+      "image": "/assets/blog/ataque-cuba.jpg",
+      "alt": "Ilustración editorial del Caribe de noche, con Cuba y el puerto de La Habana iluminados en neón cian y violeta y un dron lejano en el cielo",
+      "question": "¿Esto acerca la libertad de Cuba o abre una escalada peligrosa en el Caribe?",
+      "body": [
+        "Noticia en desarrollo. En la madrugada de este lunes 28 de diciembre, el presidente de Estados Unidos, Donald Trump, anunció en Truth Social que las Fuerzas Armadas estadounidenses y el Comando Sur lanzaron un ataque de precisión en Cuba. Según su versión, el objetivo fue eliminar un programa ofensivo de drones y misiles.",
+        "Trump afirmó que fueron destruidas una instalación militar y un astillero naval en el puerto de La Habana donde, según él, se construían, ensamblaban y probaban drones aéreos y anfibios. Calificó la operación como un éxito total y advirtió que, si Cuba emprende alguna acción ofensiva, la respuesta de Estados Unidos será más poderosa.",
+        "El secretario de Estado, Marco Rubio, también compartió el anuncio y lo describió como un ataque selectivo exitoso contra un programa de drones que, en la versión oficial estadounidense, representaba una amenaza para la seguridad nacional de Estados Unidos.",
+        "Medios que citan a CBS señalan que la operación se habría producido a las 02:00 EST y que alcanzó cuatro naves industriales en La Habana relacionadas con drones submarinos y aéreos. Ese detalle, como el resto del relato operativo, procede por ahora de la versión oficial y de fuentes citadas por la prensa.",
+        "Lo que todavía falta por confirmar es clave: no hay aún corroboración independiente completa del ataque ni un balance de víctimas confirmado. Por eso, en esta nota las afirmaciones de Trump y de su gobierno se presentan como lo que son, la versión oficial de Estados Unidos, y no como hechos verificados de forma independiente. Actualizaremos si aparecen confirmaciones o un pronunciamiento cubano.",
+        "En la comunidad ExBoarD hablamos de drones todos los días, pero esto no es una partida: es una noticia real, con gente real en el Caribe, y toca seguirla con respeto y sin caer en rumores. Lo importante ahora es que se confirme qué pasó exactamente y que no haya víctimas."
+      ]
+    },
+    {
       "slug": "el-silbon-leyenda-llanera-viral-tiktok",
       "date": "2026-12-27",
       "date_label": "27 de diciembre de 2026",
